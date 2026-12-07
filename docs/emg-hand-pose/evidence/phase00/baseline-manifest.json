@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-07",
+  "baseline_commit": "77f85bb55022f9d43c124941e01ece7e62c2dc26",
+  "branch": "docs/emg-hand-pose-lab",
+  "platform": "Windows x64",
+  "node": "24.11.0",
+  "npm": "11.6.1",
+  "python": "3.14.0",
+  "dependencies": {
+    "react": {
+      "version": "18.3.1",
+      "license": "MIT"
+    },
+    "react-dom": {
+      "version": "18.3.1",
+      "license": "MIT"
+    },
+    "three": {
+      "version": "0.181.2",
+      "license": "MIT"
+    },
+    "@dimforge/rapier3d-compat": {
+      "version": "0.19.3",
+      "license": "Apache-2.0"
+    },
+    "vite": {
+      "version": "5.4.20",
+      "license": "MIT"
+    },
+    "fflate": {
+      "version": "0.8.2",
+      "license": "MIT"
+    },
+    "recharts": {
+      "version": "2.15.4",
+      "license": "MIT"
+    }
+  },
+  "commands": [
+    {
+      "command": "npm ci",
+      "cwd": "coach_sim",
+      "exit_code": 0,
+      "note": "220 packages added; 221 audited; output observed in execution, not saved as separate log"
+    },
+    {
+      "command": "npm test --prefix coach_sim",
+      "exit_code": 0,
+      "tests": 56,
+      "passed": 56
+    },
+    {
+      "command": "npm run build --prefix coach_sim",
+      "exit_code": 0
+    },
+    {
+      "command": ".model-venv/Scripts/python.exe scripts/test_reference_backend.py",
+      "exit_code": 1,
+      "note": "failed before test execution: local CPython ABI mismatch"
+    },
+    {
+      "command": "npm audit --json --prefix coach_sim",
+      "exit_code": 1
+    }
+  ],
+  "documentation_local_links_checked": 17
+}

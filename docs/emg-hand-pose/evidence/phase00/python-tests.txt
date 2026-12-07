@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\scripts\test_reference_backend.py", line 2, in <module>
+    from reference_backend import AllegroReference, MANIFEST, mujoco, np
+  File "C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\scripts\reference_backend.py", line 9, in <module>
+    import mujoco
+  File "C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\.model-tools\mujoco\__init__.py", line 52, in <module>
+    from mujoco import _specs
+ImportError: cannot import name '_specs' from partially initialized module 'mujoco' (most likely due to a circular import) (C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\.model-tools\mujoco\__init__.py)

@@ -1,3 +1,20 @@
 # Design decisions
 
-Proposed pending Phase 00 validation: separate recorded kinematic pose provider from Rapier physics; preserve existing graphics; local offline data conversion/inference compatible with static Netlify; separate 16-channel Meta from legacy four-channel hardware; no restricted data in public repo. Record accepted/rejected decisions and rationale here.
+Accepted in Phase 00 on 2026-12-07; contracts are documented, not implemented. See [ARCHITECTURE.md](ARCHITECTURE.md).
+
+| ID | Decision | Rationale / rejected alternative |
+| --- | --- | --- |
+| D00-01 | Separate deterministic reference/prediction providers from Rapier | Motor targets, command smoothing, range clamps, contact correction and solver interpolation alter recorded pose. Reject feeding 20 angles into `jointTargets` or the existing cue/preset path |
+| D00-02 | Reuse existing Three.js scene, materials, procedural anatomy and skinning | Extract rig/transform boundary and make physical overlays optional. Reject second renderer and fake Rapier bodies required by recordings |
+| D00-03 | Separate official metric skeleton from visual retargeting | Generic upstream FK and illustrative CoachSim dimensions have different roles. Reject measuring benchmark accuracy using skin vertices or engineering-rig fingertips |
+| D00-04 | One recording-relative clock with source timestamps retained | Hand, waveforms, reference masks and predictions resolve the same time. Reject the legacy independent physics clock for replay; prevent seek-history-dependent trails |
+| D00-05 | Independent local recording adapter/schema | Meta 16-channel/20-angle data is not legacy four-channel/IMU schema v2. Preserve source units, side, split, masks, original hashes and converter version |
+| D00-06 | Offline conversion and cached inference; local browser file import | Compatible with static Netlify and bounded-memory access. No mandatory server, upload, browser PyTorch or public data/weight bundle |
+| D00-07 | Invalid reference is missing, never neutral | Mirror official near-zero IK mask, add separate nonfinite/gap checks; no silent repair/interpolation across invalid intervals |
+| D00-08 | Five absent axes fixed to zero as display-only defaults | Forearm rotation, two wrist axes and ring/little cupping are not targets. Root placement is presentation only, not measured global motion |
+| D00-09 | Keep upstream initial-state and regression modes explicit | Tracking may consume the initial reference at context boundary; regression must not receive it. Cached model predictions require context/reset provenance |
+| D00-10 | Original S3 mini is Phase 01 authority | NEMAR is a separately versioned conversion, not automatically schema/units equivalent |
+| D00-11 | Licensing gates by component, no upstream vendoring now | Code/data, checkpoint notices, UmeTrack and PyTorch3D helper require separate provenance; local use does not waive terms |
+| D00-12 | Documentation and local commit only | User prohibited deployment. Do not push to a Netlify-connected branch as an implicit publishing step. Preserve production files, lockfile and historical evidence |
+
+Deferred: exact axis/sign/basis and thumb mapping; source geometry scale and left-hand parity; actual HDF5 dtype/units; chunk sizes/performance budgets; checkpoint integrity and inference parity. These require their specified later-phase evidence, not guesses in Phase 00.
