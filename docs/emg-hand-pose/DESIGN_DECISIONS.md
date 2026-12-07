@@ -19,3 +19,16 @@ Accepted in Phase 00 on 2026-12-07; contracts are documented, not implemented. S
 | D00-13 | Resolve reference-test ABI mismatch with an isolated compatible interpreter | Python 3.12.10 successfully runs the existing cp312 MuJoCo extensions; no source patch, system interpreter replacement or dependency upgrade. Preserve the initial failed run and record the successful recheck separately |
 
 Deferred: exact axis/sign/basis and thumb mapping; source geometry scale and left-hand parity; actual HDF5 dtype/units; chunk sizes/performance budgets; checkpoint integrity and inference parity. These require their specified later-phase evidence, not guesses in Phase 00.
+
+## Phase 01 decisions — 2026-12-07
+
+| ID | Decision | Evidence / consequence |
+| --- | --- | --- |
+| D01-01 | External nonsynced originals, pinned hashes and no overwrite | Local acquisition manifest covers official mini, metadata and every extracted file; no data in Git/public bundle |
+| D01-02 | Run the actual official loader at the Phase 00 pinned commit | 90 exact sample probes and all 4,218,756 mask rows agree; isolated Python 3.12 / NumPy 1.26.4 environment |
+| D01-03 | Keep source timestamps and raw-as-released EMG units | Real intervals vary; physical EMG scaling is not established. Do not fabricate a uniform clock or microvolt conversion |
+| D01-04 | Preserve catalog and smoke splits independently | All mini files are catalog val; example YAML selects two files each for smoke train/val/test. No benchmark or user-generalization claim |
+| D01-05 | Read-only block inspection, no recording adapter yet | 65,536-row numeric scans; official mask parity loads per-file arrays. Phase 02 owns conversion and browser memory guarantees |
+| D01-06 | Treat absence and invalidity explicitly | 25,223 catalog entries are metadata-only; 659,172 mini rows have invalid reference. No synthetic substitute or neutral replacement |
+
+Actual dtype/interval/side/mask questions deferred in Phase 00 are now resolved for these pinned mini files; see DATASET_SCHEMA. Physical scaling, reference FK mapping and model validation remain unresolved. Deterministic pose/physics separation is unchanged; no renderer or solver modifications.

@@ -45,3 +45,29 @@ $auditPython = Join-Path $env:TEMP 'coachsim-phase00-python312/python.exe'
 The explicit script-path insertion is needed by the isolated embeddable runtime. For a clean machine, use the repository's documented Python 3.12 environment and pinned requirements instead; do not mix cp312 binaries with Python 3.14. Initial extraction used an outer archive named `python312.zip`, which collided with the archive's inner standard-library ZIP; extraction was corrected using `python-embed-download.zip` before the successful test. No production fix was needed.
 
 Build output was directed outside tracked `dist`, so no source/build-artifact restoration was needed in this recheck. Dependency advisories are unchanged/unremediated, and no new browser, emg2pose data, FK or inference result is claimed. Tests and build validate the existing platform only. No push or deployment.
+
+## Phase 01 — 2026-12-07
+
+Prerequisite Phase 00 complete at `9fdb6c3b0b41ef1d822312560f3397dad60e3ae2`. Phase 01 began on a clean `docs/emg-hand-pose-lab`. No application source or JS dependency changes.
+
+| Check / command | Exit | Actual result |
+| --- | ---: | --- |
+| `scripts/emg_dataset.py inspect --root <external-data> --upstream <clean-pinned-source> --output <external-data>/inspection.json` with isolated Python 3.12.10 | 0 | All 30 real files inspected; [log](evidence/phase01/inspection.txt), [schema report](evidence/phase01/inspection.json). Acquisition reverified release and extracted checksums |
+| Python command below for `scripts/test_emg_dataset.py` | 0 | 15 tests passed in 0.595 s; [output](evidence/phase01/python-tests.txt) |
+| Python command below for `scripts/test_reference_backend.py` | 0 | 4 existing reference tests passed in 0.623 s; [output](evidence/phase01/reference-tests.txt) |
+| `npm test --prefix coach_sim` | 0 | 56 passed, none failed/skipped, 18,894.681 ms; [output](evidence/phase01/npm-test.txt) |
+| `npm run build --prefix coach_sim -- --outDir ../.verification-build` | 0 | Built in 7.74 s; [output](evidence/phase01/npm-build.txt). Existing large-chunk/tooling warnings remain |
+
+Audited Python invocation from repository root:
+
+```powershell
+$p = Join-Path $env:LOCALAPPDATA 'CoachSimResearch/python312/python.exe'
+& $p -c "import sys,runpy; sys.path.insert(0,'scripts'); runpy.run_path('scripts/test_emg_dataset.py',run_name='__main__')"
+& $p -c "import sys,runpy; sys.path.insert(0,'scripts'); runpy.run_path('scripts/test_reference_backend.py',run_name='__main__')"
+```
+
+Inspection uses requirements-emg-inspection.txt and [installed versions](evidence/phase01/python-environment.txt). Existing reference backend inserts its separate ignored `.model-tools` packages (MuJoCo 3.6.0 / NumPy 2.5.3) in its own process; it does not alter the inspector's NumPy 1.26.4 environment. Setup initially encountered build-isolation failure for antlr runtime on embeddable Python; installing setuptools 75.8.0/wheel 0.45.1 and using `pip install --no-build-isolation` resolved it. A test attempted before installation completed lacked h5py; final runs above succeeded after installation. The old Phase 00 temporary interpreter path was no longer available; the persistent isolated 3.12.10 runtime ran the reference tests successfully. These setup corrections are not scientific results.
+
+Real-data results: 4,218,756 finite samples, 3,559,584 valid reference rows, 659,172 official-mask invalid rows, zero duplicates/decreases or >0.75 ms intervals, 90 exact official-loader probes, complete mask parity for all rows. All file metadata (identity, side, stages, splits, held-out flags, boundaries) match catalog. [DATASET_SCHEMA](DATASET_SCHEMA.md) records units, stage coverage and smoke/benchmark split discrepancy. Synthetic malformed tests cover archive paths/links/limits/checksums, missing/wrong HDF5 schema, nonfinite/decreasing time, duplicate/gap diagnostics, metadata/identity/split mismatches and near-zero mask semantics.
+
+Existing dependency advisories from Phase 00 remain unresolved; npm audit was not rerun or remediated. No browser/FPS/memory benchmark, FK parity, inference accuracy, full-data benchmark or physical sensor validation was performed. No tracked dist changes, raw recording/weight commits, merge, push or deployment.

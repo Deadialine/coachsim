@@ -1,10 +1,10 @@
 # Known limitations
 
-Updated after Phase 00, 2026-12-07. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 01, 2026-12-07. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
-| No participant archive or metadata body downloaded; no real HDF5 inspected | Actual dtypes, units, sample intervals, mask counts, side, stages and splits remain Phase 01 gates. Endpoint HEAD success is not data validation |
+| Mini schema verified, physical EMG scaling unresolved | 30 files inspected with actual official loader. Keep raw-as-released EMG units; no microvolt or physiological conversion claim |
 | No new laboratory code, FK mapping or model execution | Phase 00 acceptance is architectural readiness only. No numerical, anatomical or model-accuracy claim |
 | Scene construction and draw depend on Rapier bodies, colliders, ball and gizmo angles | Phase 03/04 extraction must remove all those dependencies for recorded mode, including bind capture, not just bypass physics stepping |
 | Existing right-hand geometry is illustrative, not calibrated | Preserve appearance but report retargeting distortion separately; no sub-degree anatomical claim |
@@ -23,4 +23,14 @@ Updated after Phase 00, 2026-12-07. The source architecture and component notice
 | No fresh browser/performance audit | No FPS, memory, seek-latency or visual parity claim; this phase changed no UI. Later visual acceptance must be exercised in browser |
 | Static deployment, legacy whole-file parsing and separate clocks | Must introduce bounded offline conversion/chunk access and single recording clock later; existing import/trace code is not scalable evidence |
 
-**Phase 01 readiness:** proceed only with its scoped local mini acquisition/schema inspection and a compatible isolated Python environment. Do not treat unresolved Phase 04/10 gates as completed. Phase 01 has not started in this execution.
+**Phase 02 readiness:** Phase 01 acceptance is complete; proceed only with local conversion/import when requested. Phase 02 has not started. Preserve source timestamps, masks, side and split provenance; later FK/inference/license gates remain open.
+
+
+Additional Phase 01 limits:
+
+- Mini covers only one user/session and 15 stages, not the full 193-participant study. All local files are official catalog val; six-file smoke split is separate and cannot establish benchmark generalization.
+- 659,172 rows are invalid reference under official near-zero IK semantics. These are not neutral hand measurements. No repair or interpolation was performed.
+- No wrist/global orientation, original optical markers, camera poses or personal calibrated hand model was found in the mini HDF5 structure. This is not a claim about all release artifacts.
+- Inspection scans in blocks, but official parity materializes the per-file mask. No browser import, bounded conversion or memory/performance acceptance exists yet.
+- Checksums are observed integrity pins, not authenticated publisher signatures. Cached original integrity assumes the local manifest itself has not been maliciously altered.
+- Known sync path rejection cannot identify every cloud client. Store originals outside repositories and synchronization roots. No data was uploaded.

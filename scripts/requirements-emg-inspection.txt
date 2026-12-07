@@ -1,0 +1,10 @@
+# Python 3.12; isolated from the MuJoCo environment.
+numpy==1.26.4
+h5py==3.11.0
+# Required to import the pinned official loader, not to run inference.
+scipy==1.13.1
+pandas==2.2.2
+torch==2.3.1
+hydra-core==1.3.2
+joblib==1.4.2
+tqdm==4.67.1

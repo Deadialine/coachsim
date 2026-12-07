@@ -3,7 +3,7 @@
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 00 Repository audit | **Documentation acceptance complete, 2026-12-07** | [ARCHITECTURE.md](ARCHITECTURE.md), [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md), [VALIDATION_RESULTS.md](VALIDATION_RESULTS.md) |
-| 01 Dataset acquisition and inspection | **Not started** | Next execution only |
+| 01 Dataset acquisition and inspection | **Acceptance complete, 2026-12-07** | [DATASET_SCHEMA.md](DATASET_SCHEMA.md), [actual inspection](evidence/phase01/inspection.json) |
 | 02–14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
@@ -23,3 +23,14 @@ Blockers/limitations: actual schema/dtypes/units require Phase 01 files; thumb/l
 Read all six governing documents again; verified Phase 00 has no prerequisite implementation phases. Worktree was clean at `90bad20`; current source/graphics, lockfile, CI and deployment configuration remain identical to original baseline. Rechecked viewport/scene/gizmo/skinning dependencies; architecture decisions remain unchanged. Corrected the source-path base convention in ARCHITECTURE.
 
 Resolved the local Python validation blocker with official isolated CPython 3.12.10, without modifying production code or system Python. **4/4 reference tests pass**, **56/56 JavaScript tests pass**, and production build passes (output redirected to ignored verification directory). Original failure and new successful outputs are both retained; see VALIDATION_RESULTS. Dependency advisories and later scientific/license gates remain open. No dataset/weight acquisition, push, merge, deployment or Phase 01 work.
+
+
+### Phase 01 — 2026-12-07
+
+Prerequisite Phase 00 verified complete at `9fdb6c3b0b41ef1d822312560f3397dad60e3ae2`; branch initially clean. All six governing documents and current inspection/reference test interfaces reviewed. Earlier paragraphs describe historical Phase 00 status, not current acquisition status.
+
+Downloaded only official mini and metadata into ignored nonsynced external storage; pinned both hashes and all extracted files. Added safe acquisition and read-only HDF5 inspection, isolated dependency requirements and 15 malformed/schema tests. Executed the actual pinned official loader on all 30 files: 4,218,756 rows, 659,172 invalid IK rows, 90 exact sample probes and full-mask agreement. Documented 15 stages, both hands, catalog versus smoke splits, raw EMG unit uncertainty and timestamp variability.
+
+Validation: 15/15 acquisition/schema tests, 4/4 existing Python reference tests, 56/56 JavaScript tests; production build passed. See VALIDATION_RESULTS for commands, evidence and setup corrections. No application, graphics, physics, lockfile, public data, weights, merge, push or deployment changes. Commit scope: inspection scripts/tests/requirements, environment ignore and phase documentation/evidence.
+
+**Phase 01 acceptance complete; ready for Phase 02 local conversion/import. Phase 02 remains not started.** Physical EMG scaling is unresolved; import must retain raw-as-released units. The mini set cannot establish benchmark generalization. No pose/FK, inference, browser performance or anatomical validation is claimed.
