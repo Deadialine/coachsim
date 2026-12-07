@@ -16,5 +16,6 @@ Accepted in Phase 00 on 2026-12-07; contracts are documented, not implemented. S
 | D00-10 | Original S3 mini is Phase 01 authority | NEMAR is a separately versioned conversion, not automatically schema/units equivalent |
 | D00-11 | Licensing gates by component, no upstream vendoring now | Code/data, checkpoint notices, UmeTrack and PyTorch3D helper require separate provenance; local use does not waive terms |
 | D00-12 | Documentation and local commit only | User prohibited deployment. Do not push to a Netlify-connected branch as an implicit publishing step. Preserve production files, lockfile and historical evidence |
+| D00-13 | Resolve reference-test ABI mismatch with an isolated compatible interpreter | Python 3.12.10 successfully runs the existing cp312 MuJoCo extensions; no source patch, system interpreter replacement or dependency upgrade. Preserve the initial failed run and record the successful recheck separately |
 
 Deferred: exact axis/sign/basis and thumb mapping; source geometry scale and left-hand parity; actual HDF5 dtype/units; chunk sizes/performance budgets; checkpoint integrity and inference parity. These require their specified later-phase evidence, not guesses in Phase 00.

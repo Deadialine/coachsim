@@ -22,3 +22,26 @@ Historical MuJoCo/Rapier comparison evidence and manipulation results were read,
 Initial exploration used an incorrect relative path for `scripts/requirements-reference.txt` from inside `coach_sim`; it was corrected by reading from repository root. An initial repository listing referenced a nonexistent `reference_backend/` directory; actual implementation is under `scripts/`. Neither exploratory lookup was counted as a validation result.
 
 Documentation audit requires the six governing documents plus ARCHITECTURE, upstream review, explicit limitations and evidence. Commit scope is restricted to `docs/emg-hand-pose/`; no source/config/lockfile/data/weights/build artifacts. The implementation progress entry records the acceptance distinction and next phase.
+
+## Phase 00 recheck — 2026-12-07
+
+Recheck begins at `90bad206c494615f49450fe88049cdd77c47d3c9`, clean branch `docs/emg-hand-pose-lab`. Phase 00 has no prerequisite phases. The source/config/lockfile diff against the original `77f85bb` baseline is empty. The previously pinned upstream files were rehashed against their LF-normalized manifest; no scientific source version changed. This verifies the retained source evidence, not fresh endpoint availability or downloaded data.
+
+| Command | Exit | Actual result |
+| --- | ---: | --- |
+| `npm test --prefix coach_sim` | 0 | 56/56 passed, no failures/skips; 14,385 ms suite duration; [output](evidence/phase00/npm-test-recheck.txt) |
+| `npm run build --prefix coach_sim -- --outDir ../.verification-build` | 0 | Production build passed in 6.09 s; same existing warnings, plus external output-directory notice; [output](evidence/phase00/npm-build-recheck.txt) |
+| Isolated Python command below | 0 | 4/4 reference tests passed in 0.440 s; [output](evidence/phase00/python-tests-recheck.txt) |
+
+The Python failure from the first pass was an interpreter ABI mismatch, resolved without changing source or the system installation. Official CPython **3.12.10 embeddable amd64** was extracted under the temporary directory and uses existing ignored `.model-tools` binaries (MuJoCo **3.6.0**, NumPy **2.5.3**). The runtime URL, downloaded archive SHA-256, source hashes and results are recorded in [recheck-manifest.json](evidence/phase00/recheck-manifest.json). This is a compatible local test run, not a clean dependency installation or rerun of the 48 physics qualification cases.
+
+Reproduce on this audited machine from repository root, after extracting the official embeddable runtime to the same temporary directory:
+
+```powershell
+$auditPython = Join-Path $env:TEMP 'coachsim-phase00-python312/python.exe'
+& $auditPython -c "import sys,runpy; sys.path.insert(0,'scripts'); runpy.run_path('scripts/test_reference_backend.py',run_name='__main__')"
+```
+
+The explicit script-path insertion is needed by the isolated embeddable runtime. For a clean machine, use the repository's documented Python 3.12 environment and pinned requirements instead; do not mix cp312 binaries with Python 3.14. Initial extraction used an outer archive named `python312.zip`, which collided with the archive's inner standard-library ZIP; extraction was corrected using `python-embed-download.zip` before the successful test. No production fix was needed.
+
+Build output was directed outside tracked `dist`, so no source/build-artifact restoration was needed in this recheck. Dependency advisories are unchanged/unremediated, and no new browser, emg2pose data, FK or inference result is claimed. Tests and build validate the existing platform only. No push or deployment.

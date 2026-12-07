@@ -9,15 +9,17 @@ Audit date: **2026-12-07**. CoachSim baseline: `77f85bb55022f9d43c124941e01ece7e
 | Audit actual routes, renderer, skinning, physics, sensors, sessions | Sections 2–4, exact source paths and symbols below |
 | Reuse graphics without recorded poses passing through physics | Sections 5–6, proposed contracts and dependency removal list |
 | Pin scientific sources, data structure, joint definitions, models and licenses | Section 7 and [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md); machine-readable source manifest |
-| Baseline tests and build | [VALIDATION_RESULTS.md](VALIDATION_RESULTS.md): 56/56 JS tests, build exit 0; Python environment failure retained |
+| Baseline tests and build | [VALIDATION_RESULTS.md](VALIDATION_RESULTS.md): 56/56 JS tests, build exit 0; 4/4 Python reference tests on compatible runtime; initial failure retained |
 | Local import and static deployment design | Section 6, no data/weights in source or public bundle |
 | Unresolved risks and next gate | [KNOWN_LIMITATIONS.md](KNOWN_LIMITATIONS.md), Phase 01 handoff below |
 
-**Phase 00 documentation gate is satisfied.** This does not certify anatomical accuracy, FK parity, inference performance, dependency security or a functioning EMG Hand Pose Laboratory. Python reference tests were attempted but could not execute in the available local environment. That is a separately recorded baseline blocker, not a passing check.
+**Phase 00 documentation gate is satisfied.** This does not certify anatomical accuracy, FK parity, inference performance, dependency security or a functioning EMG Hand Pose Laboratory. The initial Python ABI blocker was resolved during the Phase 00 recheck using an isolated Python 3.12.10 runtime: all four reference tests now pass. The original failure evidence remains preserved.
+
+Prerequisites: Phase 00 is the first phase and has no prerequisite implementation phases. The six governing documents, clean requested branch and original source baseline were rechecked at `90bad206c494615f49450fe88049cdd77c47d3c9`. Production source is unchanged from `77f85bb`; no later-phase work is required or claimed for this gate.
 
 ## 2. Entry points, workspace and session ownership
 
-Paths below are relative to the repository root and refer to the audited commit.
+Paths beginning `src/` or `public/` are relative to `coach_sim/`; paths beginning `scripts/`, `docs/`, `evidence/`, `.github/` or `coach_sim/` are relative to the repository root. Bare filenames in a row refer to that row's stated directory. These paths refer to the audited commit.
 
 | Area | Actual implementation | Reuse and constraint |
 | --- | --- | --- |
@@ -84,7 +86,7 @@ The 12 `coach_sim/tests/*.test.mjs` files cover experiment schema/quality, works
 
 CI: `.github/workflows/verify.yml` runs Node 22, `npm ci`, tests and build; `reference.yml` runs Python 3.12 reference tests and comparison pipelines. Local results/versions are in VALIDATION_RESULTS. `netlify.toml` builds `coach_sim`, publishes `dist`, and has no Python service. Build output includes Rapier/Three hand chunk ~2.81 MB (~985 kB gzip); do not add datasets or ML weights to it.
 
-Although `.gitignore` lists `coach_sim/dist/`, legacy dist files remain tracked. The baseline build modified them; only generated changes were restored to HEAD. Existing ignored `.model-tools` contains CPython 3.12 MuJoCo binaries but available `.model-venv` is Python 3.14: reference import fails before tests. Do not silently fix source for this environment mismatch.
+Although `.gitignore` lists `coach_sim/dist/`, legacy dist files remain tracked. The baseline build modified them; only generated changes were restored to HEAD. The recheck directs output to ignored `.verification-build/`. Existing ignored `.model-tools` contains CPython 3.12 MuJoCo binaries whereas `.model-venv` is Python 3.14. An isolated Python 3.12.10 runtime successfully ran the four reference tests against MuJoCo 3.6.0 / NumPy 2.5.3 without changing source. The default Python 3.14 invocation remains incompatible; see the explicit reproduction command in VALIDATION_RESULTS.
 
 ## 5. Accepted architecture (contracts proposed, not implemented)
 
