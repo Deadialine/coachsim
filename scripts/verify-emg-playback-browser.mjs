@@ -4,8 +4,10 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
-const [toolsRoot, folder, geometry, probeFile] = process.argv.slice(2);
-const out = "docs/emg-hand-pose/evidence/phase05";
+const [toolsRoot, folder, geometry, probeFile, evidenceRoot] =
+  process.argv.slice(2);
+const out = evidenceRoot ?? "docs/emg-hand-pose/evidence/phase05";
+await fs.mkdir(out, { recursive: true });
 const { chromium } = await import(
   pathToFileURL(path.join(toolsRoot, "playwright/index.mjs"))
 );
@@ -135,13 +137,11 @@ try {
     await panel.getByLabel("Side", { exact: true }).selectOption(record.side);
     await panel.getByRole("button", { name: "Open playback" }).first().click();
     await marker.waitFor();
-    await playback
-      .getByLabel("Local reference geometry")
-      .setInputFiles({
-        name: "wrong.json",
-        mimeType: "application/json",
-        buffer: Buffer.from("{}"),
-      });
+    await playback.getByLabel("Local reference geometry").setInputFiles({
+      name: "wrong.json",
+      mimeType: "application/json",
+      buffer: Buffer.from("{}"),
+    });
     await playback
       .getByRole("alert")
       .filter({ hasText: "SHA-256 differs" })

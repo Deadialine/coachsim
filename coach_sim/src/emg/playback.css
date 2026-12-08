@@ -46,3 +46,13 @@
     height: 340px;
   }
 }
+.emg-signals svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.emg-signals {
+  border-top: 1px solid #cad9e2;
+  margin-top: 18px;
+  padding-top: 12px;
+}

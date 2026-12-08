@@ -87,3 +87,15 @@ Detailed interface, provenance, tolerances, mirroring/normal behavior and limits
 | D05-06 | Persistent existing scene, pause when hidden | Preserve orbit and local state; redraw is presentation, not a second source clock |
 | D05-07 | Separate Data Logs inspector and playback imports | Preserve existing workflow and four-channel session semantics; no channel relabeling |
 | D05-08 | Report numeric determinism separately from screenshot hashes | Actual screenshots differed; no pixel-repeatability or anatomical accuracy claim |
+
+## Phase 06 decisions — 2026-12-08
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D06-01 | Publish source hand row and signal summary in one worker result | One React state update prevents old/new cursor mismatch without a second clock |
+| D06-02 | Timestamp-bounded, sample-weighted trailing RMS before display reduction | Explicit derived quantity; preserve raw values and irregular timestamps; no invented uniform rows |
+| D06-03 | Min/max bars per time bin, independent channel scales | Preserve extrema within bounded rendering work; exact selected sample shown separately |
+| D06-04 | Source-indexed channels 0–15 | No reinterpretation as four MyoWare sensors or unverified muscle assignments |
+| D06-05 | Optional 256-sample Hann PSD with 1% spacing gate | Exploratory spectrum for nearly uniform data; reject unsupported windows instead of silent resampling |
+| D06-06 | Reset RMS after >2 ms gaps; show partial start windows | Transparent engineering threshold, not physiological signal-quality validation |
+| D06-07 | Measure bounded buffers, request latency and live cursor agreement | Distinguish observed machine-specific evidence from peak memory/FPS guarantees |

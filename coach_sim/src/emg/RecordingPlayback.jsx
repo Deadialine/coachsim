@@ -1,3 +1,4 @@
+import SignalPanel from "./SignalPanel";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RecordingClock } from "./playback.mjs";
 import { createRecordedPoseProvider } from "./recordedPose.mjs";
@@ -17,6 +18,15 @@ export default function RecordingPlayback({ client, manifest, active }) {
   const [error, setError] = useState(""),
     [busy, setBusy] = useState(false),
     [index, setIndex] = useState("0");
+  const [signalOptions, setSignalOptions] = useState({
+    mode: "raw",
+    span: 1,
+    rms: 0.1,
+    channel: 0,
+    isolate: false,
+    spectrum: false,
+  });
+  const signalSettings = useRef(signalOptions);
   const generation = useRef(0),
     pending = useRef(null),
     geometryGeneration = useRef(0);
@@ -56,7 +66,11 @@ export default function RecordingPlayback({ client, manifest, active }) {
     setError("");
     if (!clock.playing) setSample(null);
     try {
-      const result = await client.call(type, args, control.signal);
+      const result = await client.call(
+        type,
+        { ...args, signals: signalSettings.current },
+        control.signal,
+      );
       if (token !== generation.current) return;
       setSample(result);
       setIndex(String(result.start));
@@ -287,6 +301,21 @@ export default function RecordingPlayback({ client, manifest, active }) {
           No interpolation. Sample steps follow stored row order, including
           invalid rows. Playback pauses when this tab is hidden.
         </p>
+        <SignalPanel
+          data={sample?.signals}
+          options={signalOptions}
+          first={first}
+          onSeek={seek}
+          onChange={(next) => {
+            signalSettings.current = next;
+            setSignalOptions(next);
+            clock.pause(performance.now());
+            publish();
+            const start = sample?.start;
+            if (start !== undefined) read("range", { start, end: start + 1 });
+            else read("sampleAt", { time: first + clock.time });
+          }}
+        />
         <details>
           <summary>Recording provenance</summary>
           <p>{manifest.metadata.filename}</p>

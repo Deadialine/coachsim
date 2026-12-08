@@ -164,3 +164,7 @@ ReferenceHandViewport is a static-frame integration component, not a workspace r
 ## Phase 05 implemented playback
 
 The emg workspace tab mounts LocalRecordingImport in playback mode alongside the unchanged Data Logs mode. RecordingPlayback owns a RecordingClock, local verified geometry and the current worker result; sampleAt resolves absolute source times through the existing adapter. RecordedHandViewport retains the single existing scene and updates explicit poses without solver imports. Hidden tabs pause playback while retaining local selection, geometry and camera. See PLAYBACK.md for semantics and validation; synchronized signal charts remain Phase 06.
+
+## Phase 06 implemented signals
+
+RecordingPlayback sends its current signal settings with each source sample request. The same import worker performs a bounded time-window read and full-resolution analysis before returning the row plus summarized signals. SignalPanel and RecordedHandViewport consume that single published result. The source timestamp drives both displays; clock cursor and completed source timestamp retain their distinct meanings. See SYNCHRONIZED_SIGNALS.md for exact RMS/PSD/gap/decimation definitions and measured bounds. No legacy sensor schema or renderer changes.

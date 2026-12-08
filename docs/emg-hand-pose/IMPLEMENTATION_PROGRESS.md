@@ -8,7 +8,8 @@
 | 03 Existing hand asset and rig audit | **Acceptance complete, 2026-12-07** | [KINEMATIC_MAPPING.md](KINEMATIC_MAPPING.md), [rig inventory](evidence/phase03/rig-inventory.json), [visual evidence](evidence/phase03/visual.json) |
 | 04 Reference FK and retargeting | **Acceptance complete, 2026-12-08** | [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md), [parity](evidence/phase04/fk-parity.json), [visual evidence](evidence/phase04/visual.json) |
 | 05 Real-data hand playback | **Acceptance complete, 2026-12-08** | [PLAYBACK.md](PLAYBACK.md), [browser acceptance](evidence/phase05/browser.json) |
-| 06–14 | **Not started** | No dependent implementation or acceptance claimed |
+| 06 Synchronized EMG signals | **Acceptance complete, 2026-12-08** | [SYNCHRONIZED_SIGNALS.md](SYNCHRONIZED_SIGNALS.md), [browser evidence](evidence/phase06/signals-browser.json) |
+| 07–14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -77,3 +78,11 @@ Started clean at 8106560; verified prerequisite phases 00–04 and read all six 
 Actual two-recording browser acceptance verifies source timestamp/mask against ten HDF5 probes, both display sides, invalid reference hiding, sample steps, rapid seeks, loop/restart, speed, tab preservation and disconnect. Legacy session identity/duration/export availability and original importer regression passed. 72 JavaScript tests, 22 Python tests and production build passed. See VALIDATION_RESULTS and PLAYBACK for evidence and limitations, including nonidentical screenshot hashes.
 
 Phase 05 acceptance complete; ready for Phase 06 synchronized signals, not begun. No data/geometry/weights bundled, no inference, merge, push or deployment.
+
+### Phase 06 — 2026-12-08
+
+Started clean at 81a5c5d on the requested branch; prerequisite phases 00–05 and all six governing documents verified. Implemented atomic source-row/16-channel signal windows on the existing playback clock, raw/rectified/trailing RMS views, min/max envelopes, source-channel isolation, time-span controls, chart seeking and conditional short-window PSD. Existing graphics, solver, legacy four-channel schema and coaching functionality remain unchanged.
+
+Actual HDF5/NumPy acceptance covers two real recordings, ten source probes and 480 channel/RMS comparisons; raw values exact, RMS/PSD/frequency discrepancies below the stated 1e-8 tolerance. Live browser check found zero hand/signal cursor mismatches. Performance and bounded-array/cache evidence are recorded with machine/scope limitations. 77 JavaScript tests, 22 Python tests, production build, signal UI tests, playback/legacy-session and importer regressions pass.
+
+Phase 06 acceptance complete; ready for Phase 07 wristband/electrodes, not begun. See SYNCHRONIZED_SIGNALS and VALIDATION_RESULTS. No data/geometry/weight bundling, inference, merge, push or deployment.

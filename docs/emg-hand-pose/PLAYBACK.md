@@ -48,3 +48,7 @@ Repeated canvas screenshots were not byte-identical; their hashes are recorded, 
 The display is generic, not participant-calibrated. Phase 04 measured up to 65.435 mm tip displacement from reference geometry; this warning remains visible. Do not calculate benchmark position metrics from the skin. Reference labels are interpolated IK estimates, and invalid rows remain absent rather than neutral. World/wrist motion is not recovered. No inference accuracy, clinical accuracy, full benchmark, or 2 kHz optical observation claim follows.
 
 Ready for Phase 06 synchronized signals using the existing recording cursor, with these limits retained. No Phase 06 implementation, merge, push or deployment.
+
+## Phase 06 follow-up
+
+The same source-result publication now includes synchronized 16-channel signals, controls and optional spectral analysis. See SYNCHRONIZED_SIGNALS.md. Signal control changes pause/recompute the selected row; there is no separate signal clock. The Phase 05 historical acceptance above remains unchanged.

@@ -1,3 +1,4 @@
+import { readSignalWindow } from "./signals.mjs";
 import { openLibrary, filterRecords } from "./recording.mjs";
 let library,
   adapter,
@@ -80,6 +81,19 @@ self.onmessage = async ({ data: { id, type, args } }) => {
             );
       if (token !== generation) throw new Error("Read replaced");
     } else if (type !== "disconnect") throw new Error("Unknown import action");
+    if (args.signals && result?.count === 1) {
+      const started = performance.now();
+      result.signals = await readSignalWindow(
+        adapter,
+        result,
+        args.signals,
+        controller.signal,
+      );
+      result.signals.computeAndReadMs = performance.now() - started;
+      result.signals.cachedBytes = adapter.cachedBytes;
+      if (token !== generation || controller.signal.aborted)
+        throw new Error("Signal read replaced");
+    }
     const transfer = result?.time
       ? [
           result.time.buffer,

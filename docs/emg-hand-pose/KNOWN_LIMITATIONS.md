@@ -1,12 +1,12 @@
 # Known limitations
 
-Updated after Phase 05, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 06, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
 | Mini schema verified, physical EMG scaling unresolved | 30 files inspected with actual official loader. Keep raw-as-released EMG units; no microvolt or physiological conversion claim |
 | Local import and reference FK implemented; no model execution | Reference numerical parity is verified, not anatomical or prediction accuracy |
-| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Persistent recorded viewport is now integrated in the emg workspace; signals/predictions remain later phases |
+| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Persistent recorded viewport is now integrated in the emg workspace; synchronized signals are implemented; predictions remain a later phase |
 | Preserved display geometry is illustrative, not calibrated | Maximum reference-to-display tip displacement is 65.435 mm in tested cases. Do not compute scientific position metrics from the visual skin |
 | Missing wrist/global and cupping targets | Five extra axes and root placement are display-only; cannot recover world posture from the 20 angles |
 | Upstream hand mirroring functions disagree on mesh x reflection | No upstream mesh is used. Skeleton reflection, pose reflection and existing skin rendering are independently checked; generic display mirroring is not participant-specific calibration |
@@ -23,7 +23,7 @@ Updated after Phase 05, 2026-12-08. The source architecture and component notice
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording clock now drives real-data hand replay; legacy session import/trace clocks remain independent |
 
-**Phase 06 readiness:** Phase 05 acceptance is complete. No unresolved blocker to beginning synchronized signals. Scientific display, licensing, dataset coverage and existing dependency limitations remain; Phase 06 has not begun.
+**Phase 07 readiness:** Phase 06 acceptance is complete. No unresolved blocker to beginning the wristband/electrode phase. Scientific, licensing, dataset coverage and dependency limitations remain; Phase 07 has not begun.
 
 
 Additional Phase 01 limits:
@@ -72,3 +72,12 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Both-side/invalid screenshots were inspected. Repeated screenshot byte hashes differed; only source/pose determinism is asserted, not pixel-identical rendering. No FPS, latency or whole-browser memory measurements.
 - Geometry is pinned and checked, but original file SHA provenance is integrity evidence, not a publisher signature. No dataset/geometry/weight redistribution is cleared by this implementation.
 - Existing dependency advisories and build warnings remain. Playback uses no ZIP decompression, remote dataset fetch or upload.
+
+## Phase 06 limits
+
+- Source-indexed 16-channel displays retain raw-as-released units. No microvolt calibration, muscle mapping, physiological quality, force, fatigue or inference claim.
+- Min/max bars preserve bin extrema but not exact peak time or all individual samples. Each channel autoscales independently; use numeric scales/cursor values when comparing amplitudes.
+- RMS is sample-weighted over the trailing timestamp interval, shortened at recording start, and restarted at >2 ms gaps. The gap threshold is an engineering choice.
+- PSD uses 256 samples, mean removal and a periodic Hann window, with <=1% timestamp-spacing deviation required. No resampling; short/irregular windows report unavailable. Approximate uniformity and finite-window resolution limit interpretation.
+- Real validation covers two mini recordings, ten HDF5 probes and one Windows/Edge machine. Measured worker latency/callback cadence and final main-page JS heap are not whole-browser peak memory, GPU FPS, painted latency or universal performance guarantees. Exact measurements and buffer bounds are in SYNCHRONIZED_SIGNALS.md.
+- Independent NumPy fixtures and raw source arrays remain external. Existing dependency advisories, visual hand distortion and redistribution gates remain unchanged.

@@ -177,3 +177,29 @@ Actual corrections during implementation: a JSX handler closing brace failed the
 Repeated rendered screenshot hashes differed; the failed pixel-equality experiment was not retained as a passing assertion. Hashes are reported separately. No single rendering/capture cause was established, and no pixel-identical or performance claim is made. Deterministic source selection and numerical FK remain independently tested. Both-side screenshots and invalid-frame screenshots were visually inspected; scientific display limitations from Phase 04 remain prominently visible.
 
 Existing Vite/PostCSS/Browserslist/chunk-size warnings and previously reported dependency advisories remain. No package or lockfile changes, generated dist artifacts, recordings, geometry or weights are included. Phase 05 acceptance complete; Phase 06 not begun. No merge, push or deployment.
+
+## Phase 06 — 2026-12-08
+
+Baseline 81a5c5d, clean docs/emg-hand-pose-lab; phases 00–05 verified. All six governing documents reviewed. New implementation is limited to source-synchronized EMG display/analysis. No source recordings, geometry, weights or original values were modified.
+
+| Check | Exit | Actual result |
+| --- | ---: | --- |
+| npm test --prefix coach_sim | 0 | **77 passed**, no failures/skips; 14,328.567 ms; [output](evidence/phase06/npm-test.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | **5.63 s**, production build passed; [output](evidence/phase06/npm-build.txt) |
+| Isolated Python test_emg_dataset.py | 0 | **15 passed**, 0.683 s; [output](evidence/phase06/test_emg_dataset.txt) |
+| Isolated Python test_emg_convert.py | 0 | **3 passed**, 0.472 s; [output](evidence/phase06/test_emg_convert.txt) |
+| Isolated Python test_reference_backend.py | 0 | **4 passed**, 0.519 s; [output](evidence/phase06/test_reference_backend.txt) |
+| scripts/emg_signal_reference.py with external paths | 0 | Two original HDF5 recordings unchanged; ten NumPy fixtures written externally; [generation record](evidence/phase06/reference.txt) |
+| scripts/verify-emg-signals-browser.mjs | 0 | 480 channel comparisons; exact raw values; max RMS error 3.38574e-12, PSD 3.73035e-14, frequency 1.13687e-13; all <1e-8; [report](evidence/phase06/signals-browser.json), [run](evidence/phase06/signals-run.txt) |
+| Existing playback browser harness, separate evidence output | 0 | Playback, invalid reference, seek/step/loop, geometry rejection, navigation and legacy-session retention pass; [report](evidence/phase06/playback-regression/browser.json) |
+| Existing Data Logs import browser harness | 0 | Source/worker parity, filters, tab state and disconnect pass; [report](evidence/phase06/import-regression/browser.json) |
+
+The five new unit tests use explicitly synthetic arrays for all-channel identities, RMS/rectification preservation, timestamp/gap window boundaries, impulse extrema, known sinusoid frequency/integrated spectral power, insufficient/irregular windows and oversized-request rejection before allocation. Existing 72 JavaScript tests and all Python tests are unchanged. Python invocation uses the documented isolated 3.12.10 interpreter and explicit scripts path insertion; NumPy reference is 1.26.4.
+
+Actual signal UI acceptance covers both real sides, all 16 channel selections, raw/rectified/RMS, span, isolation, spectrum and unavailable-start indication, chart clicking, keyboard slider, arbitrary seeks, invalid IK and tab-state preservation. A live ~2 s check found zero hand/signal timestamp/index mismatches across 83 published samples. No page errors or non-GET requests. Screenshots of all-channel traces and selected-channel spectra were visually inspected; plotted data is not synthetic. Existing graphics, numerical FK and Rapier solver files remain unchanged.
+
+Performance evidence: on the reported Windows i9-10900F/Edge machine, 40 complete worker requests averaged 7.6025 ms, p95 12.4 ms, maximum 15.9 ms. The live check observed 120 animation callbacks in 2000.4 ms; callback gap p95 22.9 ms. Maximum observed signal-window array bytes 688,653; cached bytes 2,506,752. Final main-page JS heap snapshot 36,773,776 bytes. These are not whole-browser/GPU peak memory, painted-frame latency or universal FPS guarantees. Buffer rejection and bounded decimation are separately tested.
+
+Initial signal harness asserted isolated channel count before asynchronous recomputation completed (saw zero loading traces); corrected the harness to wait for atomic hand/signal publication. No numerical tolerance was relaxed. Amplitude labels were enlarged and the spectrum received explicit vertical scale labels following visual inspection. Existing build warning classes and previously reported dependency advisories remain unresolved; no dependency changes were needed.
+
+Exact algorithms, timing semantics, numerical tolerance rationale, source methodology link, commands and limits are in SYNCHRONIZED_SIGNALS.md. Absolute numeric tolerances are roundoff checks for these fixtures, not physiology/model accuracy. Phase 06 acceptance complete, Phase 07 not begun. No merge, push or deployment.
