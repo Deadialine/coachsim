@@ -74,3 +74,16 @@ Proposed contract and extraction paths are in KINEMATIC_MAPPING. This phase impl
 | D04-07 | Local official execution with deferred annotations only | Works around upstream Python 3.12 type-annotation error without editing source/numerical functions |
 
 Detailed interface, provenance, tolerances, mirroring/normal behavior and limits are in REFERENCE_KINEMATICS. Phase 05 route/clock/playback remains unimplemented.
+
+## Phase 05 decisions — 2026-12-08
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D05-01 | Reuse workspace navigation with a mounted emg tab | Preserve coaching, inspector and playback state without a second router |
+| D05-02 | Monotonic elapsed-time cursor; timestamp lower-bound sample lookup | Recorded irregular times remain authoritative; no synthetic uniform sample clock or interpolation |
+| D05-03 | Abort/revision guards and one pending sample read | Rapid seeks cannot publish older results; slow IO does not redefine playback speed |
+| D05-04 | Keep completed source timestamp separate from advancing cursor | No assertion that every acquisition row is rendered; invalid/error results clear the pose |
+| D05-05 | Exact local geometry hash gate | Phase 04 numerical provenance cannot silently accept another model; no restricted public asset |
+| D05-06 | Persistent existing scene, pause when hidden | Preserve orbit and local state; redraw is presentation, not a second source clock |
+| D05-07 | Separate Data Logs inspector and playback imports | Preserve existing workflow and four-channel session semantics; no channel relabeling |
+| D05-08 | Report numeric determinism separately from screenshot hashes | Actual screenshots differed; no pixel-repeatability or anatomical accuracy claim |

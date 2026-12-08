@@ -7,7 +7,8 @@
 | 02 Recording adapter and local import | **Acceptance complete, 2026-12-07** | [RECORDING_ADAPTER.md](RECORDING_ADAPTER.md), [roundtrip](evidence/phase02/roundtrip.json), [browser](evidence/phase02/browser.json) |
 | 03 Existing hand asset and rig audit | **Acceptance complete, 2026-12-07** | [KINEMATIC_MAPPING.md](KINEMATIC_MAPPING.md), [rig inventory](evidence/phase03/rig-inventory.json), [visual evidence](evidence/phase03/visual.json) |
 | 04 Reference FK and retargeting | **Acceptance complete, 2026-12-08** | [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md), [parity](evidence/phase04/fk-parity.json), [visual evidence](evidence/phase04/visual.json) |
-| 05–14 | **Not started** | No dependent implementation or acceptance claimed |
+| 05 Real-data hand playback | **Acceptance complete, 2026-12-08** | [PLAYBACK.md](PLAYBACK.md), [browser acceptance](evidence/phase05/browser.json) |
+| 06–14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -68,3 +69,11 @@ Started clean at `f4e60ac`; prerequisites 00–03 verified. Implemented independ
 188 actual official numerical fixtures pass (synthetic and seeded valid real samples). Maximum reference landmark error 8.53e-14 mm; generic display fingertip distortion up to 65.44 mm is separately reported and prohibits anatomical measurement claims from the skin. Both-side neutral/combined and legacy rendering visually checked, no solver import during reference display. 68 JavaScript tests, 22 Python tests and production build pass. See REFERENCE_KINEMATICS and VALIDATION_RESULTS for exact results and compatibility corrections.
 
 Ready for Phase 05 playback integration, not begun. Future UI must retain missing-reference labels, canonical reference coordinates, unobserved wrist/root status, geometry provenance and prominent approximate-display warning. No merge, push, deployment, dataset/weight bundling or inference.
+
+### Phase 05 — 2026-12-08
+
+Started clean at 8106560; verified prerequisite phases 00–04 and read all six governing documents. Added the EMG Hand Pose Lab workspace tab, a single recording-relative clock, worker timestamp sample lookup, transport controls, verified local geometry import and persistent existing-scene playback. Recorded poses remain separate from physics; legacy coaching and Data Logs state are retained.
+
+Actual two-recording browser acceptance verifies source timestamp/mask against ten HDF5 probes, both display sides, invalid reference hiding, sample steps, rapid seeks, loop/restart, speed, tab preservation and disconnect. Legacy session identity/duration/export availability and original importer regression passed. 72 JavaScript tests, 22 Python tests and production build passed. See VALIDATION_RESULTS and PLAYBACK for evidence and limitations, including nonidentical screenshot hashes.
+
+Phase 05 acceptance complete; ready for Phase 06 synchronized signals, not begun. No data/geometry/weights bundled, no inference, merge, push or deployment.

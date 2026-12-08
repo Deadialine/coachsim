@@ -160,3 +160,7 @@ This document retains the original Phase 00 audit above. Local conversion/import
 The existing scene now consumes link IDs, explicit bind poses and current world poses. The legacy HandViewport supplies physicsSceneSource, which alone adapts bodies, joint angles and contact telemetry. The recordedPose provider supplies deterministic transforms from referenceFK without importing the solver. Both paths reuse the same scene, surfaces, materials and camera infrastructure.
 
 ReferenceHandViewport is a static-frame integration component, not a workspace route or recording clock. Playback remains Phase 05. Canonical reference landmarks and approximate display transforms remain separate outputs; see [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md) for measured errors, coordinate conventions and external geometry requirements.
+
+## Phase 05 implemented playback
+
+The emg workspace tab mounts LocalRecordingImport in playback mode alongside the unchanged Data Logs mode. RecordingPlayback owns a RecordingClock, local verified geometry and the current worker result; sampleAt resolves absolute source times through the existing adapter. RecordedHandViewport retains the single existing scene and updates explicit poses without solver imports. Hidden tabs pause playback while retaining local selection, geometry and camera. See PLAYBACK.md for semantics and validation; synchronized signal charts remain Phase 06.

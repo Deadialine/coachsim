@@ -1,0 +1,307 @@
+import React, { useEffect, useMemo, useRef, useState } from "react";
+import { RecordingClock } from "./playback.mjs";
+import { createRecordedPoseProvider } from "./recordedPose.mjs";
+import { readReferenceGeometry } from "./geometryImport.mjs";
+import RecordedHandViewport from "./RecordedHandViewport";
+import "./playback.css";
+
+export default function RecordingPlayback({ client, manifest, active }) {
+  const first = manifest.chunks[0].firstTime,
+    last = manifest.chunks.at(-1).lastTime;
+  const clock = useMemo(() => new RecordingClock(last - first), [manifest]);
+  const [geometry, setGeometry] = useState(null),
+    [sample, setSample] = useState(null);
+  const [state, setState] = useState({ time: 0, playing: false }),
+    [speed, setSpeed] = useState(1),
+    [loop, setLoop] = useState(false);
+  const [error, setError] = useState(""),
+    [busy, setBusy] = useState(false),
+    [index, setIndex] = useState("0");
+  const generation = useRef(0),
+    pending = useRef(null),
+    geometryGeneration = useRef(0);
+  const provider = useMemo(
+    () =>
+      geometry
+        ? createRecordedPoseProvider(geometry.model, {
+            geometryId: geometry.hash,
+          })
+        : null,
+    [geometry],
+  );
+  const frame = useMemo(
+    () =>
+      sample && provider
+        ? provider.sample(sample.angles, {
+            side: manifest.metadata.side,
+            valid: !!sample.valid[0],
+            sampleIndex: sample.start,
+            sourceTimeSec: sample.time[0],
+          })
+        : null,
+    [sample, provider, manifest],
+  );
+  const publish = () => setState({ time: clock.time, playing: clock.playing });
+  function cancel() {
+    generation.current++;
+    pending.current?.abort();
+    pending.current = null;
+  }
+  async function read(type, args, align = false) {
+    cancel();
+    const token = generation.current,
+      control = new AbortController();
+    pending.current = control;
+    setBusy(true);
+    setError("");
+    if (!clock.playing) setSample(null);
+    try {
+      const result = await client.call(type, args, control.signal);
+      if (token !== generation.current) return;
+      setSample(result);
+      setIndex(String(result.start));
+      if (align) clock.seek(result.time[0] - first, performance.now());
+      publish();
+    } catch (e) {
+      if (token === generation.current && e.name !== "AbortError") {
+        clock.pause(performance.now());
+        setError(e.message);
+        setSample(null);
+        publish();
+      }
+    } finally {
+      if (token === generation.current) {
+        pending.current = null;
+        setBusy(false);
+      }
+    }
+  }
+  useEffect(() => {
+    read("range", { start: 0, end: 1 });
+    return () => {
+      cancel();
+      geometryGeneration.current++;
+    };
+  }, [client, manifest]);
+  useEffect(() => {
+    let raf,
+      stopped = false;
+    async function tick(now) {
+      if (stopped) return;
+      if (clock.playing && !pending.current) {
+        const time = clock.tick(now);
+        publish();
+        await read("sampleAt", { time: first + time });
+      }
+      if (!stopped) raf = requestAnimationFrame(tick);
+    }
+    if (active) {
+      read("sampleAt", { time: first + clock.time });
+      raf = requestAnimationFrame(tick);
+    } else {
+      clock.pause(performance.now());
+      cancel();
+      setBusy(false);
+      publish();
+    }
+    const visibility = () => {
+      if (document.hidden) {
+        clock.pause(performance.now());
+        publish();
+      }
+    };
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, [active, clock, client, first]);
+  function seek(time) {
+    clock.pause(performance.now());
+    clock.seek(time, performance.now());
+    publish();
+    read("sampleAt", { time: first + clock.time });
+  }
+  function step(delta) {
+    clock.pause(performance.now());
+    publish();
+    const start = Math.max(
+      0,
+      Math.min(manifest.samples - 1, (sample?.start ?? Number(index)) + delta),
+    );
+    read("range", { start, end: start + 1 }, true);
+  }
+  async function importGeometry(e) {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const token = ++geometryGeneration.current;
+    setGeometry(null);
+    setError("");
+    clock.pause(performance.now());
+    publish();
+    try {
+      const next = await readReferenceGeometry(file);
+      if (token === geometryGeneration.current) setGeometry(next);
+    } catch (e) {
+      if (token === geometryGeneration.current) setError(e.message);
+    }
+  }
+  return (
+    <section className="emg-playback" aria-label="Real-data hand playback">
+      <div className="emg-playback-view">
+        <RecordedHandViewport frame={frame} active={active} />
+        <p>
+          <strong>Approximate visual hand.</strong> Fixed illustrative global
+          placement; wrist and cupping are unobserved, set to zero. No physics,
+          smoothing or angle clamp. Display proportions differ from the
+          reference model (up to 65.44 mm tip displacement in Phase 04 checks).
+        </p>
+      </div>
+      <div className="emg-playback-controls">
+        <h3>Recorded reference playback</h3>
+        <label>
+          Local reference geometry{" "}
+          <input type="file" accept=".json" onChange={importGeometry} />
+        </label>
+        <p className="muted">
+          Select the pinned UmeTrack generic_hand_model.json from your local
+          upstream checkout. SHA-256 verified; no download or upload.
+          Noncommercial terms apply.
+        </p>
+        <p>
+          {geometry
+            ? "Geometry verified · generic, not participant-calibrated"
+            : "Geometry required to show the hand."}
+        </p>
+        <div className="emg-transport">
+          <button
+            disabled={!geometry || (busy && !state.playing)}
+            onClick={() => {
+              if (clock.playing) {
+                clock.pause(performance.now());
+                publish();
+              } else {
+                clock.play(performance.now());
+                publish();
+              }
+            }}
+          >
+            {state.playing ? "Pause" : "Play"}
+          </button>
+          <button disabled={busy || state.playing} onClick={() => step(-1)}>
+            Previous sample
+          </button>
+          <button disabled={busy || state.playing} onClick={() => step(1)}>
+            Next sample
+          </button>
+        </div>
+        <label>
+          Recording time (seconds)
+          <input
+            aria-label="Recording time"
+            type="range"
+            min="0"
+            max={clock.duration}
+            step="0.0001"
+            value={state.time}
+            onChange={(e) => seek(Number(e.target.value))}
+          />
+        </label>
+        <p data-testid="playback-time">
+          {state.time.toFixed(6)} / {clock.duration.toFixed(6)} s ·{" "}
+          {state.playing ? "Playing" : "Paused"}
+        </p>
+        <div className="emg-transport">
+          <label>
+            Speed{" "}
+            <select
+              aria-label="Playback speed"
+              value={speed}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                clock.setSpeed(v, performance.now());
+                setSpeed(v);
+                publish();
+              }}
+            >
+              {[0.25, 0.5, 1, 2, 4].map((v) => (
+                <option key={v} value={v}>
+                  {v}×
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={loop}
+              onChange={(e) => {
+                clock.loop = e.target.checked;
+                setLoop(e.target.checked);
+              }}
+            />{" "}
+            Loop recording
+          </label>
+        </div>
+        <label>
+          Playback sample index{" "}
+          <input
+            type="number"
+            min="0"
+            max={manifest.samples - 1}
+            step="1"
+            value={index}
+            onChange={(e) => setIndex(e.target.value)}
+          />
+        </label>
+        <button
+          disabled={busy || state.playing}
+          onClick={() => {
+            const start = Number(index);
+            read("range", { start, end: start + 1 }, true);
+          }}
+        >
+          Go to sample
+        </button>
+        {busy && !state.playing && (
+          <p role="status">Reading verified local sample…</p>
+        )}
+        {error && <p role="alert">{error}</p>}
+        {sample && (
+          <p
+            data-testid="playback-sample"
+            data-index={sample.start}
+            data-time={sample.time[0]}
+            data-valid={sample.valid[0]}
+          >
+            Sample {sample.start} · source timestamp {sample.time[0]} s ·{" "}
+            {sample.valid[0]
+              ? "valid reference"
+              : "missing reference (IK failure)"}
+          </p>
+        )}
+        <p>
+          Time seeks select the first recorded timestamp at or after the cursor.
+          No interpolation. Sample steps follow stored row order, including
+          invalid rows. Playback pauses when this tab is hidden.
+        </p>
+        <details>
+          <summary>Recording provenance</summary>
+          <p>{manifest.metadata.filename}</p>
+          <p>
+            Participant {manifest.metadata.user} · session{" "}
+            {manifest.metadata.session} · stage {manifest.metadata.stage} ·{" "}
+            {manifest.metadata.side} · official split {manifest.metadata.split}
+          </p>
+          <p>Original SHA-256: {manifest.sourceSha256}</p>
+          <p>
+            {manifest.attribution} · {manifest.license}
+          </p>
+          {geometry && <p>Geometry SHA-256: {geometry.hash}</p>}
+        </details>
+      </div>
+    </section>
+  );
+}

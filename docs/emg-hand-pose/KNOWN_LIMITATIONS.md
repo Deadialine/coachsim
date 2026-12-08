@@ -1,12 +1,12 @@
 # Known limitations
 
-Updated after Phase 04, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 05, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
 | Mini schema verified, physical EMG scaling unresolved | 30 files inspected with actual official loader. Keep raw-as-released EMG units; no microvolt or physiological conversion claim |
 | Local import and reference FK implemented; no model execution | Reference numerical parity is verified, not anatomical or prediction accuracy |
-| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Static component is not mounted in the workspace; playback integration remains Phase 05 |
+| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Persistent recorded viewport is now integrated in the emg workspace; signals/predictions remain later phases |
 | Preserved display geometry is illustrative, not calibrated | Maximum reference-to-display tip displacement is 65.435 mm in tested cases. Do not compute scientific position metrics from the visual skin |
 | Missing wrist/global and cupping targets | Five extra axes and root placement are display-only; cannot recover world posture from the 20 angles |
 | Upstream hand mirroring functions disagree on mesh x reflection | No upstream mesh is used. Skeleton reflection, pose reflection and existing skin rendering are independently checked; generic display mirroring is not participant-specific calibration |
@@ -21,9 +21,9 @@ Updated after Phase 04, 2026-12-08. The source architecture and component notice
 | Historical physics qualification only 42/48; failed manipulation baseline retained | Software tests do not establish engine equivalence, real grasp performance or biological validation |
 | Tracked legacy dist despite ignore rule | Builds alter tracked artifacts. Baseline-generated dist changes were restored; avoid accidental artifact commits/deployments |
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
-| Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording playback clock remains Phase 05; legacy session import/trace behavior is unchanged |
+| Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording clock now drives real-data hand replay; legacy session import/trace clocks remain independent |
 
-**Phase 05 readiness:** Phase 04 acceptance is complete. No unresolved blocker to beginning playback integration, with approximate display, absent global pose, missing-reference semantics and local geometry provenance retained. Phase 05 has not begun.
+**Phase 06 readiness:** Phase 05 acceptance is complete. No unresolved blocker to beginning synchronized signals. Scientific display, licensing, dataset coverage and existing dependency limitations remain; Phase 06 has not begun.
 
 
 Additional Phase 01 limits:
@@ -63,3 +63,12 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Display rotations use normalized quaternions; maximum tested matrix projection difference is 3.449e-10. Preserved link offsets/lengths introduce far larger positional distortion (65.435 mm maximum tested).
 - No geometry, real fixture angles or weights are committed. Reference display requires caller-supplied local geometry. The default provenance label is unverified; the exported expected hash does not itself authenticate input.
 - Both generic sides and thumb configurations were visually inspected in Edge; no personalized calibration, whole-hand watertightness, tissue/contact mechanics, performance or clinical validation is implied.
+
+## Phase 05 limits
+
+- Two real mini recordings and ten HDF5 probes were exercised, not the full dataset. Playback is display-rate sample selection, not a guarantee that every 2 kHz acquisition row is rendered.
+- The slider uses the first timestamp at or after the cursor. The completed source timestamp is displayed separately; while IO is pending the last completed frame remains labeled with its own source time.
+- Exact geometry must be selected locally per opened recording. Files and selection survive tab navigation, not reload; the Data Logs inspector has an independent local import.
+- Both-side/invalid screenshots were inspected. Repeated screenshot byte hashes differed; only source/pose determinism is asserted, not pixel-identical rendering. No FPS, latency or whole-browser memory measurements.
+- Geometry is pinned and checked, but original file SHA provenance is integrity evidence, not a publisher signature. No dataset/geometry/weight redistribution is cleared by this implementation.
+- Existing dependency advisories and build warnings remain. Playback uses no ZIP decompression, remote dataset fetch or upload.

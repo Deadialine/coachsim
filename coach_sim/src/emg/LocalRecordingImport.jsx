@@ -1,7 +1,11 @@
+import RecordingPlayback from "./RecordingPlayback";
 import React, { useEffect, useRef, useState } from "react";
 import { createImportClient } from "./importClient.mjs";
 
-export default function LocalRecordingImport() {
+export default function LocalRecordingImport({
+  playback = false,
+  active = true,
+}) {
   const client = useRef(null),
     generation = useRef(0),
     request = useRef(null);
@@ -101,9 +105,14 @@ export default function LocalRecordingImport() {
     });
   }
   return (
-    <section className="panel" aria-labelledby="emg-import-title">
+    <section
+      className="panel"
+      aria-labelledby={playback ? "emg-lab-import-title" : "emg-import-title"}
+    >
       <div className="section-title">
-        <h2 id="emg-import-title">EMG Hand Pose · Local recordings</h2>
+        <h2 id={playback ? "emg-lab-import-title" : "emg-import-title"}>
+          EMG Hand Pose · Local recordings
+        </h2>
         <button onClick={disconnect} disabled={!client.current}>
           Disconnect
         </button>
@@ -125,8 +134,8 @@ export default function LocalRecordingImport() {
       </label>
       <p className="muted">
         Create the folder with scripts/emg_convert.py. Include catalog.json and
-        the recording’s .pose.json and .pose.bin files. Hand playback is not
-        part of this importer.
+        the recording’s .pose.json and .pose.bin files. Use the EMG Hand Pose
+        Lab tab for playback.
       </p>
       {busy && <p role="status">Reading local recording…</p>}
       {error && <p role="alert">{error}</p>}
@@ -200,7 +209,7 @@ export default function LocalRecordingImport() {
                           disabled={busy}
                           onClick={() => open(r.filename)}
                         >
-                          Inspect recording
+                          {playback ? "Open playback" : "Inspect recording"}
                         </button>
                       ) : (
                         "Metadata only — convert this recording first"
@@ -213,7 +222,15 @@ export default function LocalRecordingImport() {
           </div>
         </>
       )}
-      {selected && (
+      {selected && playback && (
+        <RecordingPlayback
+          key={selected.metadata.filename}
+          manifest={selected}
+          client={client.current}
+          active={active}
+        />
+      )}
+      {selected && !playback && (
         <div>
           <h3>
             {selected.metadata.stage} · {selected.metadata.side}

@@ -34,6 +34,7 @@ const TABS = [
   ["logic", "Coaching Logic"],
   ["log", "Data Logs"],
   ["hand", "3D Model"],
+  ["emg", "EMG Hand Pose Lab"],
 ];
 function initialTab() {
   const view = new URLSearchParams(window.location.search).get("view");
@@ -462,6 +463,7 @@ export default function Experiment() {
                     "Follow the quality gates from a prediction to feedback.",
                   log: "Review the timeline, annotate observations, and export your session.",
                   hand: "Explore connected joints, motion response, and object contact.",
+                  emg: "Replay local emg2pose reference postures. Separate from the four-channel coaching session.",
                 }[tab]
               }
             </p>
@@ -480,7 +482,10 @@ export default function Experiment() {
             {error}
           </div>
         )}
-        <details className="session-drawer" open={tab !== "hand"}>
+        <details
+          className="session-drawer"
+          open={tab !== "hand" && tab !== "emg"}
+        >
           <summary>
             Experiment session{" "}
             <span>
@@ -614,6 +619,9 @@ export default function Experiment() {
             busy={busy}
             running={running}
           />
+        </div>
+        <div hidden={tab !== "emg"}>
+          <LocalRecordingImport playback active={tab === "emg"} />
         </div>
         {visitedHand && (
           <div hidden={tab !== "hand"} className="embedded-hand">

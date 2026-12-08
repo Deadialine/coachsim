@@ -60,6 +60,14 @@ self.onmessage = async ({ data: { id, type, args } }) => {
       }
       adapter = next;
       result = adapter.manifest;
+    } else if (type === "sampleAt") {
+      if (!adapter) throw new Error("Select an available recording first");
+      const start = Math.min(
+        adapter.manifest.samples - 1,
+        await adapter.lowerBound(args.time, controller.signal),
+      );
+      result = await adapter.readRange(start, start + 1, controller.signal);
+      if (token !== generation) throw new Error("Read replaced");
     } else if (type === "range" || type === "timeRange") {
       if (!adapter) throw new Error("Select an available recording first");
       result =

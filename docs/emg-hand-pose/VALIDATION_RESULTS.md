@@ -149,3 +149,31 @@ Actual corrections: upstream `NamedTuple | Any` eager annotation raised TypeErro
 Reference and display are distinct: maximum display tip displacement is **65.435 mm**, and maximum quaternion-projection matrix difference is 3.449e-10. Neither is a participant anatomical accuracy measurement. Reference parity is float64 and does not reproduce a training/inference benchmark. Both-side visual evidence is a generic mirrored display, not personalized left/right calibration. No FPS/latency measurement or full physics qualification rerun was performed.
 
 Recorded fixtures, geometry, weights and transformed raw samples are not committed or deployed. The scene/adapter extraction preserves legacy public behavior; existing advisory/build warnings remain. Phase 04 acceptance complete with explicit display limitations; Phase 05 not begun. No merge, push or deployment.
+
+## Phase 05 — 2026-12-08
+
+Started from clean 8106560 on docs/emg-hand-pose-lab; prerequisite phases 00–04 verified from their committed evidence. New data was not acquired. Production scope is real-recording playback and its workspace integration; graphics/physics definitions, legacy sessions and numerical FK remain unchanged.
+
+| Check (repository root) | Exit | Actual result |
+| --- | ---: | --- |
+| npm test --prefix coach_sim | 0 | 72 passed; zero failures/skips; [full output](evidence/phase05/npm-test.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | Production build passed in 6.26 s; [output](evidence/phase05/npm-build.txt) |
+| Isolated Python scripts/test_emg_dataset.py | 0 | 15 passed, 0.455 s; [output](evidence/phase05/test_emg_dataset.txt) |
+| Isolated Python scripts/test_emg_convert.py | 0 | 3 passed, 0.356 s; [output](evidence/phase05/test_emg_convert.txt) |
+| Isolated Python scripts/test_reference_backend.py | 0 | 4 passed, 0.415 s; [output](evidence/phase05/test_reference_backend.txt) |
+| scripts/verify-emg-playback-browser.mjs | 0 | Actual Edge 158.0.4370.61 real-data playback acceptance; [report](evidence/phase05/browser.json), [run output](evidence/phase05/browser-run.txt) |
+| Existing scripts/verify-emg-browser.mjs | 0 | Original Data Logs import/worker/HDF5 parity and filters/tab persistence/disconnect passed; [report](evidence/phase05/import-regression.json), [screenshot](evidence/phase05/local-import.png) |
+
+The new four unit tests cover elapsed-time clock behavior, pause/seek, speed changes, endpoint/restart/loop, zero-duration cases and invalid geometry inputs. Existing 68 JavaScript and 22 Python checks remain unmodified. Python uses the same isolated 3.12.10 environment and script path insertion documented in Phase 04; reference backend tests use their existing compatible MuJoCo dependencies.
+
+Browser reproduction: start Vite on loopback port 5178, then run:
+
+    node scripts/verify-emg-playback-browser.mjs <external-playwright-node_modules> <phase02-converted-folder> <pinned-generic_hand_model.json> <external-phase02-probes.json>
+
+The browser harness supplies local files directly to file selectors; no participant data is served by Vite. Ten original HDF5 probes match source angles/timestamps/masks, and the actual UI seeks those rows. Both left/right recordings, repeated samples, source-relative cursor agreement, invalid labels, steps, rapid seek, bad-index recovery, geometry hash rejection/recovery, play/pause/2x, restart/loop and disconnect passed. A separate synthetic legacy session retained identity, duration and export readiness after the workflow. No page errors, non-GET requests or Rapier/physics module requests in the playback run. Static font requests remain part of the existing site; no blanket network-free claim.
+
+Actual corrections during implementation: a JSX handler closing brace failed the first formatter parse and was fixed before the build; the initial out-of-range harness incorrectly awaited a successful sample and was corrected to expect the real error. The source read error path now clears the old pose, and stale geometry-read failures cannot clear a newer selection. Duplicate importer heading IDs were separated. The legacy session drawer is collapsed in the laboratory to distinguish its synthetic signals from real reference replay.
+
+Repeated rendered screenshot hashes differed; the failed pixel-equality experiment was not retained as a passing assertion. Hashes are reported separately. No single rendering/capture cause was established, and no pixel-identical or performance claim is made. Deterministic source selection and numerical FK remain independently tested. Both-side screenshots and invalid-frame screenshots were visually inspected; scientific display limitations from Phase 04 remain prominently visible.
+
+Existing Vite/PostCSS/Browserslist/chunk-size warnings and previously reported dependency advisories remain. No package or lockfile changes, generated dist artifacts, recordings, geometry or weights are included. Phase 05 acceptance complete; Phase 06 not begun. No merge, push or deployment.

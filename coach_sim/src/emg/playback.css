@@ -1,0 +1,48 @@
+.emg-playback {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.2fr) minmax(280px, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+  align-items: start;
+}
+.emg-playback-view {
+  position: sticky;
+  top: 12px;
+  min-width: 0;
+}
+.emg-hand-canvas {
+  height: clamp(320px, 55vh, 640px);
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #101f2c;
+}
+.emg-playback-controls {
+  min-width: 0;
+}
+.emg-playback-controls p,
+.emg-playback-controls details {
+  overflow-wrap: anywhere;
+}
+.emg-playback-controls input[type="range"] {
+  display: block;
+  width: 100%;
+}
+.emg-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+@media (max-width: 800px) {
+  .emg-playback {
+    grid-template-columns: 1fr;
+  }
+  .emg-playback-view {
+    position: static;
+  }
+  .emg-hand-canvas {
+    height: 340px;
+  }
+}
