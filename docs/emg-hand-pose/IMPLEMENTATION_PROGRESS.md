@@ -4,7 +4,8 @@
 | --- | --- | --- |
 | 00 Repository audit | **Documentation acceptance complete, 2026-12-07** | [ARCHITECTURE.md](ARCHITECTURE.md), [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md), [VALIDATION_RESULTS.md](VALIDATION_RESULTS.md) |
 | 01 Dataset acquisition and inspection | **Acceptance complete, 2026-12-07** | [DATASET_SCHEMA.md](DATASET_SCHEMA.md), [actual inspection](evidence/phase01/inspection.json) |
-| 02–14 | **Not started** | No dependent implementation or acceptance claimed |
+| 02 Recording adapter and local import | **Acceptance complete, 2026-12-07** | [RECORDING_ADAPTER.md](RECORDING_ADAPTER.md), [roundtrip](evidence/phase02/roundtrip.json), [browser](evidence/phase02/browser.json) |
+| 03–14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -34,3 +35,14 @@ Downloaded only official mini and metadata into ignored nonsynced external stora
 Validation: 15/15 acquisition/schema tests, 4/4 existing Python reference tests, 56/56 JavaScript tests; production build passed. See VALIDATION_RESULTS for commands, evidence and setup corrections. No application, graphics, physics, lockfile, public data, weights, merge, push or deployment changes. Commit scope: inspection scripts/tests/requirements, environment ignore and phase documentation/evidence.
 
 **Phase 01 acceptance complete; ready for Phase 02 local conversion/import. Phase 02 remains not started.** Physical EMG scaling is unresolved; import must retain raw-as-released units. The mini set cannot establish benchmark generalization. No pose/FK, inference, browser performance or anatomical validation is claimed.
+
+
+### Phase 02 — 2026-12-07
+
+Started from clean Phase 01 commit `997a9c0` on the requested branch. Read all six governing documents, prior architecture/schema/evidence and current Experiment/legacy import interfaces. Phase 00 and 01 prerequisites are complete. Historical phase narratives above remain historical.
+
+Delivered immutable-source offline conversion, versioned indexed binary recording files, an independent bounded browser adapter and worker, and a local folder/sample inspector inside Data Logs. Full source metadata, timestamps, channel/joint order, validity, SHA-256 and license provenance are preserved. Existing graphics, physics, legacy four-channel sessions and exports are unchanged. No new laboratory route, playback/FK implementation or Phase 03 work.
+
+Acceptance: two real recordings converted, every one of 285,326 rows roundtripped exactly to HDF5, original hashes unchanged; 10 HDF5 probes compared exactly through browser adapter and worker, including chunk boundaries. Actual browser folder import, availability/side filters, timestamp/sample access, invalid-index recovery, tab state preservation and disconnect passed. Tests cover corrupt/missing files, identity/units/index disagreement, nonfinite values, invalid masks, cancellation, cache bounds, read-only behavior and failed conversion cleanup.
+
+Tests/build and actual browser/network observations are recorded in VALIDATION_RESULTS. No recordings, converted binaries, raw probes or weights are committed. No merge, push or deployment. **Ready for Phase 03 rig audit; Phase 03 has not started.** Physical EMG scaling, later FK/inference validation, benchmark coverage, browser portability and existing dependency advisories remain explicit limitations.

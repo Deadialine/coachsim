@@ -32,3 +32,18 @@ Deferred: exact axis/sign/basis and thumb mapping; source geometry scale and lef
 | D01-06 | Treat absence and invalidity explicitly | 25,223 catalog entries are metadata-only; 659,172 mini rows have invalid reference. No synthetic substitute or neutral replacement |
 
 Actual dtype/interval/side/mask questions deferred in Phase 00 are now resolved for these pinned mini files; see DATASET_SCHEMA. Physical scaling, reference FK mapping and model validation remain unresolved. Deterministic pose/physics separation is unchanged; no renderer or solver modifications.
+
+## Phase 02 decisions — 2026-12-07
+
+| ID | Decision | Evidence / consequence |
+| --- | --- | --- |
+| D02-01 | Separate versioned catalog, manifest and indexed binary arrays | Read-only source, 8,192-row chunks and hashes; original float64 times / float32 signals/angles and derived mask preserved |
+| D02-02 | Browser File slices and two-chunk LRU in a module worker | 32,768-row request cap, bounded metadata, explicit cancellation/generation guards, transferable results; no whole-recording JSON or ZIP decoding |
+| D02-03 | Local inspector inside existing Data Logs | Meets Phase 02 import acceptance without implementing Phase 05 navigation/playback or changing legacy sessions; preserves mount across tabs |
+| D02-04 | Catalog split remains authoritative | Browser availability means selected converted bytes, not metadata existence. No mini smoke training split is substituted for the catalog split |
+| D02-05 | Half-open ranges, source-time lower bound and no interpolation | Duplicate timestamp handling is first match. Oversized requests fail; missing/invalid/corrupt data is never filled with synthetic values |
+| D02-06 | Immutable source and output snapshots, newly allocated returned arrays | Source hash checked before/after conversion; frozen manifest and copy-out protect cached values. Existing output is never overwritten |
+| D02-07 | Avoid new fflate input exposure | Existing ZIP path/dependencies unchanged; custom indexed files need no archive decompression. Existing advisories remain separately tracked |
+| D02-08 | Chunk validation is lazy in browser, exhaustive offline | Opening verifies manifest/index and first chunk; every accessed chunk validates hash/content. Offline roundtrip verifies all converted rows. Do not claim unread chunks were verified by opening alone |
+
+See RECORDING_ADAPTER for implemented contracts. Phase 00's proposed recorded-pose/physics separation is preserved: this adapter has no renderer or physics dependency. Worker parsing and generation-token cancellation are now implemented; recording clock, FK and shared playback synchronization remain later-phase work.

@@ -71,3 +71,36 @@ Inspection uses requirements-emg-inspection.txt and [installed versions](evidenc
 Real-data results: 4,218,756 finite samples, 3,559,584 valid reference rows, 659,172 official-mask invalid rows, zero duplicates/decreases or >0.75 ms intervals, 90 exact official-loader probes, complete mask parity for all rows. All file metadata (identity, side, stages, splits, held-out flags, boundaries) match catalog. [DATASET_SCHEMA](DATASET_SCHEMA.md) records units, stage coverage and smoke/benchmark split discrepancy. Synthetic malformed tests cover archive paths/links/limits/checksums, missing/wrong HDF5 schema, nonfinite/decreasing time, duplicate/gap diagnostics, metadata/identity/split mismatches and near-zero mask semantics.
 
 Existing dependency advisories from Phase 00 remain unresolved; npm audit was not rerun or remediated. No browser/FPS/memory benchmark, FK parity, inference accuracy, full-data benchmark or physical sensor validation was performed. No tracked dist changes, raw recording/weight commits, merge, push or deployment.
+
+## Phase 02 — 2026-12-07
+
+Started from clean Phase 01 commit `997a9c0` on `docs/emg-hand-pose-lab`. Prerequisites verified: Phase 00 architecture/recheck complete; Phase 01 pinned mini inspection and official loader parity complete. Rechecked current Experiment/legacy import and session ownership before integration. Original source checksums were reverified by acquisition and converter. No source schema, graphics, physics or dependency versions changed.
+
+| Command / check | Exit | Actual result |
+| --- | ---: | --- |
+| `scripts/emg_convert.py --root <external-source> --output <new-external-package> --recording <left-id> --recording <right-id>` using isolated Python 3.12.10 | 0 | Two originals converted, 18 chunks each; [conversion log](evidence/phase02/conversion.txt) |
+| `scripts/verify_emg_conversion.py` with documented external inputs | 0 | **285,326/285,326 rows exactly equal** for timestamp, all 16 EMG, all 20 angles and validity; source hashes unchanged; [roundtrip report](evidence/phase02/roundtrip.json) |
+| `scripts/test_emg_convert.py` via isolated Python command below | 0 | **3/3 passed**, 0.362 s; [output](evidence/phase02/python-converter-tests.txt) |
+| `scripts/test_emg_dataset.py` via isolated Python command below | 0 | **15/15 passed**, 0.534 s; [output](evidence/phase02/python-schema-tests.txt) |
+| `scripts/test_reference_backend.py` via isolated Python command below | 0 | **4/4 passed**, 0.515 s; [output](evidence/phase02/python-reference-tests.txt) |
+| `npm test --prefix coach_sim` | 0 | **62/62 passed** (56 existing + 6 recording adapter), no failures/skips; 16,671.161 ms; [output](evidence/phase02/npm-test.txt) |
+| `npm run build --prefix coach_sim -- --outDir ../.verification-build` | 0 | Final build **4.67 s**; worker emitted as separate asset; [output](evidence/phase02/npm-build.txt) |
+| `node scripts/verify-emg-browser.mjs <external-tools> <external-package> <external-probes> docs/emg-hand-pose/evidence/phase02` | 0 | Actual Edge **158.0.4370.61** directory picker and worker import; **10 exact HDF5 probes** (five per hand) through adapter and worker, timestamp lookup/time ranges, cancellation, filters, invalid-index recovery, tab persistence, disconnect; [report](evidence/phase02/browser.json), [screenshot](evidence/phase02/local-import.png) |
+| `git diff --check` | 0 | No remaining whitespace errors |
+
+Python test pattern from repository root (substitute the test filename):
+
+```powershell
+$p = Join-Path $env:LOCALAPPDATA 'CoachSimResearch/python312/python.exe'
+& $p -c "import sys,runpy;sys.path.insert(0,'scripts');runpy.run_path('scripts/test_emg_convert.py',run_name='__main__')"
+```
+
+Reference test process still uses its existing `.model-tools` MuJoCo/NumPy dependencies; it does not change the converter environment. Node is 24.11.0. No package.json/lockfile changes; Playwright and formatting tooling were installed outside the repository for this local verification. Source-recording IDs, exact counts, hashes and chunk-boundary probe indices are in the roundtrip report. Raw HDF5 samples/probe JSON and converted binaries remain external and ignored. Browser test supplies local File objects; Vite serves application code only on loopback port 5178.
+
+New unit tests cover synthetic full conversion roundtrip across a chunk boundary, originals unchanged, existing/missing/duplicate source and unsafe destination errors, wrong dtype/atomic cleanup; browser adapter missing/truncated/corrupt files, schema/units/identity/index mismatches, nonfinite values, invalid masks, timestamp index lies, duplicate timestamp lower bound, bounds/caps, cache limit, immutable manifest/returned-array isolation, cancellation during IO and disconnect. These synthetic fixtures are test-only, not scientific observations.
+
+Two browser-test iterations exposed issues: an exact label lookup could not identify the availability select, fixed with explicit accessible labels; a network-free assertion incorrectly assumed the existing site made no Google Fonts requests. The final network assertion explicitly records/permits only the observed static font GETs and rejects other nonlocal requests or non-GET methods. Final result: two static font requests, zero non-GET requests, zero page errors, no participant upload. No claim that the whole legacy application is network-free. All final checks above passed after corrections; no scientific tolerance was relaxed.
+
+Build retains existing Vite/PostCSS/Browserslist/large-chunk warnings and external output-directory notice. The 17 dependency advisories documented in Phase 00 were not upgraded or freshly audited. New importer avoids fflate/ZIP decompression and never fetches a participant URL. Runtime/browser acceptance is for the local importer, not new hand rendering. No FPS, whole-browser peak memory, inference/FK/anatomical accuracy or benchmark result is claimed. Algorithmic request/cache bounds and observed cache bytes are documented separately in RECORDING_ADAPTER.
+
+Acceptance complete for Phase 02 only. Production changes are the isolated local data modules and Data Logs mount; legacy graphics, renderer, physics, schemas and session exports are unchanged. No merge, push, public dataset bundle, deployment or Phase 03 implementation.

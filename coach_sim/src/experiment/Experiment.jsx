@@ -1,3 +1,4 @@
+import LocalRecordingImport from "../emg/LocalRecordingImport";
 import React, { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { zipSync, unzipSync, strToU8, strFromU8 } from "fflate";
 import {
@@ -604,6 +605,7 @@ export default function Experiment() {
           />
         )}
         <div hidden={tab !== "log"}>
+          <LocalRecordingImport />
           <DataLogs
             bundle={b}
             t={t}

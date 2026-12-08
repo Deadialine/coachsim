@@ -75,3 +75,5 @@ The scan uses 65,536-row blocks for numeric checks. Official loader parity addit
 ## Acceptance and next boundary
 
 Phase 01 gates pass: official mini acquisition, safe extraction and hashes, real schema and sample inspection, official-loader mask/parity, malformed-input tests, reproducible commands and persistent evidence. No production code or graphics changed. Phase 02 may implement immutable conversion/local import using this schema, preserving source timestamps, masks, sides and both split namespaces. Phase 02 has not begun. EMG physical scaling remains unresolved and must stay labeled raw-as-released; it does not block faithful import.
+
+Phase 02 follow-up (2026-12-07): [RECORDING_ADAPTER.md](RECORDING_ADAPTER.md) now specifies the implemented lossless conversion/local import format and its real-data acceptance. The Phase 01 observations above remain the source schema authority; importer preserves them and makes no new physical-unit or anatomical claims.
