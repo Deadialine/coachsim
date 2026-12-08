@@ -6,7 +6,8 @@
 | 01 Dataset acquisition and inspection | **Acceptance complete, 2026-12-07** | [DATASET_SCHEMA.md](DATASET_SCHEMA.md), [actual inspection](evidence/phase01/inspection.json) |
 | 02 Recording adapter and local import | **Acceptance complete, 2026-12-07** | [RECORDING_ADAPTER.md](RECORDING_ADAPTER.md), [roundtrip](evidence/phase02/roundtrip.json), [browser](evidence/phase02/browser.json) |
 | 03 Existing hand asset and rig audit | **Acceptance complete, 2026-12-07** | [KINEMATIC_MAPPING.md](KINEMATIC_MAPPING.md), [rig inventory](evidence/phase03/rig-inventory.json), [visual evidence](evidence/phase03/visual.json) |
-| 04–14 | **Not started** | No dependent implementation or acceptance claimed |
+| 04 Reference FK and retargeting | **Acceptance complete, 2026-12-08** | [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md), [parity](evidence/phase04/fk-parity.json), [visual evidence](evidence/phase04/visual.json) |
+| 05–14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -58,3 +59,12 @@ Delivered KINEMATIC_MAPPING: 25 axes, parent-local centers, runtime world bind p
 Actual inventory: 25 unique joints, five finite digit bind meshes, no physics steps in the inventory. Actual UI inspection: open anatomy, opaque palmar surface and curled side anatomy, no page errors/viewport alerts. Visible surface seams and label overlap documented; no anatomical or left-hand accuracy inferred. 62 JavaScript and 22 Python tests passed; production build passed. Full commands/results in VALIDATION_RESULTS.
 
 **Phase 03 acceptance complete; ready for Phase 04 reference FK/retargeting when requested. Phase 04 has not started.** Thumb mapping, side mirroring, reference units/geometry and independent numerical parity remain required gates. No production changes, data/weight copies, merge, push or deployment.
+
+
+### Phase 04 — 2026-12-08
+
+Started clean at `f4e60ac`; prerequisites 00–03 verified. Implemented independent source-axis FK, deterministic pose provider, explicit bind/pose scene boundary and physics adapter while retaining existing geometry/physics behavior. Upstream geometry and all real fixtures remain external. Native/reflected reference conventions are distinguished from left/right display side; no undocumented native-hand assumption enters metric output.
+
+188 actual official numerical fixtures pass (synthetic and seeded valid real samples). Maximum reference landmark error 8.53e-14 mm; generic display fingertip distortion up to 65.44 mm is separately reported and prohibits anatomical measurement claims from the skin. Both-side neutral/combined and legacy rendering visually checked, no solver import during reference display. 68 JavaScript tests, 22 Python tests and production build pass. See REFERENCE_KINEMATICS and VALIDATION_RESULTS for exact results and compatibility corrections.
+
+Ready for Phase 05 playback integration, not begun. Future UI must retain missing-reference labels, canonical reference coordinates, unobserved wrist/root status, geometry provenance and prominent approximate-display warning. No merge, push, deployment, dataset/weight bundling or inference.

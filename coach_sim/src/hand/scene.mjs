@@ -4,13 +4,21 @@ import {
   CSS2DRenderer,
   CSS2DObject,
 } from "three/addons/renderers/CSS2DRenderer.js";
-import { DIGITS, worldPoint } from "./physics.mjs";
+import { DIGITS } from "./controls.mjs";
+import { posePoint as worldPoint } from "./poseMath.mjs";
+import { reflectionPose } from "../emg/referenceFK.mjs";
 import { createPalmSurface } from "./palmSurface.mjs";
 import { createDigitSurface } from "./digitSurface.mjs";
 import { createJointGizmo } from "./jointGizmo.mjs";
 
 export function createScene(host, model) {
   const scene = new THREE.Scene();
+  const recorded = model.mode === "recorded";
+  if (recorded && model.side === "left") scene.scale.x = -1;
+  const readPose = (id, interpolate = true) => {
+    const p = model.pose(id, interpolate);
+    return recorded && model.side === "left" ? reflectionPose(p) : p;
+  };
   scene.background = new THREE.Color("#101f2c");
   scene.fog = new THREE.Fog("#101f2c", 1.8, 3.5);
   const camera = new THREE.PerspectiveCamera(36, 1, 0.005, 8);
@@ -23,7 +31,9 @@ export function createScene(host, model) {
   renderer.toneMappingExposure = 1.1;
   renderer.domElement.setAttribute(
     "aria-label",
-    "Interactive right hand and forearm physics model. Drag to orbit, scroll to zoom. Use the controls beside the model to move joints.",
+    recorded
+      ? `Deterministic ${model.side} hand reference display. Generic retargeted geometry.`
+      : "Interactive right hand and forearm physics model. Drag to orbit, scroll to zoom. Use the controls beside the model to move joints.",
   );
   renderer.domElement.setAttribute("role", "img");
   renderer.domElement.tabIndex = 0;
@@ -46,7 +56,7 @@ export function createScene(host, model) {
       side: [0.72, 0.1, 0.03],
       detail: [0.2, 0.16, 0.36],
     };
-    const palm = model.bodies.deviation;
+    const palm = model.pose("deviation");
     const target = worldPoint(palm, {
       x: 0,
       y: which === "detail" ? 0.065 : -0.03,
@@ -55,7 +65,7 @@ export function createScene(host, model) {
     orbit.target.set(target.x, target.y, target.z);
     const offset = new THREE.Vector3(...positions[which]);
     offset.y -= which === "detail" ? 0.075 : -0.035;
-    offset.applyQuaternion(palm.rotation());
+    offset.applyQuaternion(palm.rotation);
     camera.position.copy(orbit.target).add(offset);
     orbit.update();
   }
@@ -329,8 +339,8 @@ export function createScene(host, model) {
     }
   }
   const fixed = new THREE.Group();
-  fixed.position.copy(model.bodies.base.translation());
-  fixed.quaternion.copy(model.bodies.base.rotation());
+  fixed.position.copy(readPose("base").position);
+  fixed.quaternion.copy(readPose("base").rotation);
   scene.add(fixed);
   boneBetween(point(-0.013, 0, 0), point(-0.014, 0.236, 0), 0.0085, fixed);
   label("Ulna · fixed reference", fixed, point(-0.068, 0.035, 0));
@@ -351,12 +361,14 @@ export function createScene(host, model) {
   label("DIP", groups.get("index_DIP"), point(0.023, 0, 0.006));
   label("CMC", groups.get("thumb_CMC"), point(0.014, -0.016, 0.01));
   label("Wrist · 2 axes", groups.get("flex"), point(-0.065, 0, 0.006));
-  const ball = mesh(
-    new THREE.SphereGeometry(model.objectConfig.radius, 32, 24),
-    new THREE.MeshStandardMaterial({ color: "#e09b62", roughness: 0.55 }),
-    scene,
-  );
-  ball.add(
+  const ball = !recorded
+    ? mesh(
+        new THREE.SphereGeometry(model.objectConfig.radius, 32, 24),
+        new THREE.MeshStandardMaterial({ color: "#e09b62", roughness: 0.55 }),
+        scene,
+      )
+    : null;
+  ball?.add(
     new THREE.LineSegments(
       new THREE.EdgesGeometry(
         new THREE.IcosahedronGeometry(model.objectConfig.radius + 0.0002, 1),
@@ -390,7 +402,9 @@ export function createScene(host, model) {
     opacity: 0.6,
     depthTest: false,
   });
-  for (const link of model.links.filter((l) => l.kind !== "pivot")) {
+  for (const link of model.links.filter(
+    (l) => !recorded && l.kind !== "pivot",
+  )) {
     const c = link.collider;
     const half = link.shape.type === "box" ? c.halfExtents() : null;
     const geometry = half
@@ -458,7 +472,10 @@ export function createScene(host, model) {
     const links = (
       digit === "thumb" ? ["CMC", "MCP", "IP"] : ["MCP", "PIP", "DIP"]
     ).map((k) => model.links.find((l) => l.id === `${digit}_${k}`));
-    const skin = createDigitSurface(links);
+    const skin = createDigitSurface(links, [
+      ...links.map((l) => model.bind(l.id)),
+      model.bind(links[0].parent),
+    ]);
     const object = mesh(skin.geometry, materials.shell, scene);
     object.frustumCulled = false;
     shellMeshes.push(object);
@@ -498,6 +515,23 @@ export function createScene(host, model) {
   return {
     view,
     draw(options = {}, interpolate = true) {
+      if (recorded) {
+        options = {
+          ...options,
+          colliders: false,
+          contactPoints: false,
+          trails: false,
+          sensors: false,
+          jointFocus: null,
+          observation: false,
+          gravity: false,
+        };
+        scene.visible = model.valid;
+        if (!model.valid) {
+          renderer.clear();
+          return;
+        }
+      }
       worldAxes.visible = !!options.axes;
       contactDots.visible =
         !!options.contactPoints && !options.observation && !options.trial;
@@ -520,28 +554,24 @@ export function createScene(host, model) {
           lines.quaternion.copy(collider.rotation());
         }
       if (options.observation) {
-        const center = worldPoint(model.bodies.deviation, point(0, 0.065, 0));
+        const center = worldPoint(readPose("deviation"), point(0, 0.065, 0));
         const delta = new THREE.Vector3(center.x, center.y, center.z).sub(
           orbit.target,
         );
         camera.position.add(delta);
         orbit.target.add(delta);
       }
-      const poseBody = (body) => {
-        const pose = model.renderPose(body, interpolate);
-        return {
-          translation: () => pose.position,
-          rotation: () => pose.rotation,
-        };
-      };
+      const poseBody = (id) => readPose(id, interpolate);
       if (options.shell !== false)
         for (const { skin, links } of digitSkins)
-          skin.update(
-            skin.bodies.map((body) => model.renderPose(body, interpolate)),
-          );
+          skin.update([
+            ...links.map((l) => readPose(l.id, interpolate)),
+            readPose(links[0].parent, interpolate),
+          ]);
       jointGizmo.update(
         model.links.find((l) => l.id === options.jointFocus),
-        (body) => model.renderPose(body, interpolate),
+        (id) => readPose(id, interpolate),
+        options.jointFocus ? model.angle(options.jointFocus) : 0,
       );
       for (const site of markerSites) {
         const placement = options.layout?.find((s) => s.id === site.id);
@@ -568,14 +598,14 @@ export function createScene(host, model) {
       }
       for (const link of model.links) {
         const g = groups.get(link.id);
-        const pose = model.renderPose(link.body, interpolate);
+        const pose = readPose(link.id, interpolate);
         g.position.copy(pose.position);
         g.quaternion.copy(pose.rotation);
       }
-      fixed.position.copy(model.bodies.base.translation());
-      fixed.quaternion.copy(model.bodies.base.rotation());
-      fixed.visible = !options.observation;
-      ball.visible = !options.observation && !options.trial;
+      fixed.position.copy(readPose("base").position);
+      fixed.quaternion.copy(readPose("base").rotation);
+      fixed.visible = !recorded && !options.observation;
+      if (ball) ball.visible = !options.observation && !options.trial;
       gravityArrow.visible = !!options.gravity && !options.observation;
       trailGroup.visible = !!options.trails;
       for (const trail of trails) {
@@ -590,7 +620,7 @@ export function createScene(host, model) {
         const tip = link.shape.offset
           ? point(link.shape.offset.x * 2, link.shape.offset.y * 2, 0)
           : point(0, link.shape.length, 0);
-        const p = vec(worldPoint(poseBody(link.body), tip));
+        const p = vec(worldPoint(poseBody(link.id), tip));
         if (
           !trail.points.length ||
           p.distanceTo(trail.points.at(-1)) > 0.00015
@@ -600,9 +630,11 @@ export function createScene(host, model) {
           trail.line.geometry.setFromPoints(trail.points);
         }
       }
-      const ballPose = model.renderPose(model.ball, interpolate);
-      ball.position.copy(ballPose.position);
-      ball.quaternion.copy(ballPose.rotation);
+      if (ball) {
+        const ballPose = readPose("ball", interpolate);
+        ball.position.copy(ballPose.position);
+        ball.quaternion.copy(ballPose.rotation);
+      }
       connection.visible = !!options.focus;
       if (options.focus) {
         const tipId =
@@ -613,15 +645,15 @@ export function createScene(host, model) {
           const tip = link.shape.offset
             ? point(link.shape.offset.x * 2, link.shape.offset.y * 2, 0)
             : point(0, link.shape.length, 0);
-          chain.push(vec(worldPoint(poseBody(link.body), tip)));
+          chain.push(vec(worldPoint(poseBody(link.id), tip)));
           while (link) {
-            chain.push(vec(poseBody(link.body).translation()));
-            link = model.links.find((l) => l.body === link.parent);
+            chain.push(vec(poseBody(link.id).position));
+            link = model.links.find((l) => l.id === link.parent);
           }
         }
         connection.geometry.setFromPoints(chain);
       }
-      const palmPose = poseBody(model.bodies.deviation);
+      const palmPose = poseBody("deviation");
       const names = ["little", "ring", "middle", "index"];
       const bases = [-0.035, -0.012, 0.008, 0.032].map((x) =>
         vec(worldPoint(palmPose, point(x * 0.55, 0.002, 0))),
@@ -630,12 +662,12 @@ export function createScene(host, model) {
         const l = model.links.find((l) => l.id === `${name}_spread`);
         return vec(
           worldPoint(
-            poseBody(l.body),
+            poseBody(l.id),
             point(i === 0 ? -0.007 : i === 3 ? 0.007 : 0, -0.004, 0),
           ),
         );
       });
-      const q = model.renderPose(model.bodies.deviation, interpolate).rotation;
+      const q = readPose("deviation", interpolate).rotation;
       palmSurface.update(
         bases,
         heads,
@@ -668,20 +700,20 @@ export function createScene(host, model) {
             (l) => l.id === `${digit}_spread`,
           );
           const baseWorld = worldPoint(
-            poseBody(spreadLink.body),
+            poseBody(spreadLink.id),
             point(0, 0, side * 0.01),
           );
           const pts = [
             worldPoint(
-              poseBody(model.bodies.deviation),
+              poseBody("deviation"),
               point((DIGITS.indexOf(digit) - 1.5) * -0.01, 0.012, side * 0.014),
             ),
             baseWorld,
             ...links.map((l) =>
-              worldPoint(poseBody(l.body), point(0, 0, side * 0.01)),
+              worldPoint(poseBody(l.id), point(0, 0, side * 0.01)),
             ),
             worldPoint(
-              poseBody(links[2].body),
+              poseBody(links[2].id),
               point(0, links[2].shape.length, side * 0.006),
             ),
           ];

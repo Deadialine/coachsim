@@ -60,3 +60,17 @@ See RECORDING_ADAPTER for implemented contracts. Phase 00's proposed recorded-po
 | D03-06 | Preserve whole-hand visual limitations honestly | Individually closed digit envelopes are not a unified watertight hand. Surface seams and label crowding observed; no anatomy/force claim |
 
 Proposed contract and extraction paths are in KINEMATIC_MAPPING. This phase implements audit tooling only; deterministic FK, scene refactoring, mirrored rig and recorded playback remain unimplemented.
+
+## Phase 04 decisions — 2026-12-08
+
+| ID | Decision | Evidence / consequence |
+| --- | --- | --- |
+| D04-01 | Independent Rodrigues/composition/landmark evaluation with externally supplied geometry | Matches actual pinned official functions; no upstream geometry or numerical code in public bundle |
+| D04-02 | Preserve official small-angle coefficients in reference math | Display projects to unit quaternions; tiny projection difference measured separately |
+| D04-03 | Canonical metric coordinates independent of display side | Reference mirror flag explicitly mathematical; do not infer undocumented native handedness or world motion from file side |
+| D04-04 | Retarget cumulative segment rotations, including ordered thumb base | No guessed scalar motor mapping, filters, clamps or contacts; five unobserved axes fixed/display-only |
+| D04-05 | Single renderer consumes explicit poses/binds; physics adapter isolated | Recorded path imports no solver, constructs no ball/colliders and uses no fake body protocol |
+| D04-06 | Retain generic display dimensions and report distortion honestly | Maximum tested tip distortion 65.44 mm; use reference landmarks, never skin, for scientific metrics |
+| D04-07 | Local official execution with deferred annotations only | Works around upstream Python 3.12 type-annotation error without editing source/numerical functions |
+
+Detailed interface, provenance, tolerances, mirroring/normal behavior and limits are in REFERENCE_KINEMATICS. Phase 05 route/clock/playback remains unimplemented.

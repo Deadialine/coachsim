@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createHand, initPhysics } from "./physics.mjs";
 import { createScene } from "./scene.mjs";
+import { physicsSceneSource } from "./physicsSceneSource.mjs";
 import { createTrial } from "./trials.mjs";
 
 export default function HandViewport({
@@ -63,7 +64,7 @@ export default function HandViewport({
           ? createTrial(model, current.current.trial)
           : null;
         let completeReported = false;
-        scene = createScene(host.current, model);
+        scene = createScene(host.current, physicsSceneSource(model));
         scene.view(current.current.cameraView);
         engine.current = { model, scene };
         setLoading(false);

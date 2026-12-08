@@ -1,12 +1,14 @@
 import * as THREE from "three";
 import { blendDual, skinTransform, transformPoint } from "./skinning.mjs";
 // A continuous closed display mesh. No vertices participate in collision response.
-export function createDigitSurface(links) {
+export function createDigitSurface(links, bindPoses = null) {
   const bodies = [...links.map((l) => l.body), links[0].parent];
-  const bind = bodies.map((body) => ({
-    position: { ...body.translation() },
-    rotation: { ...body.rotation() },
-  }));
+  const bind =
+    bindPoses ??
+    bodies.map((body) => ({
+      position: { ...body.translation() },
+      rotation: { ...body.rotation() },
+    }));
   const lengths = links.map((l) => l.shape.length),
     total = lengths.reduce((a, b) => a + b, 0);
   const direction = links[0].shape.offset

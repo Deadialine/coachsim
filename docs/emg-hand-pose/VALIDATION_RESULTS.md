@@ -126,3 +126,26 @@ Initial visual harness used nonexistent `hand-tool-motion`; corrected to the act
 Screenshot observations: existing connected digit chains and thumb base visible, opaque palm/digit joins visibly segmented, wrist labels crowded, curled side view rendered normally. These qualitative observations do not quantify mesh intersections, force, anatomical accuracy, mirror parity, FPS or latency. Solver screenshots differ from the zero-step bind inventory by design. No reference-to-display numeric transform, metric scale, source-sign assignment or FK error tolerance was fabricated. Full acceptance evidence and unresolved Phase 04 gates are in KINEMATIC_MAPPING.
 
 Phase 03 gate complete. Commit scope is documentation/evidence and two read-only audit scripts. Existing 3D, robotics, sensor, session and local import code remains unchanged; no merge, push, deployment or Phase 04 implementation.
+
+## Phase 04 — 2026-12-08
+
+Baseline `f4e60ac`, clean requested branch; prior phases verified. Source/geometry/license pins are in [provenance.json](evidence/phase04/provenance.json). Actual official source stayed clean; input data stayed external.
+
+| Check | Exit | Actual result |
+| --- | ---: | --- |
+| `scripts/emg_fk_reference.py` with documented local arguments | 0 | 188 official float64 fixtures; 62 synthetic + 32 real cases in each native/reflected variant; [generation record](evidence/phase04/reference-generation.txt) |
+| `node scripts/verify-emg-fk.mjs <external-fixture>` | 0 | Max coordinate error 8.5265e-14 mm; matrix error 1.1369e-13; limits 1e-8 mm / 1e-9; [report](evidence/phase04/fk-parity.json) |
+| `node scripts/verify-emg-fk-browser.mjs <external-tools> <external-fixture>` | 0 | Both display sides, neutral/combined and legacy physics captured/inspected; no solver requests in reference mode, no page errors/legacy alerts; [report](evidence/phase04/visual.json) |
+| `npm test --prefix coach_sim` | 0 | **68 passed**, zero failures/skips; 14,017.383 ms; [output](evidence/phase04/npm-test.txt) |
+| `npm run build --prefix coach_sim -- --outDir ../.verification-build` | 0 | **4.04 s**, existing warning classes retained; [output](evidence/phase04/npm-build.txt) |
+| Isolated Python `test_emg_dataset.py` | 0 | **15 passed**, 0.401 s; [output](evidence/phase04/test_emg_dataset.txt) |
+| Isolated Python `test_emg_convert.py` | 0 | **3 passed**, 0.322 s; [output](evidence/phase04/test_emg_convert.txt) |
+| Isolated Python `test_reference_backend.py` | 0 | **4 passed**, 0.394 s; [output](evidence/phase04/test_reference_backend.txt) |
+
+Python commands use the same 3.12.10 isolated runtime and explicit script-path insertion documented in earlier phases. Reference tests retain separate cached MuJoCo dependencies. New tests cover noncommuting rotations, reflection/axial signs, missing/neutral distinction, determinism, unclamped angles, five unobserved axes, all legacy shape/axis/anchor/limit constants, solver-free dependency paths and reflected point/triangle orientation. Existing physics tests remain unmodified.
+
+Actual corrections: upstream `NamedTuple | Any` eager annotation raised TypeError; harness now compiles the unchanged module with deferred annotations, not numerical stubs. First static screenshots were blank after ResizeObserver resized the canvas; post-resize redraw and static component RAF rendering fixed this, and final screenshots were inspected. Early native-side naming was replaced with explicit canonical/reflected numerical conventions: display side is separate. No numeric tolerance was relaxed to obtain a pass.
+
+Reference and display are distinct: maximum display tip displacement is **65.435 mm**, and maximum quaternion-projection matrix difference is 3.449e-10. Neither is a participant anatomical accuracy measurement. Reference parity is float64 and does not reproduce a training/inference benchmark. Both-side visual evidence is a generic mirrored display, not personalized left/right calibration. No FPS/latency measurement or full physics qualification rerun was performed.
+
+Recorded fixtures, geometry, weights and transformed raw samples are not committed or deployed. The scene/adapter extraction preserves legacy public behavior; existing advisory/build warnings remain. Phase 04 acceptance complete with explicit display limitations; Phase 05 not begun. No merge, push or deployment.

@@ -154,3 +154,9 @@ This document retains the original Phase 00 audit above. Local conversion/import
 ## Phase 03 audit follow-up — 2026-12-07
 
 [KINEMATIC_MAPPING.md](KINEMATIC_MAPPING.md) now gives the complete 25-axis inventory, source paths, skin construction/draw dependency trace, official-label candidates and a proposed minimal transform contract. Its actual zero-step runtime inventory and existing-UI screenshots support Phase 03 acceptance only. No renderer extraction, recorded pose provider or Phase 04 reference mapping has been implemented. All earlier audit narratives above retain their historical scope.
+
+## Phase 04 implemented boundary
+
+The existing scene now consumes link IDs, explicit bind poses and current world poses. The legacy HandViewport supplies physicsSceneSource, which alone adapts bodies, joint angles and contact telemetry. The recordedPose provider supplies deterministic transforms from referenceFK without importing the solver. Both paths reuse the same scene, surfaces, materials and camera infrastructure.
+
+ReferenceHandViewport is a static-frame integration component, not a workspace route or recording clock. Playback remains Phase 05. Canonical reference landmarks and approximate display transforms remain separate outputs; see [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md) for measured errors, coordinate conventions and external geometry requirements.

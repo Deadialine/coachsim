@@ -95,3 +95,7 @@ This is an engineering inventory of published notices, not blanket legal clearan
 | Existing JS dependencies | Lockfile: React/ReactDOM 18.3.1, Three 0.181.2, Vite 5.4.20, fflate 0.8.2, Recharts 2.15.4: MIT; Rapier compat 0.19.3: Apache-2.0 | Preserve package notices. This is a direct-dependency inventory, not an exhaustive transitive license audit |
 
 Local-only import protects privacy and avoids accidental hosting; it does not transform noncommercial assets into unrestricted ones. Separate adapters also prevent accidental coupling of Meta research data to legacy participant sessions. Any future shared exports must carry source, modification and license provenance. Independent numerical reimplementation cannot be assumed to remove rights associated with copied geometry or derived data.
+
+## Phase 04 execution update
+
+Executed official float64 FK and skeleton mirroring at the previously pinned commit, with exact source/geometry hashes in [phase04/provenance.json](evidence/phase04/provenance.json). The fixture harness defers Python annotation evaluation to handle the upstream NamedTuple annotation error; it leaves numerical functions and checkout files unchanged. Geometry and real sample fixtures remain external. The independent browser implementation matches 188 fixtures within documented roundoff tolerances. This does not clear geometry/weight redistribution or establish participant anatomical accuracy; see [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md).

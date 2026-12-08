@@ -1,16 +1,16 @@
 # Known limitations
 
-Updated after Phase 03, 2026-12-07. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 04, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
 | Mini schema verified, physical EMG scaling unresolved | 30 files inspected with actual official loader. Keep raw-as-released EMG units; no microvolt or physiological conversion claim |
-| Local conversion/import implemented; no FK mapping or model execution | Phase 02 proves source-value preservation only. No anatomical or model-accuracy claim |
-| Scene construction and draw depend on Rapier bodies, colliders, ball and gizmo angles | Phase 03 has documented exact paths; Phase 04 extraction must remove all those dependencies for recorded mode, including bind capture, not just bypass physics stepping |
-| Existing right-hand geometry is illustrative, not calibrated | Preserve appearance but report retargeting distortion separately; no sub-degree anatomical claim |
+| Local import and reference FK implemented; no model execution | Reference numerical parity is verified, not anatomical or prediction accuracy |
+| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Static component is not mounted in the workspace; playback integration remains Phase 05 |
+| Preserved display geometry is illustrative, not calibrated | Maximum reference-to-display tip displacement is 65.435 mm in tested cases. Do not compute scientific position metrics from the visual skin |
 | Missing wrist/global and cupping targets | Five extra axes and root placement are display-only; cannot recover world posture from the 20 angles |
-| Upstream hand mirroring functions disagree on mesh x reflection | Static discrepancy (`hand.py` +1 versus `visualization.py` −1). Phase 04 must test skeleton, skin, normals and side independently |
-| Upstream metric geometry units and CoachSim basis transform not numerically checked | Pin geometry and explicitly verify scale, basis, composition and thumb order before mm metrics |
+| Upstream hand mirroring functions disagree on mesh x reflection | No upstream mesh is used. Skeleton reflection, pose reflection and existing skin rendering are independently checked; generic display mirroring is not participant-specific calibration |
+| Reference geometry is external, not bundled | Pinned source establishes mm units; numerical comparison and basis/order tests pass. Callers must verify geometry bytes/provenance; a caller-supplied provenance string is not authentication |
 | Reference labels are filtered/interpolated IK estimates, with occlusion failures | 2 kHz label rows are not independent optical observations; unknown true anatomical error; mask near-zero sentinels without masking individual zero joints |
 | Original marker trajectories, camera extrinsics, exact equipment/contact dimensions and participant calibrated models not established as released | Acquisition scene must be representative unless later file evidence establishes recorded quantities |
 | No archive-specific weight license/checksum inspection | Availability verified; inference and public redistribution not cleared. No weights downloaded |
@@ -23,7 +23,7 @@ Updated after Phase 03, 2026-12-07. The source architecture and component notice
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording playback clock remains Phase 05; legacy session import/trace behavior is unchanged |
 
-**Phase 04 readiness:** Phase 03 audit acceptance is complete. Ready for reference FK/retargeting when requested; Phase 04 has not started. Thumb order, signs, basis, geometry scale, left-hand construction and independent numerical comparison remain required gates; no mapping is yet validated.
+**Phase 05 readiness:** Phase 04 acceptance is complete. No unresolved blocker to beginning playback integration, with approximate display, absent global pose, missing-reference semantics and local geometry provenance retained. Phase 05 has not begun.
 
 
 Additional Phase 01 limits:
@@ -46,7 +46,7 @@ Additional Phase 02 limits:
 - Existing fflate/dependency advisories were not upgraded here. New import does not use ZIP/fflate or accept remote dataset URLs. Existing application and dependency security remains separate work.
 
 
-Additional Phase 03 findings:
+Historical Phase 03 findings (reference extraction and mirror validation subsequently addressed in Phase 04):
 
 - Full 25-axis inventory and explicit world bind transforms now exist, but they describe the engineering rig, not calibrated participant anatomy. UI solver poses are not exact construction rest poses.
 - Official 20-angle ordering is verified; correspondence candidates are documented without accepting signs, offsets or basis. Thumb +Y/+Z base order requires a reference-based coupled transform, not guessed FE/AA assignment.
@@ -54,3 +54,12 @@ Additional Phase 03 findings:
 - Thumb direction/axis constants are slightly nonunit and collider/skin construction uses distinct direction formulas. Preserve during extraction and quantify later; no silently corrected geometry or new accuracy claim.
 - Closed individual digit surfaces do not make a watertight whole hand. Actual screenshots show palm/digit/thenar seams and crowded labels. This audit preserves assets; it does not improve or certify anatomical surfaces.
 - Visual checks covered three existing right-hand views in Edge only, with zero page errors. No new physics qualification, full-model visual matrix, numerical retargeting, FPS/latency or tissue mechanics result.
+
+## Phase 04 limits
+
+- Official comparison uses float64 reference evaluation and 188 fixtures, including 32 sampled real rows in each reflection variant. It is not exhaustive over all recordings or a reproduced float32 inference benchmark.
+- Numerical reference landmarks remain in upstream canonical coordinates. Display handedness, root placement and the five absent wrist/cupping axes do not add measured information.
+- The upstream Python module needs deferred annotation evaluation under the validation interpreter. Numerical code is unchanged; this compatibility workaround is explicit in the fixture generator.
+- Display rotations use normalized quaternions; maximum tested matrix projection difference is 3.449e-10. Preserved link offsets/lengths introduce far larger positional distortion (65.435 mm maximum tested).
+- No geometry, real fixture angles or weights are committed. Reference display requires caller-supplied local geometry. The default provenance label is unverified; the exported expected hash does not itself authenticate input.
+- Both generic sides and thumb configurations were visually inspected in Edge; no personalized calibration, whole-hand watertightness, tissue/contact mechanics, performance or clinical validation is implied.

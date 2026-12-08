@@ -1,0 +1,1055 @@
+{
+  "version": "coachsim-display-rig-1",
+  "source": "physics.mjs at f4e60ac; immutable visual definitions only",
+  "base": {
+    "position": {
+      "x": 0,
+      "y": -0.23999999463558197,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "w": 1
+    }
+  },
+  "links": [
+    {
+      "id": "rotation",
+      "parent": "base",
+      "kind": "forearm",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "range": [
+        -80,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.24,
+        "radius": 0.025
+      },
+      "bind": {
+        "position": {
+          "x": 0,
+          "y": -0.23999999463558197,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "flex",
+      "parent": "rotation",
+      "kind": "pivot",
+      "anchor": {
+        "x": 0,
+        "y": 0.24,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        -70,
+        70
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0,
+          "y": 5.364418242947977e-9,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "deviation",
+      "parent": "flex",
+      "kind": "palm",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "range": [
+        -35,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.024,
+          0.041,
+          0.012
+        ],
+        "offset": {
+          "x": 0.012,
+          "y": 0.041,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0,
+          "y": 5.364418242947977e-9,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "index_spread",
+      "parent": "deviation",
+      "kind": "pivot",
+      "anchor": {
+        "x": 0.026,
+        "y": 0.08,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "range": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0.026000000536441803,
+          "y": 0.08000000566244125,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "index_MCP",
+      "parent": "index_spread",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.041,
+        "radius": 0.008
+      },
+      "bind": {
+        "position": {
+          "x": 0.026000000536441803,
+          "y": 0.08000000566244125,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "index_PIP",
+      "parent": "index_MCP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.041,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.024,
+        "radius": 0.007
+      },
+      "bind": {
+        "position": {
+          "x": 0.026000000536441803,
+          "y": 0.1210000067949295,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "index_DIP",
+      "parent": "index_PIP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.024,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.019,
+        "radius": 0.006
+      },
+      "bind": {
+        "position": {
+          "x": 0.026000000536441803,
+          "y": 0.14500001072883606,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "middle_spread",
+      "parent": "deviation",
+      "kind": "pivot",
+      "anchor": {
+        "x": 0.008,
+        "y": 0.087,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "range": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0.00800000037997961,
+          "y": 0.08700000494718552,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "middle_MCP",
+      "parent": "middle_spread",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.045,
+        "radius": 0.008
+      },
+      "bind": {
+        "position": {
+          "x": 0.00800000037997961,
+          "y": 0.08700000494718552,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "middle_PIP",
+      "parent": "middle_MCP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.045,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.028,
+        "radius": 0.007
+      },
+      "bind": {
+        "position": {
+          "x": 0.00800000037997961,
+          "y": 0.13199999928474426,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "middle_DIP",
+      "parent": "middle_PIP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.028,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.021,
+        "radius": 0.006
+      },
+      "bind": {
+        "position": {
+          "x": 0.00800000037997961,
+          "y": 0.1599999964237213,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "ring_CMC",
+      "parent": "deviation",
+      "kind": "metacarpal",
+      "anchor": {
+        "x": -0.0057599999999999995,
+        "y": 0.014,
+        "z": 0
+      },
+      "axis": {
+        "x": -0.8,
+        "y": -0.6,
+        "z": 0
+      },
+      "range": [
+        0,
+        20
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.06928158196808154,
+        "radius": 0.009,
+        "offset": {
+          "x": -0.0031200000000000004,
+          "y": 0.0345,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0.04507944123924214,
+          "w": 0.9989834052563424
+        }
+      },
+      "bind": {
+        "position": {
+          "x": -0.005760000087320805,
+          "y": 0.014000005088746548,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "ring_spread",
+      "parent": "ring_CMC",
+      "kind": "pivot",
+      "anchor": {
+        "x": -0.006240000000000001,
+        "y": 0.069,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "range": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": -0.012000000104308128,
+          "y": 0.08300000429153442,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "ring_MCP",
+      "parent": "ring_spread",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.042,
+        "radius": 0.008
+      },
+      "bind": {
+        "position": {
+          "x": -0.012000000104308128,
+          "y": 0.08300000429153442,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "ring_PIP",
+      "parent": "ring_MCP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.042,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.027,
+        "radius": 0.007
+      },
+      "bind": {
+        "position": {
+          "x": -0.012000000104308128,
+          "y": 0.125,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "ring_DIP",
+      "parent": "ring_PIP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.027,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.02,
+        "radius": 0.006
+      },
+      "bind": {
+        "position": {
+          "x": -0.012000000104308128,
+          "y": 0.15199999511241913,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "little_CMC",
+      "parent": "deviation",
+      "kind": "metacarpal",
+      "anchor": {
+        "x": -0.0144,
+        "y": 0.014,
+        "z": 0
+      },
+      "axis": {
+        "x": -0.8,
+        "y": -0.6,
+        "z": 0
+      },
+      "range": [
+        0,
+        30
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.06006130201718907,
+        "radius": 0.009,
+        "offset": {
+          "x": -0.0078,
+          "y": 0.028999999999999998,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0.13099612379334524,
+          "w": 0.991382880400463
+        }
+      },
+      "bind": {
+        "position": {
+          "x": -0.014399999752640724,
+          "y": 0.014000005088746548,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "little_spread",
+      "parent": "little_CMC",
+      "kind": "pivot",
+      "anchor": {
+        "x": -0.0156,
+        "y": 0.057999999999999996,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "range": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": -0.029999999329447746,
+          "y": 0.07200000435113907,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "little_MCP",
+      "parent": "little_spread",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.032,
+        "radius": 0.0065
+      },
+      "bind": {
+        "position": {
+          "x": -0.029999999329447746,
+          "y": 0.07200000435113907,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "little_PIP",
+      "parent": "little_MCP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.032,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.02,
+        "radius": 0.0055
+      },
+      "bind": {
+        "position": {
+          "x": -0.029999999329447746,
+          "y": 0.10400000214576721,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "little_DIP",
+      "parent": "little_PIP",
+      "kind": "finger",
+      "anchor": {
+        "x": 0,
+        "y": 0.02,
+        "z": 0
+      },
+      "axis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "range": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.017,
+        "radius": 0.0045
+      },
+      "bind": {
+        "position": {
+          "x": -0.029999999329447746,
+          "y": 0.12400000542402267,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "opposition",
+      "parent": "deviation",
+      "kind": "pivot",
+      "anchor": {
+        "x": 0.032,
+        "y": 0.022,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "range": [
+        0,
+        65
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0.03200000151991844,
+          "y": 0.022000005468726158,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "thumb_CMC",
+      "parent": "opposition",
+      "kind": "thumb",
+      "anchor": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "axis": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "range": [
+        0,
+        40
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.038,
+        "radius": 0.009,
+        "offset": {
+          "x": 0.01368,
+          "y": 0.013185999999999998,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -0.391152144312159,
+          "w": 0.9203260291874831
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0.03200000151991844,
+          "y": 0.022000005468726158,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "thumb_MCP",
+      "parent": "thumb_CMC",
+      "kind": "thumb",
+      "anchor": {
+        "x": 0.02736,
+        "y": 0.026371999999999996,
+        "z": 0
+      },
+      "axis": {
+        "x": -0.694,
+        "y": 0.72,
+        "z": 0
+      },
+      "range": [
+        0,
+        60
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.03,
+        "radius": 0.009,
+        "offset": {
+          "x": 0.010799999999999999,
+          "y": 0.010409999999999999,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -0.391152144312159,
+          "w": 0.9203260291874831
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0.05936000123620033,
+          "y": 0.04837200418114662,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    },
+    {
+      "id": "thumb_IP",
+      "parent": "thumb_MCP",
+      "kind": "thumb",
+      "anchor": {
+        "x": 0.021599999999999998,
+        "y": 0.020819999999999998,
+        "z": 0
+      },
+      "axis": {
+        "x": -0.694,
+        "y": 0.72,
+        "z": 0
+      },
+      "range": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.024,
+        "radius": 0.009,
+        "offset": {
+          "x": 0.00864,
+          "y": 0.008328,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -0.391152144312159,
+          "w": 0.9203260291874831
+        }
+      },
+      "bind": {
+        "position": {
+          "x": 0.0809599980711937,
+          "y": 0.06919200718402863,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+          "w": 1
+        }
+      }
+    }
+  ]
+}
