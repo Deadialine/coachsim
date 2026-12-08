@@ -104,3 +104,25 @@ Two browser-test iterations exposed issues: an exact label lookup could not iden
 Build retains existing Vite/PostCSS/Browserslist/large-chunk warnings and external output-directory notice. The 17 dependency advisories documented in Phase 00 were not upgraded or freshly audited. New importer avoids fflate/ZIP decompression and never fetches a participant URL. Runtime/browser acceptance is for the local importer, not new hand rendering. No FPS, whole-browser peak memory, inference/FK/anatomical accuracy or benchmark result is claimed. Algorithmic request/cache bounds and observed cache bytes are documented separately in RECORDING_ADAPTER.
 
 Acceptance complete for Phase 02 only. Production changes are the isolated local data modules and Data Logs mount; legacy graphics, renderer, physics, schemas and session exports are unchanged. No merge, push, public dataset bundle, deployment or Phase 03 implementation.
+
+## Phase 03 — 2026-12-07
+
+Baseline `803cb4a`, clean branch `docs/emg-hand-pose-lab`. Phases 00–02 prerequisites were verified from committed architecture, schema, source pins and acceptance evidence; existing import regression tests were rerun. No production code or dependency change. Source-level trace covered scene, skin, palm, frame helpers, joint gizmo, controller and physics definitions. The existing upstream checkout was clean at `5f6f62b1a0a08426adffe55900842e75a8adb38c`; constants and FK wrapper hashes are retained in [provenance.json](evidence/phase03/provenance.json). No new upstream FK execution or data download.
+
+| Command/check from repository root | Exit | Actual result |
+| --- | ---: | --- |
+| `node scripts/audit-hand-rig.mjs` | 0 | 25 unique joints, five finite bind surfaces (1,178 vertices / 2,352 triangles each), zero solver steps; [log](evidence/phase03/rig-audit.txt), [inventory/source hashes](evidence/phase03/rig-inventory.json) |
+| `node scripts/audit-hand-rig-browser.mjs <external-playwright-node_modules>` with Vite loopback port 5178 | 0 | Three existing UI views captured in Edge 158.0.4370.61 and visually inspected; zero page errors/viewport alerts; [report](evidence/phase03/visual.json), screenshots linked in KINEMATIC_MAPPING |
+| `npm test --prefix coach_sim` | 0 | **62/62 passed**, no failures/skips; 14,553.578 ms; [output](evidence/phase03/npm-test.txt) |
+| `npm run build --prefix coach_sim -- --outDir ../.verification-build` | 0 | Build passed in **4.74 s**; [output](evidence/phase03/npm-build.txt) |
+| Isolated Python `scripts/test_emg_dataset.py` | 0 | **15/15 passed**, 0.507 s; [output](evidence/phase03/test_emg_dataset.txt) |
+| Isolated Python `scripts/test_emg_convert.py` | 0 | **3/3 passed**, 0.383 s; [output](evidence/phase03/test_emg_convert.txt) |
+| Isolated Python `scripts/test_reference_backend.py` | 0 | **4/4 passed**, 0.404 s; [output](evidence/phase03/test_reference_backend.txt) |
+
+Python invocation uses the unchanged isolated 3.12.10 runtime: `$p = Join-Path $env:LOCALAPPDATA 'CoachSimResearch/python312/python.exe'`, then `& $p -c "import sys,runpy;sys.path.insert(0,'scripts');runpy.run_path('scripts/test_emg_dataset.py',run_name='__main__')"` (substitute the other test filenames). Node 24.11.0 and the existing local dependency environment were reused; this is not a fresh CI installation.
+
+Initial visual harness used nonexistent `hand-tool-motion`; corrected to the actual `hand-tool-move` ID after reading the UI source. The final harness passed. This was an audit-script selector error, not an application rendering failure. Existing Rapier initialization deprecation, Vite/PostCSS/Browserslist/large-chunk warnings remain; no source/dependency upgrades were necessary to complete this audit. Security advisories from Phase 00 remain unresolved and were not freshly audited.
+
+Screenshot observations: existing connected digit chains and thumb base visible, opaque palm/digit joins visibly segmented, wrist labels crowded, curled side view rendered normally. These qualitative observations do not quantify mesh intersections, force, anatomical accuracy, mirror parity, FPS or latency. Solver screenshots differ from the zero-step bind inventory by design. No reference-to-display numeric transform, metric scale, source-sign assignment or FK error tolerance was fabricated. Full acceptance evidence and unresolved Phase 04 gates are in KINEMATIC_MAPPING.
+
+Phase 03 gate complete. Commit scope is documentation/evidence and two read-only audit scripts. Existing 3D, robotics, sensor, session and local import code remains unchanged; no merge, push, deployment or Phase 04 implementation.

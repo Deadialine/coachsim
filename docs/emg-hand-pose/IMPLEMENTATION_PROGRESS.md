@@ -5,7 +5,8 @@
 | 00 Repository audit | **Documentation acceptance complete, 2026-12-07** | [ARCHITECTURE.md](ARCHITECTURE.md), [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md), [VALIDATION_RESULTS.md](VALIDATION_RESULTS.md) |
 | 01 Dataset acquisition and inspection | **Acceptance complete, 2026-12-07** | [DATASET_SCHEMA.md](DATASET_SCHEMA.md), [actual inspection](evidence/phase01/inspection.json) |
 | 02 Recording adapter and local import | **Acceptance complete, 2026-12-07** | [RECORDING_ADAPTER.md](RECORDING_ADAPTER.md), [roundtrip](evidence/phase02/roundtrip.json), [browser](evidence/phase02/browser.json) |
-| 03–14 | **Not started** | No dependent implementation or acceptance claimed |
+| 03 Existing hand asset and rig audit | **Acceptance complete, 2026-12-07** | [KINEMATIC_MAPPING.md](KINEMATIC_MAPPING.md), [rig inventory](evidence/phase03/rig-inventory.json), [visual evidence](evidence/phase03/visual.json) |
+| 04–14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -46,3 +47,14 @@ Delivered immutable-source offline conversion, versioned indexed binary recordin
 Acceptance: two real recordings converted, every one of 285,326 rows roundtripped exactly to HDF5, original hashes unchanged; 10 HDF5 probes compared exactly through browser adapter and worker, including chunk boundaries. Actual browser folder import, availability/side filters, timestamp/sample access, invalid-index recovery, tab state preservation and disconnect passed. Tests cover corrupt/missing files, identity/units/index disagreement, nonfinite values, invalid masks, cancellation, cache bounds, read-only behavior and failed conversion cleanup.
 
 Tests/build and actual browser/network observations are recorded in VALIDATION_RESULTS. No recordings, converted binaries, raw probes or weights are committed. No merge, push or deployment. **Ready for Phase 03 rig audit; Phase 03 has not started.** Physical EMG scaling, later FK/inference validation, benchmark coverage, browser portability and existing dependency advisories remain explicit limitations.
+
+
+### Phase 03 — 2026-12-07
+
+Started from clean `803cb4a` on the requested branch. Read all six governing documents and verified Phase 00 architecture, Phase 01 source/schema evidence and Phase 02 exact roundtrip/browser acceptance. Current hand, renderer, physics and Phase 02 adapter remain unchanged.
+
+Delivered KINEMATIC_MAPPING: 25 axes, parent-local centers, runtime world bind poses, units, limits, handedness and thumb order; 20 official-label correspondence candidates with signs/bases explicitly unverified; construction/draw dependency inventory and proposed value-only transform interface. Added reproducible read-only rig and browser audit scripts plus actual screenshots, source hashes and test evidence. The local official source checkout is clean at the existing pinned commit.
+
+Actual inventory: 25 unique joints, five finite digit bind meshes, no physics steps in the inventory. Actual UI inspection: open anatomy, opaque palmar surface and curled side anatomy, no page errors/viewport alerts. Visible surface seams and label overlap documented; no anatomical or left-hand accuracy inferred. 62 JavaScript and 22 Python tests passed; production build passed. Full commands/results in VALIDATION_RESULTS.
+
+**Phase 03 acceptance complete; ready for Phase 04 reference FK/retargeting when requested. Phase 04 has not started.** Thumb mapping, side mirroring, reference units/geometry and independent numerical parity remain required gates. No production changes, data/weight copies, merge, push or deployment.

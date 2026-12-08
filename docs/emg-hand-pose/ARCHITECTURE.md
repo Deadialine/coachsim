@@ -150,3 +150,7 @@ Phase 01 is **ready for a scoped acquisition/inspection execution**, not started
 ## Phase 02 implementation note — 2026-12-07
 
 This document retains the original Phase 00 audit above. Local conversion/import is now implemented as described in [RECORDING_ADAPTER.md](RECORDING_ADAPTER.md): independent format and immutable source, indexed File slices, bounded worker reads, cancellation/generation guards and local inspector inside Data Logs. The legacy ZIP/session schema and physics/renderer are unchanged. Recorded pose providers, clock and rig mapping remain future work, not implied by the adapter. Phase 01 and 02 acceptance results are in IMPLEMENTATION_PROGRESS and VALIDATION_RESULTS.
+
+## Phase 03 audit follow-up — 2026-12-07
+
+[KINEMATIC_MAPPING.md](KINEMATIC_MAPPING.md) now gives the complete 25-axis inventory, source paths, skin construction/draw dependency trace, official-label candidates and a proposed minimal transform contract. Its actual zero-step runtime inventory and existing-UI screenshots support Phase 03 acceptance only. No renderer extraction, recorded pose provider or Phase 04 reference mapping has been implemented. All earlier audit narratives above retain their historical scope.

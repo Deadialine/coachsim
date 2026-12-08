@@ -1,0 +1,1392 @@
+{
+  "kind": "existing-engineering-rig-audit",
+  "physicsSteps": 0,
+  "basePositionM": {
+    "x": 0,
+    "y": -0.23999999463558197,
+    "z": 0
+  },
+  "baseRotation": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "w": 1
+  },
+  "jointCount": 25,
+  "joints": [
+    {
+      "id": "rotation",
+      "parent": "base",
+      "kind": "forearm",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -80,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.24,
+        "radius": 0.025
+      },
+      "initialWorldCenterM": {
+        "x": 0,
+        "y": -0.23999999463558197,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "flex",
+      "parent": "rotation",
+      "kind": "pivot",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.24,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -70,
+        70
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0,
+        "y": 5.364418242947977e-9,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "deviation",
+      "parent": "flex",
+      "kind": "palm",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -35,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.024,
+          0.041,
+          0.012
+        ],
+        "offset": {
+          "x": 0.012,
+          "y": 0.041,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0,
+        "y": 5.364418242947977e-9,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "index_spread",
+      "parent": "deviation",
+      "kind": "pivot",
+      "parentLocalAnchorM": {
+        "x": 0.026,
+        "y": 0.08,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0.026000000536441803,
+        "y": 0.08000000566244125,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "index_MCP",
+      "parent": "index_spread",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.041,
+        "radius": 0.008
+      },
+      "initialWorldCenterM": {
+        "x": 0.026000000536441803,
+        "y": 0.08000000566244125,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "index_PIP",
+      "parent": "index_MCP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.041,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.024,
+        "radius": 0.007
+      },
+      "initialWorldCenterM": {
+        "x": 0.026000000536441803,
+        "y": 0.1210000067949295,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "index_DIP",
+      "parent": "index_PIP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.024,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.019,
+        "radius": 0.006
+      },
+      "initialWorldCenterM": {
+        "x": 0.026000000536441803,
+        "y": 0.14500001072883606,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "middle_spread",
+      "parent": "deviation",
+      "kind": "pivot",
+      "parentLocalAnchorM": {
+        "x": 0.008,
+        "y": 0.087,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0.00800000037997961,
+        "y": 0.08700000494718552,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "middle_MCP",
+      "parent": "middle_spread",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.045,
+        "radius": 0.008
+      },
+      "initialWorldCenterM": {
+        "x": 0.00800000037997961,
+        "y": 0.08700000494718552,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "middle_PIP",
+      "parent": "middle_MCP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.045,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.028,
+        "radius": 0.007
+      },
+      "initialWorldCenterM": {
+        "x": 0.00800000037997961,
+        "y": 0.13199999928474426,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "middle_DIP",
+      "parent": "middle_PIP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.028,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.021,
+        "radius": 0.006
+      },
+      "initialWorldCenterM": {
+        "x": 0.00800000037997961,
+        "y": 0.1599999964237213,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "ring_CMC",
+      "parent": "deviation",
+      "kind": "metacarpal",
+      "parentLocalAnchorM": {
+        "x": -0.0057599999999999995,
+        "y": 0.014,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -0.8,
+        "y": -0.6,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        20
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.06928158196808154,
+        "radius": 0.009,
+        "offset": {
+          "x": -0.0031200000000000004,
+          "y": 0.0345,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0.04507944123924214,
+          "w": 0.9989834052563424
+        }
+      },
+      "initialWorldCenterM": {
+        "x": -0.005760000087320805,
+        "y": 0.014000005088746548,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "ring_spread",
+      "parent": "ring_CMC",
+      "kind": "pivot",
+      "parentLocalAnchorM": {
+        "x": -0.006240000000000001,
+        "y": 0.069,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": -0.012000000104308128,
+        "y": 0.08300000429153442,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "ring_MCP",
+      "parent": "ring_spread",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.042,
+        "radius": 0.008
+      },
+      "initialWorldCenterM": {
+        "x": -0.012000000104308128,
+        "y": 0.08300000429153442,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "ring_PIP",
+      "parent": "ring_MCP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.042,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.027,
+        "radius": 0.007
+      },
+      "initialWorldCenterM": {
+        "x": -0.012000000104308128,
+        "y": 0.125,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "ring_DIP",
+      "parent": "ring_PIP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.027,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.02,
+        "radius": 0.006
+      },
+      "initialWorldCenterM": {
+        "x": -0.012000000104308128,
+        "y": 0.15199999511241913,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "little_CMC",
+      "parent": "deviation",
+      "kind": "metacarpal",
+      "parentLocalAnchorM": {
+        "x": -0.0144,
+        "y": 0.014,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -0.8,
+        "y": -0.6,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        30
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.06006130201718907,
+        "radius": 0.009,
+        "offset": {
+          "x": -0.0078,
+          "y": 0.028999999999999998,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0.13099612379334524,
+          "w": 0.991382880400463
+        }
+      },
+      "initialWorldCenterM": {
+        "x": -0.014399999752640724,
+        "y": 0.014000005088746548,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "little_spread",
+      "parent": "little_CMC",
+      "kind": "pivot",
+      "parentLocalAnchorM": {
+        "x": -0.0156,
+        "y": 0.057999999999999996,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 0,
+        "z": -1
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -20,
+        20
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": -0.029999999329447746,
+        "y": 0.07200000435113907,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "little_MCP",
+      "parent": "little_spread",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        -10,
+        90
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.032,
+        "radius": 0.0065
+      },
+      "initialWorldCenterM": {
+        "x": -0.029999999329447746,
+        "y": 0.07200000435113907,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "little_PIP",
+      "parent": "little_MCP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.032,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        110
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.02,
+        "radius": 0.0055
+      },
+      "initialWorldCenterM": {
+        "x": -0.029999999329447746,
+        "y": 0.10400000214576721,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "little_DIP",
+      "parent": "little_PIP",
+      "kind": "finger",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0.02,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -1,
+        "y": 0,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.017,
+        "radius": 0.0045
+      },
+      "initialWorldCenterM": {
+        "x": -0.029999999329447746,
+        "y": 0.12400000542402267,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "opposition",
+      "parent": "deviation",
+      "kind": "pivot",
+      "parentLocalAnchorM": {
+        "x": 0.032,
+        "y": 0.022,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 1,
+        "z": 0
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        65
+      ],
+      "shape": {
+        "type": "box",
+        "half": [
+          0.03,
+          0.025,
+          0.018
+        ],
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0.03200000151991844,
+        "y": 0.022000005468726158,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "thumb_CMC",
+      "parent": "opposition",
+      "kind": "thumb",
+      "parentLocalAnchorM": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "localAxis": {
+        "x": 0,
+        "y": 0,
+        "z": 1
+      },
+      "axisLength": 1,
+      "rangeDeg": [
+        0,
+        40
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.038,
+        "radius": 0.009,
+        "offset": {
+          "x": 0.01368,
+          "y": 0.013185999999999998,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -0.391152144312159,
+          "w": 0.9203260291874831
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0.03200000151991844,
+        "y": 0.022000005468726158,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "thumb_MCP",
+      "parent": "thumb_CMC",
+      "kind": "thumb",
+      "parentLocalAnchorM": {
+        "x": 0.02736,
+        "y": 0.026371999999999996,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -0.694,
+        "y": 0.72,
+        "z": 0
+      },
+      "axisLength": 1.000017999838003,
+      "rangeDeg": [
+        0,
+        60
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.03,
+        "radius": 0.009,
+        "offset": {
+          "x": 0.010799999999999999,
+          "y": 0.010409999999999999,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -0.391152144312159,
+          "w": 0.9203260291874831
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0.05936000123620033,
+        "y": 0.04837200418114662,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    },
+    {
+      "id": "thumb_IP",
+      "parent": "thumb_MCP",
+      "kind": "thumb",
+      "parentLocalAnchorM": {
+        "x": 0.021599999999999998,
+        "y": 0.020819999999999998,
+        "z": 0
+      },
+      "localAxis": {
+        "x": -0.694,
+        "y": 0.72,
+        "z": 0
+      },
+      "axisLength": 1.000017999838003,
+      "rangeDeg": [
+        0,
+        80
+      ],
+      "shape": {
+        "type": "capsule",
+        "length": 0.024,
+        "radius": 0.009,
+        "offset": {
+          "x": 0.00864,
+          "y": 0.008328,
+          "z": 0
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": -0.391152144312159,
+          "w": 0.9203260291874831
+        }
+      },
+      "initialWorldCenterM": {
+        "x": 0.0809599980711937,
+        "y": 0.06919200718402863,
+        "z": 0
+      },
+      "initialWorldRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "w": 1
+      },
+      "initialRelativeAngleDeg": 0
+    }
+  ],
+  "skins": [
+    {
+      "digit": "index",
+      "linkIds": [
+        "index_MCP",
+        "index_PIP",
+        "index_DIP"
+      ],
+      "parentId": "index_spread",
+      "vertices": 1178,
+      "triangles": 2352,
+      "bind": [
+        {
+          "position": {
+            "x": 0.026000000536441803,
+            "y": 0.08000000566244125,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.026000000536441803,
+            "y": 0.1210000067949295,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.026000000536441803,
+            "y": 0.14500001072883606,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.026000000536441803,
+            "y": 0.08000000566244125,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        }
+      ]
+    },
+    {
+      "digit": "middle",
+      "linkIds": [
+        "middle_MCP",
+        "middle_PIP",
+        "middle_DIP"
+      ],
+      "parentId": "middle_spread",
+      "vertices": 1178,
+      "triangles": 2352,
+      "bind": [
+        {
+          "position": {
+            "x": 0.00800000037997961,
+            "y": 0.08700000494718552,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.00800000037997961,
+            "y": 0.13199999928474426,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.00800000037997961,
+            "y": 0.1599999964237213,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.00800000037997961,
+            "y": 0.08700000494718552,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        }
+      ]
+    },
+    {
+      "digit": "ring",
+      "linkIds": [
+        "ring_MCP",
+        "ring_PIP",
+        "ring_DIP"
+      ],
+      "parentId": "ring_spread",
+      "vertices": 1178,
+      "triangles": 2352,
+      "bind": [
+        {
+          "position": {
+            "x": -0.012000000104308128,
+            "y": 0.08300000429153442,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": -0.012000000104308128,
+            "y": 0.125,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": -0.012000000104308128,
+            "y": 0.15199999511241913,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": -0.012000000104308128,
+            "y": 0.08300000429153442,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        }
+      ]
+    },
+    {
+      "digit": "little",
+      "linkIds": [
+        "little_MCP",
+        "little_PIP",
+        "little_DIP"
+      ],
+      "parentId": "little_spread",
+      "vertices": 1178,
+      "triangles": 2352,
+      "bind": [
+        {
+          "position": {
+            "x": -0.029999999329447746,
+            "y": 0.07200000435113907,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": -0.029999999329447746,
+            "y": 0.10400000214576721,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": -0.029999999329447746,
+            "y": 0.12400000542402267,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": -0.029999999329447746,
+            "y": 0.07200000435113907,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        }
+      ]
+    },
+    {
+      "digit": "thumb",
+      "linkIds": [
+        "thumb_CMC",
+        "thumb_MCP",
+        "thumb_IP"
+      ],
+      "parentId": "opposition",
+      "vertices": 1178,
+      "triangles": 2352,
+      "bind": [
+        {
+          "position": {
+            "x": 0.03200000151991844,
+            "y": 0.022000005468726158,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.05936000123620033,
+            "y": 0.04837200418114662,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.0809599980711937,
+            "y": 0.06919200718402863,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        },
+        {
+          "position": {
+            "x": 0.03200000151991844,
+            "y": 0.022000005468726158,
+            "z": 0
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+            "w": 1
+          }
+        }
+      ]
+    }
+  ],
+  "sourceSha256": {
+    "coach_sim/src/hand/physics.mjs": "b013efa625f71f093d69d8f410fd5aa4df21ab48dcc5cb98e14574a904839c99",
+    "coach_sim/src/hand/scene.mjs": "ec18a4bc123a7ae6049c7754f984df2406c337e0230e11ff3522c85a3345bc6c",
+    "coach_sim/src/hand/HandViewport.jsx": "178208630fa61d3997c0645b2181487d4f83f96ecf7b4d93e173f28fa494c33e",
+    "coach_sim/src/hand/digitSurface.mjs": "bb3f60fea952f198c9acce55c8751c5422c0de66fa7c98a00503ba686d400a90",
+    "coach_sim/src/hand/palmSurface.mjs": "ae6d39cf61aaae9c236fd2c4b254d5dd78c065373502793e2e75700751bfd978",
+    "coach_sim/src/hand/skinning.mjs": "6f99e7a458a257eb7d883aa19cf219ff8a59d61bb9456c29f1a2e45374483549",
+    "coach_sim/src/hand/frames.mjs": "00e0d6c855d4693c81b16c89b5e717fc2e3ff72b155ec3e31891a82eec2e5344",
+    "coach_sim/src/hand/jointGizmo.mjs": "15220ba2783849442d7871bd47c996b150787d2d13600face605cb4472fd51cd",
+    "coach_sim/src/hand/controls.mjs": "fe4044aa87a7a7a8689049b1ffd1f68142282421f2ebe09fc4a7157846e6fcb8"
+  }
+}

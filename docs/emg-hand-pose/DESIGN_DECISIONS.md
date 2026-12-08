@@ -47,3 +47,16 @@ Actual dtype/interval/side/mask questions deferred in Phase 00 are now resolved 
 | D02-08 | Chunk validation is lazy in browser, exhaustive offline | Opening verifies manifest/index and first chunk; every accessed chunk validates hash/content. Offline roundtrip verifies all converted rows. Do not claim unread chunks were verified by opening alone |
 
 See RECORDING_ADAPTER for implemented contracts. Phase 00's proposed recorded-pose/physics separation is preserved: this adapter has no renderer or physics dependency. Worker parsing and generation-token cancellation are now implemented; recording clock, FK and shared playback synchronization remain later-phase work.
+
+## Phase 03 decisions — 2026-12-07
+
+| ID | Decision | Evidence / consequence |
+| --- | --- | --- |
+| D03-01 | Record construction bind independently of solved UI pose | Actual zero-step rig inventory contains all 25 anchors/axes/poses; screenshots are qualitative solved states, not reference fixtures |
+| D03-02 | Keep body joint origins separate from shape/skin axes | Thumb collider offsets/rotations and oblique segment direction are not its body orientation; preserve exact constants and measure discrepancies later |
+| D03-03 | Treat thumb base mapping as a coupled two-axis problem | Existing +Y opposition then +Z CMC does not establish equivalence to official CMC FE/AA. No direct source-index assignment accepted |
+| D03-04 | Retain pure skinning; replace constructor and draw body dependencies later | Explicit world bind/current transforms, IDs and immutable visual definitions; no fake Rapier body objects or second renderer |
+| D03-05 | Separate declared candidate correspondence from accepted numerical mapping | Official 20-label order verified, all signs/rest/basis and both sides still require Phase 04 reference fixtures |
+| D03-06 | Preserve whole-hand visual limitations honestly | Individually closed digit envelopes are not a unified watertight hand. Surface seams and label crowding observed; no anatomy/force claim |
+
+Proposed contract and extraction paths are in KINEMATIC_MAPPING. This phase implements audit tooling only; deterministic FK, scene refactoring, mirrored rig and recorded playback remain unimplemented.

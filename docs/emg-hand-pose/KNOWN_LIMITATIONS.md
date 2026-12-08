@@ -1,12 +1,12 @@
 # Known limitations
 
-Updated after Phase 02, 2026-12-07. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 03, 2026-12-07. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
 | Mini schema verified, physical EMG scaling unresolved | 30 files inspected with actual official loader. Keep raw-as-released EMG units; no microvolt or physiological conversion claim |
 | Local conversion/import implemented; no FK mapping or model execution | Phase 02 proves source-value preservation only. No anatomical or model-accuracy claim |
-| Scene construction and draw depend on Rapier bodies, colliders, ball and gizmo angles | Phase 03/04 extraction must remove all those dependencies for recorded mode, including bind capture, not just bypass physics stepping |
+| Scene construction and draw depend on Rapier bodies, colliders, ball and gizmo angles | Phase 03 has documented exact paths; Phase 04 extraction must remove all those dependencies for recorded mode, including bind capture, not just bypass physics stepping |
 | Existing right-hand geometry is illustrative, not calibrated | Preserve appearance but report retargeting distortion separately; no sub-degree anatomical claim |
 | Missing wrist/global and cupping targets | Five extra axes and root placement are display-only; cannot recover world posture from the 20 angles |
 | Upstream hand mirroring functions disagree on mesh x reflection | Static discrepancy (`hand.py` +1 versus `visualization.py` −1). Phase 04 must test skeleton, skin, normals and side independently |
@@ -23,7 +23,7 @@ Updated after Phase 02, 2026-12-07. The source architecture and component notice
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording playback clock remains Phase 05; legacy session import/trace behavior is unchanged |
 
-**Phase 03 readiness:** Phase 02 acceptance is complete. Ready for the existing-asset/rig audit when requested; Phase 03 has not started. All later FK, anatomy, inference and license gates remain open.
+**Phase 04 readiness:** Phase 03 audit acceptance is complete. Ready for reference FK/retargeting when requested; Phase 04 has not started. Thumb order, signs, basis, geometry scale, left-hand construction and independent numerical comparison remain required gates; no mapping is yet validated.
 
 
 Additional Phase 01 limits:
@@ -44,3 +44,13 @@ Additional Phase 02 limits:
 - Browser integrity checks are per accessed chunk; corruption in unread chunks is discovered when read. Offline verification compared every converted row. Local manifests are integrity records, not authenticated publisher signatures.
 - The existing site requests Google Fonts CSS/font resources. Browser evidence reports those GETs and zero non-GET requests; no participant bytes were uploaded. Do not call the whole application network-free.
 - Existing fflate/dependency advisories were not upgraded here. New import does not use ZIP/fflate or accept remote dataset URLs. Existing application and dependency security remains separate work.
+
+
+Additional Phase 03 findings:
+
+- Full 25-axis inventory and explicit world bind transforms now exist, but they describe the engineering rig, not calibrated participant anatomy. UI solver poses are not exact construction rest poses.
+- Official 20-angle ordering is verified; correspondence candidates are documented without accepting signs, offsets or basis. Thumb +Y/+Z base order requires a reference-based coupled transform, not guessed FE/AA assignment.
+- Left-hand geometry is not implemented. A palmar camera view does not establish left-hand parity; mirrored axes, normals, winding and thumb order remain unvalidated.
+- Thumb direction/axis constants are slightly nonunit and collider/skin construction uses distinct direction formulas. Preserve during extraction and quantify later; no silently corrected geometry or new accuracy claim.
+- Closed individual digit surfaces do not make a watertight whole hand. Actual screenshots show palm/digit/thenar seams and crowded labels. This audit preserves assets; it does not improve or certify anatomical surfaces.
+- Visual checks covered three existing right-hand views in Edge only, with zero page errors. No new physics qualification, full-model visual matrix, numerical retargeting, FPS/latency or tissue mechanics result.
