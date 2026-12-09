@@ -227,3 +227,26 @@ Initial browser harness counted all appearances of MPU6050 (including diagram/UI
 The emg2pose publication was directly re-read for channel topology and released left-hand sign correction. Related Nature/PMC indexed primary descriptions distinguish physical contact count from channel count; direct full-text requests were unavailable. This limits exact physical-geometry verification and is explicitly documented, rather than asserting participant-specific or exact auxiliary wiring. No upstream CAD/figure asset was copied.
 
 Existing dependency advisories and Vite/PostCSS/Browserslist/large-chunk warnings remain. No raw fixtures, recordings, reference geometry, weights, generated dist or lockfile changes committed. No new clinical, anatomical, force, contact-impedance or broad performance claim. Phase 07 complete with stated schematic limits; Phase 08 not begun. No merge, push or deployment.
+
+## Phase 08 — 2026-12-08
+
+Prerequisites: Phase 00–07 completion records and evidence present; clean starting branch `docs/emg-hand-pose-lab` at `696201a`. Read the six governing documents and inspected scene, import/playback, band assets, clock and existing browser harnesses. Re-read the primary publication Appendix B.1–B.2.1. MASTER_SPECIFICATION.md and PHASES.md remain unchanged.
+
+| Check | Exit | Actual result |
+| --- | --- | --- |
+| `npm test --prefix coach_sim` | 0 | **84/84 passed**, 18,790.9546 ms; [log](evidence/phase08/npm-test.txt) |
+| `npm run build --prefix coach_sim -- --outDir ../.verification-build` | 0 | Production build passed; [log](evidence/phase08/build.txt) |
+| Isolated Python 3.12 `scripts/test_emg_dataset.py` | 0 | **15 passed**, 0.988 s; [log](evidence/phase08/test_emg_dataset.txt) |
+| Isolated Python 3.12 `scripts/test_emg_convert.py` | 0 | **3 passed**, 0.612 s; [log](evidence/phase08/test_emg_convert.txt) |
+| Isolated Python 3.12 `scripts/test_reference_backend.py` | 0 | **4 passed**, 0.634 s; [log](evidence/phase08/test_reference_backend.txt) |
+| `scripts/verify-emg-laboratory-browser.mjs` | 0 | Six equipment controls, six bounded procedure steps, camera buttons, orbit image change, source table, 390px layout, three teardown/remount cycles; [report](evidence/phase08/laboratory-browser.json) |
+| `scripts/verify-emg-playback-browser.mjs` | 0 | Two real mini recordings/10 source probes, invalid labels, geometry hash checks, transport, switching to reconstruction during playback, retained row, legacy session/export readiness; [report](evidence/phase08/playback-regression/browser.json) |
+| `scripts/verify-emg-signals-browser.mjs` | 0 | 480 channel comparisons, actual HDF5/NumPy signal parity, no live hand/signal cursor mismatch, retained controls; [report](evidence/phase08/signal-regression/signals-browser.json) |
+
+Browser tools and all data/reference probes were external under LOCALAPPDATA/CoachSimResearch; pinned geometry remained in the external upstream checkout. Browser scripts use the existing local Vite URL on port 5178 and Edge 158.0.4370.61. Their arguments are documented in the script headers and previous phase instructions. No upload occurred. Python commands use `sys.path.insert(0,'scripts')` and `runpy.run_path(...,run_name='__main__')` as in preceding phases.
+
+Two new procedural tests check 26 distinct camera sites, six equipment groups, two bands with 64 sensing-contact meshes and complete procedure targets/disclosures. These are implementation checks, not experimental measurements. Existing 82 JS and 22 Python tests still pass. Final numerical regression maximum absolute RMS difference was 3.3857361358968774e-12 raw units and PSD difference 3.730349362740526e-14, below the unchanged 1e-8 tolerance. Live signal run reported zero cursor mismatches. No broad performance improvement is claimed.
+
+Development checks exposed and resolved: an over-specific test assumption about group insertion order; narrow-screen canvas overflow; inherited global header styling; equipment focus framing; and a playback restoration discrepancy when the wall clock was ahead of the last atomic worker row. Restoration now retains the completed row without asynchronously loading a different time. An intermediate browser run timed out during ongoing source edits; final stable-source playback run passed. These intermediate failures are not scientific results. Final screenshots of overview, wristband inspection and mobile layout were inspected.
+
+Phase 08 acceptance: source table present, representative labels visible, equipment and camera controls functional, procedure instructions functional, real playback and signal regression preserved. Existing dependency advisories and Vite/PostCSS/Browserslist/chunk warnings remain; no packages/lockfile, restricted data, generated dist, main merge or deployment changes. Exact camera calibration/room dimensions remain unknown and labeled. Phase 09 is ready for a separately authorized implementation, not started here.

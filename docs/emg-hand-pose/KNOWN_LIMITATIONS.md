@@ -90,3 +90,11 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Color ceilings are user-selected raw-unit scales with saturation, not calibrated activation percentages. RMS remains the Phase 06 trailing sample-weighted quantity.
 - Same-row source indices and signs are preserved for both hands. Left display is a geometry mirror; release documentation reports sign correction already performed.
 - Real verification still covers two mini recordings, not the full benchmark. No new performance/clinical/anatomical validation or redistribution clearance is implied. Existing dependency advisories remain.
+
+## Phase 08 limits
+
+- The acquisition view is a representative reconstruction. Camera rings, room scale, capture box, body dimensions, computer/screen placement and wristband fit are authored display choices, not measured/calibrated geometry.
+- No camera frusta, optical visibility, marker motion, measured global body/wrist pose, live sensor acquisition or synthetic EMG is produced. Marker/pipeline work is deferred to Phase 09.
+- Procedure steps summarize the published protocol; the exact 17-gesture calibration sequence and original instruction videos are not reproduced. No personalized model is estimated.
+- Switching to reconstruction pauses real playback and retains its last atomic row. The hidden hand context remains allocated to preserve its camera; the acquisition scene is disposed on return. No whole-browser/GPU memory bound is claimed.
+- Browser evidence is one Windows/Edge environment and two mini recordings, not the full benchmark. Existing dependency advisories, license gates, raw-unit uncertainty and visual retargeting discrepancy remain.

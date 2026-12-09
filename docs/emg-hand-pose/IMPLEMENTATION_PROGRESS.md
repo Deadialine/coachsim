@@ -10,7 +10,8 @@
 | 05 Real-data hand playback | **Acceptance complete, 2026-12-08** | [PLAYBACK.md](PLAYBACK.md), [browser acceptance](evidence/phase05/browser.json) |
 | 06 Synchronized EMG signals | **Acceptance complete, 2026-12-08** | [SYNCHRONIZED_SIGNALS.md](SYNCHRONIZED_SIGNALS.md), [browser evidence](evidence/phase06/signals-browser.json) |
 | 07 Wristband and electrodes | **Acceptance complete, 2026-12-08** | [WRISTBAND_MAPPING.md](WRISTBAND_MAPPING.md), [browser evidence](evidence/phase07/browser.json) |
-| 08â€“14 | **Not started** | No dependent implementation or acceptance claimed |
+| 08 Experimental laboratory | **Acceptance complete, 2026-12-08** | [EXPERIMENTAL_LABORATORY.md](EXPERIMENTAL_LABORATORY.md), [browser evidence](evidence/phase08/laboratory-browser.json), [playback regression](evidence/phase08/playback-regression/browser.json) |
+| 09-14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -95,3 +96,10 @@ Started clean at 2fb9ebc; phases 00â€“06 and governing documents verified. Reche
 Actual both-side browser acceptance: all 16 selections, contact picking, 1,440 independent NumPy RMS comparisons, unchanged raw signs, invalid IK handling, display controls and legacy four-MyoWare/one-MPU6050 layout. Tests/build and signal regressions are recorded in VALIDATION_RESULTS. No original data, geometry, weights or CAD assets bundled.
 
 Phase 07 complete; ready for Phase 08, not begun. Physical geometry, channel angular coordinates, terminal polarity assignment and auxiliary wiring are explicitly schematic/unknown. The related 48-contact device description is not asserted to identify each emg2pose acquisition unit. No merge, push or deployment.
+
+
+### Phase 08 — 2026-12-08
+
+Verified Phase 00–07 prerequisite evidence and branch at `696201a`. Added a separate interactive acquisition reconstruction using the existing renderer factory and wristband primitives: generic participant, 26 cameras, two bands, capture box, instruction display, workstation, equipment inspection, camera controls and six setup steps. Published the source/uncertainty table in the UI and EXPERIMENTAL_LABORATORY.md. All room geometry is explicitly representative; no source recordings drive the mannequin and no signals/calibration/trajectories are fabricated.
+
+Preserved the existing recorded subtree and corrected last-row restoration across reconstruction/tab switches. Validation: 84 JavaScript tests, 22 Python tests and production build passed; laboratory UI and two-recording playback/signal regressions passed. Details, actual measurements and limitations are in VALIDATION_RESULTS.md and evidence/phase08. Ready for separately requested Phase 09; marker/pipeline work has not begun. Scoped local commit only; no merge, push or deployment.

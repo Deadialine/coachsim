@@ -111,3 +111,14 @@ Detailed interface, provenance, tolerances, mirroring/normal behavior and limits
 | D07-05 | Always expose true trailing cursor RMS regardless of trace mode | One atomic row and RMS definition for band and plots; fixed visible color ceiling |
 | D07-06 | Reuse exact legacy cylinder geometry and existing materials/scene | Preserve original appearance; verify vertex identity and four-channel regression |
 | D07-07 | Keep real EMG visible in selector when IK is absent | Hide the 3D hand/band without substituting a neutral pose |
+
+## Phase 08 decisions — 2026-12-08
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D08-01 | Add a separate acquisition reconstruction mode within the EMG workspace | Avoid implying that a rendered room or mannequin is recorded reference data |
+| D08-02 | Branch existing scene factory before model pose lookup; reuse Meta band primitives | Retain renderer implementation, hand surfaces and physics architecture |
+| D08-03 | Label all room positions and dimensions as authored, with a visible source/limits table | Published equipment counts do not establish camera extrinsics or a calibrated capture volume |
+| D08-04 | Pause/cancel playback on departure and retain its atomic row on return | Wall-clock progress during worker IO must not change the restored source sample |
+| D08-05 | Use a static, signal-free schematic and bounded procedure walkthrough | No fabricated calibration, marker trajectories, measured body pose or acquisition claims |
+| D08-06 | Keep original recordings/geometry external and preserve legacy sensor identity | No data/license distribution changes or four-channel/16-channel conflation |

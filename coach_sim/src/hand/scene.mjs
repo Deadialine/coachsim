@@ -1,3 +1,4 @@
+import { createLaboratoryScene } from "./laboratoryScene.mjs";
 import { electrodeGeometry } from "./electrodeGeometry.mjs";
 import { createMetaBand } from "./metaBand.mjs";
 import * as THREE from "three";
@@ -49,6 +50,16 @@ export function createScene(host, model) {
   host.appendChild(labels.domElement);
   const orbit = new OrbitControls(camera, renderer.domElement);
   orbit.enableDamping = true;
+  if (model.mode === "laboratory")
+    return createLaboratoryScene({
+      scene,
+      camera,
+      renderer,
+      labels,
+      orbit,
+      host,
+      onInspect: model.onInspect,
+    });
   orbit.minDistance = 0.3;
   orbit.maxDistance = 1.8;
   function view(which = "dorsal") {

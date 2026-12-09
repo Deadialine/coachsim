@@ -54,6 +54,8 @@ export default function RecordingPlayback({ client, manifest, active }) {
         : null,
     [sample, provider, manifest],
   );
+  const completedSample = useRef(null);
+  completedSample.current = sample;
   const publish = () => setState({ time: clock.time, playing: clock.playing });
   function cancel() {
     generation.current++;
@@ -113,10 +115,18 @@ export default function RecordingPlayback({ client, manifest, active }) {
       if (!stopped) raf = requestAnimationFrame(tick);
     }
     if (active) {
-      read("sampleAt", { time: first + clock.time });
+      // A retained atomic row needs no asynchronous reload on view return.
+      if (completedSample.current) {
+        clock.seek(completedSample.current.time[0] - first, performance.now());
+        publish();
+      } else read("sampleAt", { time: first + clock.time });
       raf = requestAnimationFrame(tick);
     } else {
       clock.pause(performance.now());
+      // Preserve the last atomic displayed row when leaving playback.
+      // The wall clock may be ahead while a worker request is pending.
+      if (completedSample.current)
+        clock.seek(completedSample.current.time[0] - first, performance.now());
       cancel();
       setBusy(false);
       publish();

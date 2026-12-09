@@ -253,7 +253,30 @@ try {
         i + 30,
       record.valid,
     );
-    await playback.getByRole("button", { name: "Pause", exact: true }).click();
+    // Phase 08: switching to acquisition pauses and retains the real recording.
+    await page
+      .getByRole("button", { name: "Acquisition reconstruction", exact: true })
+      .click();
+    await page.waitForTimeout(250);
+    const pausedIndex = await page
+      .locator('[data-testid="playback-sample"]')
+      .getAttribute("data-index");
+    await page.waitForTimeout(250);
+    assert.equal(
+      await page
+        .locator('[data-testid="playback-sample"]')
+        .getAttribute("data-index"),
+      pausedIndex,
+    );
+    await page
+      .getByRole("button", { name: "Recorded playback", exact: true })
+      .click();
+    assert.equal(await marker.getAttribute("data-index"), pausedIndex);
+    assert.equal(
+      await playback.getByRole("button", { name: "Play", exact: true }).count(),
+      1,
+    );
+
     await page.getByRole("tab", { name: "Signals", exact: true }).click();
     await page
       .getByRole("tab", { name: "EMG Hand Pose Lab", exact: true })
@@ -345,6 +368,7 @@ try {
       "endpoint/restart/loop",
       "rapid seek final result",
       "cross-tab geometry and speed preservation",
+      "acquisition switch pauses and preserves atomic source row",
       "URL tab navigation",
       "disconnect cleanup",
       "legacy session identity, duration and export readiness preserved",
