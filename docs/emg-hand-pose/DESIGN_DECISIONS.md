@@ -122,3 +122,15 @@ Detailed interface, provenance, tolerances, mirroring/normal behavior and limits
 | D08-04 | Pause/cancel playback on departure and retain its atomic row on return | Wall-clock progress during worker IO must not change the restored source sample |
 | D08-05 | Use a static, signal-free schematic and bounded procedure walkthrough | No fabricated calibration, marker trajectories, measured body pose or acquisition claims |
 | D08-06 | Keep original recordings/geometry external and preserve legacy sensor identity | No data/license distribution changes or four-channel/16-channel conflation |
+
+## Phase 09 decisions - 2026-12-09
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D09-01 | Use 19 named, representative rigid attachments on existing display segments | The paper establishes topology, not participant-specific local coordinates |
+| D09-02 | Label overlays and trajectories as FK-derived display reconstructions | Mini files contain angles, not original optical trajectories; existing visual distortion remains |
+| D09-03 | Build a bounded paused 0.5 s source-window trajectory; inspect validity before decimation | Deterministic source-time paths with no invented optical-frame times or bridges over missing IK |
+| D09-04 | Use an explicitly synthetic single-camera capsule/hemisphere visibility test | No camera calibration or original occlusion labels; simulation must not alter recorded validity |
+| D09-05 | Search actual source-invalid rows with cancellable chunk reads | Demonstrate real missing-reference behavior without fabricated examples |
+| D09-06 | Separate explanatory pipeline and idealized timing controls from data processing | Do not imply re-executed calibration, IK, synchronization or filtering |
+| D09-07 | Reuse scene factory and retain legacy physics/coaching behavior | No new renderer, solver coupling, inference dependency or restricted asset distribution |

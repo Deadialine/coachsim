@@ -176,3 +176,7 @@ signals.mjs supplies cursorRms independent of trace mode in the same worker resu
 ## Phase 08 acquisition reconstruction boundary
 
 The existing `hand/scene.mjs` renderer factory accepts `mode: laboratory`, branching to procedural `hand/laboratoryScene.mjs` before solver/reference-pose access. It reuses Meta wristband graphics without feeding them recording values. `emg/ExperimentalLaboratory.jsx` offers equipment inspection, camera controls and procedural guidance; `emg/laboratory.mjs` holds source/uncertainty descriptions. The recorded subtree remains mounted and inactive while reconstruction draws; returning retains the last completed atomic sample and disposes the lab context. Legacy physics and four-channel coaching schemas are unchanged. See EXPERIMENTAL_LABORATORY.md.
+
+## Phase 09 marker/acquisition boundary
+
+`emg/opticalMarkers.mjs` transforms representative local marker offsets using the deterministic recorded display poses and computes optional synthetic visibility and source-window trajectories. `hand/opticalMarkers.mjs` supplies marker meshes and line buffers to the existing scene only in recorded mode. `OpticalMarkerPanel.jsx` clearly separates those layers from source rows/masks. `invalidReference.mjs` searches the adapter mask via the worker; no validity is synthesized. `AcquisitionPipeline.jsx` and `acquisitionProtocol.mjs` provide explanatory stages and synthetic timing in the existing lab reconstruction. No Rapier, inference or hardware acquisition path is added. See OPTICAL_MARKERS.md for transform/retention/provenance contracts.

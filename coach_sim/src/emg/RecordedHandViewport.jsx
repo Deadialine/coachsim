@@ -3,7 +3,14 @@ import { createScene } from "../hand/scene.mjs";
 import { recordedSceneSource } from "./recordedPose.mjs";
 
 // A persistent scene: sample changes update transforms, never rebuild the camera.
-export default function RecordedHandViewport({ frame, active, band }) {
+export default function RecordedHandViewport({
+  frame,
+  active,
+  band,
+  opticalMarkers,
+}) {
+  const markerRef = useRef(opticalMarkers);
+  markerRef.current = opticalMarkers;
   const bandRef = useRef(band);
   bandRef.current = band;
   const host = useRef(null),
@@ -32,6 +39,7 @@ export default function RecordedHandViewport({ frame, active, band }) {
             opacity: 0.24,
             labels: false,
             metaBand: bandRef.current,
+            opticalMarkers: markerRef.current,
           },
           false,
         );
@@ -52,6 +60,7 @@ export default function RecordedHandViewport({ frame, active, band }) {
           opacity: 0.24,
           labels: false,
           metaBand: bandRef.current,
+          opticalMarkers: markerRef.current,
         },
         false,
       );

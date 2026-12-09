@@ -1,3 +1,4 @@
+import { createOpticalMarkers } from "./opticalMarkers.mjs";
 import { createLaboratoryScene } from "./laboratoryScene.mjs";
 import { electrodeGeometry } from "./electrodeGeometry.mjs";
 import { createMetaBand } from "./metaBand.mjs";
@@ -351,6 +352,8 @@ export function createScene(host, model) {
       }
     }
   }
+  const opticalMarkers = recorded ? createOpticalMarkers() : null;
+  if (opticalMarkers) scene.add(opticalMarkers.group);
   const metaBand = recorded ? createMetaBand(materials) : null;
   if (metaBand) groups.get("rotation").add(metaBand.group);
   let bandSelect, pointerStart;
@@ -561,6 +564,7 @@ export function createScene(host, model) {
     view,
     draw(options = {}, interpolate = true) {
       if (recorded) {
+        opticalMarkers.update(options.opticalMarkers, model.side);
         metaBand.update(options.metaBand ?? { visible: false });
         bandSelect = options.metaBand?.onSelect;
         options = {

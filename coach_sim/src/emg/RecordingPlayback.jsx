@@ -1,3 +1,9 @@
+import OpticalMarkerPanel from "./OpticalMarkerPanel";
+import {
+  markerPositions,
+  visibilityFor,
+  markerTrajectory,
+} from "./opticalMarkers.mjs";
 import WristbandPanel from "./WristbandPanel";
 import SignalPanel from "./SignalPanel";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -54,6 +60,72 @@ export default function RecordingPlayback({ client, manifest, active }) {
         : null,
     [sample, provider, manifest],
   );
+  const [markerOptions, setMarkerOptions] = useState({
+    visible: false,
+    selected: "index-nail",
+    simulate: false,
+    azimuth: 0,
+  });
+  const [trajectory, setTrajectory] = useState(null),
+    [markerError, setMarkerError] = useState(""),
+    [buildingTrajectory, setBuildingTrajectory] = useState(false);
+  const trajectoryRequest = useRef(null);
+  const positions = useMemo(() => markerPositions(frame), [frame]);
+  const visibility = useMemo(
+    () =>
+      frame?.valid && markerOptions.simulate
+        ? visibilityFor(frame, positions, markerOptions.azimuth)
+        : null,
+    [frame, positions, markerOptions.simulate, markerOptions.azimuth],
+  );
+  useEffect(() => {
+    trajectoryRequest.current?.abort();
+    setTrajectory(null);
+    setBuildingTrajectory(false);
+    setMarkerError("");
+    return () => trajectoryRequest.current?.abort();
+  }, [sample?.start, markerOptions.selected, provider, active]);
+  async function buildTrajectory() {
+    setMarkerOptions((current) => ({ ...current, visible: true }));
+    trajectoryRequest.current?.abort();
+    const control = new AbortController();
+    trajectoryRequest.current = control;
+    setBuildingTrajectory(true);
+    setMarkerError("");
+    setTrajectory(null);
+    try {
+      const rows = await client.call(
+        "timeRange",
+        {
+          start: Math.max(first, sample.time[0] - 0.5),
+          end: sample.time[0] + 0.000001,
+        },
+        control.signal,
+      );
+      const result = markerTrajectory(
+        rows,
+        provider,
+        manifest.metadata.side,
+        markerOptions.selected,
+      );
+      if (!control.signal.aborted)
+        setTrajectory({
+          index: sample.start,
+          id: markerOptions.selected,
+          segments: result,
+        });
+    } catch (e) {
+      if (!control.signal.aborted) setMarkerError(e.message);
+    } finally {
+      if (!control.signal.aborted) setBuildingTrajectory(false);
+    }
+  }
+  const shownTrajectory =
+    frame?.valid &&
+    trajectory?.index === sample?.start &&
+    trajectory?.id === markerOptions.selected
+      ? trajectory.segments
+      : null;
   const completedSample = useRef(null);
   completedSample.current = sample;
   const publish = () => setState({ time: clock.time, playing: clock.playing });
@@ -190,6 +262,13 @@ export default function RecordingPlayback({ client, manifest, active }) {
         <RecordedHandViewport
           frame={frame}
           active={active}
+          opticalMarkers={{
+            visible: markerOptions.visible,
+            selected: markerOptions.selected,
+            positions,
+            visibility,
+            trajectory: shownTrajectory,
+          }}
           band={{
             values: sample?.signals?.channels.map((c) => c.cursorRms),
             selected: signalOptions.channel,
@@ -333,6 +412,26 @@ export default function RecordingPlayback({ client, manifest, active }) {
           No interpolation. Sample steps follow stored row order, including
           invalid rows. Playback pauses when this tab is hidden.
         </p>
+        <OpticalMarkerPanel
+          frame={frame}
+          options={markerOptions}
+          onChange={setMarkerOptions}
+          positions={positions}
+          visibility={visibility}
+          trajectory={shownTrajectory}
+          building={buildingTrajectory}
+          error={markerError}
+          onBuild={buildTrajectory}
+          invalidCount={manifest.invalidRows}
+          playing={state.playing}
+          onInvalid={() =>
+            read(
+              "findInvalid",
+              { start: Math.min(manifest.samples, (sample?.start ?? -1) + 1) },
+              true,
+            )
+          }
+        />
         <WristbandPanel
           data={sample?.signals}
           side={manifest.metadata.side}

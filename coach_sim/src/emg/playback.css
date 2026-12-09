@@ -85,3 +85,32 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+.emg-optical-panel {
+  border: 1px solid #a9c6ce;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 16px 0;
+}
+.emg-optical-panel label {
+  display: block;
+  margin: 10px 0;
+}
+.emg-optical-panel select {
+  max-width: 100%;
+}
+.emg-optical-panel p {
+  line-height: 1.5;
+}
+.emg-pipeline {
+  border-top: 1px solid #a9c6ce;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.emg-pipeline select {
+  max-width: 100%;
+}
+.emg-pipeline input[type="range"] {
+  vertical-align: middle;
+  max-width: 100%;
+  margin: 10px;
+}

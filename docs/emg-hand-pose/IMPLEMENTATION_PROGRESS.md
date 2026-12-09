@@ -11,7 +11,8 @@
 | 06 Synchronized EMG signals | **Acceptance complete, 2026-12-08** | [SYNCHRONIZED_SIGNALS.md](SYNCHRONIZED_SIGNALS.md), [browser evidence](evidence/phase06/signals-browser.json) |
 | 07 Wristband and electrodes | **Acceptance complete, 2026-12-08** | [WRISTBAND_MAPPING.md](WRISTBAND_MAPPING.md), [browser evidence](evidence/phase07/browser.json) |
 | 08 Experimental laboratory | **Acceptance complete, 2026-12-08** | [EXPERIMENTAL_LABORATORY.md](EXPERIMENTAL_LABORATORY.md), [browser evidence](evidence/phase08/laboratory-browser.json), [playback regression](evidence/phase08/playback-regression/browser.json) |
-| 09-14 | **Not started** | No dependent implementation or acceptance claimed |
+| 09 Optical markers and acquisition pipeline | **Acceptance complete, 2026-12-09** | [OPTICAL_MARKERS.md](OPTICAL_MARKERS.md), [browser evidence](evidence/phase09/optical-browser.json), [validation](VALIDATION_RESULTS.md) |
+| 10-14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -98,8 +99,16 @@ Actual both-side browser acceptance: all 16 selections, contact picking, 1,440 i
 Phase 07 complete; ready for Phase 08, not begun. Physical geometry, channel angular coordinates, terminal polarity assignment and auxiliary wiring are explicitly schematic/unknown. The related 48-contact device description is not asserted to identify each emg2pose acquisition unit. No merge, push or deployment.
 
 
-### Phase 08 — 2026-12-08
+### Phase 08 - 2026-12-08
 
-Verified Phase 00–07 prerequisite evidence and branch at `696201a`. Added a separate interactive acquisition reconstruction using the existing renderer factory and wristband primitives: generic participant, 26 cameras, two bands, capture box, instruction display, workstation, equipment inspection, camera controls and six setup steps. Published the source/uncertainty table in the UI and EXPERIMENTAL_LABORATORY.md. All room geometry is explicitly representative; no source recordings drive the mannequin and no signals/calibration/trajectories are fabricated.
+Verified Phase 00-07 prerequisite evidence and branch at `696201a`. Added a separate interactive acquisition reconstruction using the existing renderer factory and wristband primitives: generic participant, 26 cameras, two bands, capture box, instruction display, workstation, equipment inspection, camera controls and six setup steps. Published the source/uncertainty table in the UI and EXPERIMENTAL_LABORATORY.md. All room geometry is explicitly representative; no source recordings drive the mannequin and no signals/calibration/trajectories are fabricated.
 
 Preserved the existing recorded subtree and corrected last-row restoration across reconstruction/tab switches. Validation: 84 JavaScript tests, 22 Python tests and production build passed; laboratory UI and two-recording playback/signal regressions passed. Details, actual measurements and limitations are in VALIDATION_RESULTS.md and evidence/phase08. Ready for separately requested Phase 09; marker/pipeline work has not begun. Scoped local commit only; no merge, push or deployment.
+
+### Phase 09 - 2026-12-09
+
+Verified Phase 00-08 prerequisites and clean starting commit `d566f36`. Added 19 segment-attached markers to the existing recorded-hand renderer, descriptive site selection, paused source-window trajectories, explicitly synthetic single-camera visibility and an actual invalid-reference search. Added seven acquisition stages and an idealized timing diagram to the existing laboratory. Original marker tracks are not available in the inspected mini files; all representative attachment coordinates and synthetic assumptions remain visible/documented.
+
+Validation: 91 JavaScript tests, 22 Python tests and production build passed. Both-side browser checks covered all marker selectors, 31-point trajectory previews, source invalid rows 28969/24901, missing-reference hiding, pipeline controls and mobile layout. Existing real-data playback, legacy-session and HDF5/NumPy signal regressions pass. See OPTICAL_MARKERS.md and VALIDATION_RESULTS.md for evidence and exact limits.
+
+Phase 09 complete. Ready for separately requested Phase 10, subject to its checkpoint licensing/configuration/official parity gates; no inference work begun. No merge, push, deployment, restricted artifact bundling or scientific accuracy claim.

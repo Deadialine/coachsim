@@ -98,3 +98,11 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Procedure steps summarize the published protocol; the exact 17-gesture calibration sequence and original instruction videos are not reproduced. No personalized model is estimated.
 - Switching to reconstruction pauses real playback and retains its last atomic row. The hidden hand context remains allocated to preserve its camera; the acquisition scene is disposed on return. No whole-browser/GPU memory bound is claimed.
 - Browser evidence is one Windows/Edge environment and two mini recordings, not the full benchmark. Existing dependency advisories, license gates, raw-unit uncertainty and visual retargeting discrepancy remain.
+
+## Phase 09 limits
+
+- Nineteen marker sites follow the published anatomical topology, but exact attachment coordinates, local offsets, original IDs and participant skin motion are unknown. Marker transforms follow the generic retargeted display geometry; they are not official benchmark landmarks or measured optical tracks.
+- Trajectory preview is derived from source angle rows with a roughly 60-points/s display selection rule. The actual original optical-frame timestamps are not recovered. Invalid rows and >2 ms gaps split paths; the gap threshold is an engineering choice.
+- Single-camera visibility uses authored placement, dorsal-facing normals and capsule blockers. It excludes actual skin/palm geometry, camera frusta, reflectance, calibration, triangulation and the original 26-camera system. Its colors never modify source validity.
+- The timing diagram is synthetic and idealized. Calibration, labeling, IK, filtering/interpolation and arrival-time alignment are explained, not recomputed. No per-session delay estimate is claimed.
+- Browser coverage remains two mini recordings on one Windows/Edge installation. No new anatomical, optical, physiological, inference or benchmark accuracy claim is made. Existing dependency advisories and license restrictions remain.

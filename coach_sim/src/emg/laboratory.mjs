@@ -72,7 +72,7 @@ export const LAB_STEPS = [
   {
     title: "Calibrate hands",
     equipment: "participant",
-    text: "The study used 17 gestures per hand to estimate personalized geometry. Their exact sequence is not established here; this step performs no calibration. Marker placement belongs to the next phase.",
+    text: "The study used 17 gestures per hand to estimate personalized geometry. Their exact sequence is not established here; this step performs no calibration. Marker attachments can be inspected on the real-data hand; their coordinates are representative.",
   },
   {
     title: "Follow stage cues",

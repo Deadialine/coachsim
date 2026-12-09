@@ -1,3 +1,4 @@
+import AcquisitionPipeline from "./AcquisitionPipeline.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import { createScene } from "../hand/scene.mjs";
 import { EQUIPMENT, LAB_STEPS, LAB_SOURCE } from "./laboratory.mjs";
@@ -128,6 +129,7 @@ export default function ExperimentalLaboratory({ active }) {
           </button>
         </aside>
       </div>
+      <AcquisitionPipeline onFocus={(id) => live.current?.focus(id)} />
       <details>
         <summary>Research setup sources and reconstruction limits</summary>
         <p>

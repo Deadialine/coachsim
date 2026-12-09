@@ -1,3 +1,4 @@
+import { findInvalidSample } from "./invalidReference.mjs";
 import { readSignalWindow } from "./signals.mjs";
 import { openLibrary, filterRecords } from "./recording.mjs";
 let library,
@@ -61,6 +62,10 @@ self.onmessage = async ({ data: { id, type, args } }) => {
       }
       adapter = next;
       result = adapter.manifest;
+    } else if (type === "findInvalid") {
+      if (!adapter) throw new Error("Select an available recording first");
+      result = await findInvalidSample(adapter, args.start, controller.signal);
+      if (token !== generation) throw new Error("Read replaced");
     } else if (type === "sampleAt") {
       if (!adapter) throw new Error("Select an available recording first");
       const start = Math.min(
