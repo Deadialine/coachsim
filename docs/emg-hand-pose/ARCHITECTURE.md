@@ -168,3 +168,7 @@ The emg workspace tab mounts LocalRecordingImport in playback mode alongside the
 ## Phase 06 implemented signals
 
 RecordingPlayback sends its current signal settings with each source sample request. The same import worker performs a bounded time-window read and full-resolution analysis before returning the row plus summarized signals. SignalPanel and RecordedHandViewport consume that single published result. The source timestamp drives both displays; clock cursor and completed source timestamp retain their distinct meanings. See SYNCHRONIZED_SIGNALS.md for exact RMS/PSD/gap/decimation definitions and measured bounds. No legacy sensor schema or renderer changes.
+
+## Phase 07 implemented sensor variant
+
+signals.mjs supplies cursorRms independent of trace mode in the same worker result. RecordingPlayback shares source-channel selection between WristbandPanel, SignalPanel and RecordedHandViewport. The existing scene creates metaBand only for recorded mode, attaches it to the existing forearm group, handles contact ray picking and disposes listeners/resources. electrodeGeometry shares the original cylinder primitive without changing legacy dimensions/placements. No second renderer or physics path was introduced; WRISTBAND_MAPPING documents approximate geometry and source topology.

@@ -99,3 +99,9 @@ Local-only import protects privacy and avoids accidental hosting; it does not tr
 ## Phase 04 execution update
 
 Executed official float64 FK and skeleton mirroring at the previously pinned commit, with exact source/geometry hashes in [phase04/provenance.json](evidence/phase04/provenance.json). The fixture harness defers Python annotation evaluation to handle the upstream NamedTuple annotation error; it leaves numerical functions and checkout files unchanged. Geometry and real sample fixtures remain external. The independent browser implementation matches 188 fixtures within documented roundoff tolerances. This does not clear geometry/weight redistribution or establish participant anatomical accuracy; see [REFERENCE_KINEMATICS.md](REFERENCE_KINEMATICS.md).
+
+## Phase 07 device clarification
+
+The emg2pose Appendix A release description explicitly reports left-hand sign correction; the renderer must not invert released samples again. Its normalization/filter description does not supply a calibrated inverse to microvolts for these files. Appendix B.1 supplies the 16-pair topology and ulnar 15/0 seam.
+
+The later related sEMG-RD publication distinguishes 48 physical contacts from 16 differential channels. Its shield/ground contact roles corroborate a device-family schematic, not exact emg2pose participant wiring or hardware revision. Direct Nature/PMC page requests were unavailable; indexed primary descriptions were consulted, and exact dimensions/auxiliary assignments remain unverified. See WRISTBAND_MAPPING for sources, the three-versus-four size distinction and explicit rendering limits.

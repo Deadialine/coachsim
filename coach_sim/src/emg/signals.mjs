@@ -109,7 +109,8 @@ export function summarizeSignals(data, sampleIndex, input = {}) {
     const bins = new Map();
     let sum = 0,
       left = 0,
-      cursorValue = null;
+      cursorValue = null,
+      cursorRms = null;
     for (let i = 0; i < count; i++) {
       const x = emg[i * 16 + ch];
       if (!Number.isFinite(x)) throw Error("Nonfinite EMG");
@@ -128,7 +129,10 @@ export function summarizeSignals(data, sampleIndex, input = {}) {
           : o.mode === "rectified"
             ? Math.abs(x)
             : Math.sqrt(Math.max(0, sum) / (i - left + 1));
-      if (i === ci) cursorValue = value;
+      if (i === ci) {
+        cursorValue = value;
+        cursorRms = Math.sqrt(Math.max(0, sum) / (i - left + 1));
+      }
       if (time[i] < from || time[i] > to) continue;
       const bin = Math.min(
         SIGNAL_BINS - 1,
@@ -148,6 +152,7 @@ export function summarizeSignals(data, sampleIndex, input = {}) {
       channel: ch,
       cursorRaw: emg[ci * 16 + ch],
       cursorValue,
+      cursorRms,
       envelope,
       min: Math.min(...envelope.map((b) => b[1])),
       max: Math.max(...envelope.map((b) => b[2])),

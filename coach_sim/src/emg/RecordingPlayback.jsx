@@ -1,3 +1,4 @@
+import WristbandPanel from "./WristbandPanel";
 import SignalPanel from "./SignalPanel";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { RecordingClock } from "./playback.mjs";
@@ -26,6 +27,8 @@ export default function RecordingPlayback({ client, manifest, active }) {
     isolate: false,
     spectrum: false,
   });
+  const [bandVisible, setBandVisible] = useState(true),
+    [bandCeiling, setBandCeiling] = useState(10);
   const signalSettings = useRef(signalOptions);
   const generation = useRef(0),
     pending = useRef(null),
@@ -131,6 +134,15 @@ export default function RecordingPlayback({ client, manifest, active }) {
       document.removeEventListener("visibilitychange", visibility);
     };
   }, [active, clock, client, first]);
+  function changeSignals(next) {
+    signalSettings.current = next;
+    setSignalOptions(next);
+    clock.pause(performance.now());
+    publish();
+    const start = sample?.start;
+    if (start !== undefined) read("range", { start, end: start + 1 });
+    else read("sampleAt", { time: first + clock.time });
+  }
   function seek(time) {
     clock.pause(performance.now());
     clock.seek(time, performance.now());
@@ -165,7 +177,17 @@ export default function RecordingPlayback({ client, manifest, active }) {
   return (
     <section className="emg-playback" aria-label="Real-data hand playback">
       <div className="emg-playback-view">
-        <RecordedHandViewport frame={frame} active={active} />
+        <RecordedHandViewport
+          frame={frame}
+          active={active}
+          band={{
+            values: sample?.signals?.channels.map((c) => c.cursorRms),
+            selected: signalOptions.channel,
+            visible: bandVisible,
+            ceiling: bandCeiling,
+            onSelect: (channel) => changeSignals({ ...signalOptions, channel }),
+          }}
+        />
         <p>
           <strong>Approximate visual hand.</strong> Fixed illustrative global
           placement; wrist and cupping are unobserved, set to zero. No physics,
@@ -301,20 +323,22 @@ export default function RecordingPlayback({ client, manifest, active }) {
           No interpolation. Sample steps follow stored row order, including
           invalid rows. Playback pauses when this tab is hidden.
         </p>
+        <WristbandPanel
+          data={sample?.signals}
+          side={manifest.metadata.side}
+          selected={signalOptions.channel}
+          onSelect={(channel) => changeSignals({ ...signalOptions, channel })}
+          visible={bandVisible}
+          onVisible={setBandVisible}
+          ceiling={bandCeiling}
+          onCeiling={setBandCeiling}
+        />
         <SignalPanel
           data={sample?.signals}
           options={signalOptions}
           first={first}
           onSeek={seek}
-          onChange={(next) => {
-            signalSettings.current = next;
-            setSignalOptions(next);
-            clock.pause(performance.now());
-            publish();
-            const start = sample?.start;
-            if (start !== undefined) read("range", { start, end: start + 1 });
-            else read("sampleAt", { time: first + clock.time });
-          }}
+          onChange={changeSignals}
         />
         <details>
           <summary>Recording provenance</summary>

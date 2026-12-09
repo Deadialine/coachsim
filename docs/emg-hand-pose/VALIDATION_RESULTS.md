@@ -203,3 +203,27 @@ Performance evidence: on the reported Windows i9-10900F/Edge machine, 40 complet
 Initial signal harness asserted isolated channel count before asynchronous recomputation completed (saw zero loading traces); corrected the harness to wait for atomic hand/signal publication. No numerical tolerance was relaxed. Amplitude labels were enlarged and the spectrum received explicit vertical scale labels following visual inspection. Existing build warning classes and previously reported dependency advisories remain unresolved; no dependency changes were needed.
 
 Exact algorithms, timing semantics, numerical tolerance rationale, source methodology link, commands and limits are in SYNCHRONIZED_SIGNALS.md. Absolute numeric tolerances are roundoff checks for these fixtures, not physiology/model accuracy. Phase 06 acceptance complete, Phase 07 not begun. No merge, push or deployment.
+
+## Phase 07 — 2026-12-08
+
+Baseline 2fb9ebc, clean requested branch; prerequisite phases 00–06 verified and all six governing documents reviewed. Device mapping is documented in WRISTBAND_MAPPING with source authority and explicit unknowns. Recorded band graphics reuse the existing scene/materials and exact legacy cylinder primitive; no physics, legacy sensor layout, recording schema or numerical FK change.
+
+| Check | Exit | Actual result |
+| --- | ---: | --- |
+| npm test --prefix coach_sim | 0 | **82 passed**, zero failures/skips; 19,135.852 ms; [output](evidence/phase07/npm-test.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | Production build passed in **7.28 s**; [output](evidence/phase07/npm-build.txt) |
+| Isolated Python test_emg_dataset.py | 0 | **15 passed**, 0.752 s; [output](evidence/phase07/test_emg_dataset.txt) |
+| Isolated Python test_emg_convert.py | 0 | **3 passed**, 0.731 s; [output](evidence/phase07/test_emg_convert.txt) |
+| Isolated Python test_reference_backend.py | 0 | **4 passed**, 0.760 s; [output](evidence/phase07/test_reference_backend.txt) |
+| scripts/verify-emg-band-browser.mjs | 0 | Both sides/all 16 selections, actual 3D contact picking, source-sign preservation, 1,440 RMS comparisons and legacy layout/3D checks; [report](evidence/phase07/browser.json), [run](evidence/phase07/browser-run.txt) |
+| Existing scripts/verify-emg-signals-browser.mjs with separate evidence directory | 0 | Real HDF5/NumPy signal parity, chart controls, live cursor synchronization and tab preservation pass; [report](evidence/phase07/signal-regression/signals-browser.json), [run](evidence/phase07/signal-regression.txt) |
+
+Five new tests verify source-index/mirror/ulnar-seam consistency; exact legacy contact vertices, normals, UVs and indices; 32 sensing/16 auxiliary markers and all 16 ray picks on both sides; heat saturation/zero/missing handling; and cursorRms independence from trace mode. Synthetic unit arrays are not scientific observations. Existing 77 JS and 22 Python tests remain unchanged. Python uses the documented isolated 3.12.10 environment.
+
+The real-data harness reuses external Phase 06 HDF5/NumPy fixtures: ten rows from two recordings, three RMS widths, three trace modes, 16 channels. Maximum absolute RMS difference is **1.5329959524024162e-12** raw units, below 1e-8 roundoff tolerance. All raw signs and indices are unchanged. Both-side UI selections, trace-to-band selection, actual contact-10 clicks, visibility and ceiling controls, invalid-IK EMG retention and tab state passed. Legacy table still shows four MyoWare RAW channels and one MPU6050, and legacy 3D renders. Zero page errors. Images of the final band/selector and legacy views were inspected.
+
+Initial browser harness counted all appearances of MPU6050 (including diagram/UI text), yielding three; the assertion was corrected to count the actual legacy sensor table, which contains one. No scientific tolerance was relaxed. Visual inspection prompted adding schematic pod supports connecting the contact pairs to the ribbon; final numerical, browser, unit and build checks passed after that change.
+
+The emg2pose publication was directly re-read for channel topology and released left-hand sign correction. Related Nature/PMC indexed primary descriptions distinguish physical contact count from channel count; direct full-text requests were unavailable. This limits exact physical-geometry verification and is explicitly documented, rather than asserting participant-specific or exact auxiliary wiring. No upstream CAD/figure asset was copied.
+
+Existing dependency advisories and Vite/PostCSS/Browserslist/large-chunk warnings remain. No raw fixtures, recordings, reference geometry, weights, generated dist or lockfile changes committed. No new clinical, anatomical, force, contact-impedance or broad performance claim. Phase 07 complete with stated schematic limits; Phase 08 not begun. No merge, push or deployment.

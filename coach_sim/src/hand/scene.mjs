@@ -1,3 +1,5 @@
+import { electrodeGeometry } from "./electrodeGeometry.mjs";
+import { createMetaBand } from "./metaBand.mjs";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import {
@@ -270,7 +272,7 @@ export function createScene(host, model) {
         g.add(electrode);
         for (const dy of [-0.008, 0.008])
           mesh(
-            new THREE.CylinderGeometry(0.0045, 0.0045, 0.002, 16),
+            electrodeGeometry(),
             materials.sensor,
             electrode,
             new THREE.Vector3(0, dy, 0),
@@ -337,6 +339,38 @@ export function createScene(host, model) {
         nail.rotation.z = -Math.atan2(b.x, b.y);
       }
     }
+  }
+  const metaBand = recorded ? createMetaBand(materials) : null;
+  if (metaBand) groups.get("rotation").add(metaBand.group);
+  let bandSelect, pointerStart;
+  const raycaster = new THREE.Raycaster();
+  const down = (e) => {
+    pointerStart = [e.clientX, e.clientY];
+  };
+  const up = (e) => {
+    if (
+      !metaBand ||
+      !model.valid ||
+      !metaBand.group.visible ||
+      !pointerStart ||
+      Math.hypot(e.clientX - pointerStart[0], e.clientY - pointerStart[1]) > 5
+    )
+      return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    raycaster.setFromCamera(
+      new THREE.Vector2(
+        ((e.clientX - rect.left) / rect.width) * 2 - 1,
+        (-(e.clientY - rect.top) / rect.height) * 2 + 1,
+      ),
+      camera,
+    );
+    const hit = raycaster.intersectObjects(metaBand.pickables, false)[0];
+    if (hit) bandSelect?.(hit.object.userData.metaChannel);
+    pointerStart = null;
+  };
+  if (metaBand) {
+    renderer.domElement.addEventListener("pointerdown", down);
+    renderer.domElement.addEventListener("pointerup", up);
   }
   const fixed = new THREE.Group();
   fixed.position.copy(readPose("base").position);
@@ -516,6 +550,8 @@ export function createScene(host, model) {
     view,
     draw(options = {}, interpolate = true) {
       if (recorded) {
+        metaBand.update(options.metaBand ?? { visible: false });
+        bandSelect = options.metaBand?.onSelect;
         options = {
           ...options,
           colliders: false,
@@ -725,6 +761,8 @@ export function createScene(host, model) {
     },
     dispose() {
       resize.disconnect();
+      renderer.domElement.removeEventListener("pointerdown", down);
+      renderer.domElement.removeEventListener("pointerup", up);
       orbit.dispose();
       const geometries = new Set(),
         mats = new Set();

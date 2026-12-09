@@ -1,6 +1,6 @@
 # Known limitations
 
-Updated after Phase 06, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 07, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
@@ -23,7 +23,7 @@ Updated after Phase 06, 2026-12-08. The source architecture and component notice
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording clock now drives real-data hand replay; legacy session import/trace clocks remain independent |
 
-**Phase 07 readiness:** Phase 06 acceptance is complete. No unresolved blocker to beginning the wristband/electrode phase. Scientific, licensing, dataset coverage and dependency limitations remain; Phase 07 has not begun.
+**Phase 08 readiness:** Phase 07 acceptance is complete with explicit schematic geometry/wiring limits. No unresolved implementation blocker to the next phase; Phase 08 has not begun.
 
 
 Additional Phase 01 limits:
@@ -81,3 +81,12 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - PSD uses 256 samples, mean removal and a periodic Hann window, with <=1% timestamp-spacing deviation required. No resampling; short/irregular windows report unavailable. Approximate uniformity and finite-window resolution limit interpretation.
 - Real validation covers two mini recordings, ten HDF5 probes and one Windows/Edge machine. Measured worker latency/callback cadence and final main-page JS heap are not whole-browser peak memory, GPU FPS, painted latency or universal performance guarantees. Exact measurements and buffer bounds are in SYNCHRONIZED_SIGNALS.md.
 - Independent NumPy fixtures and raw source arrays remain external. Existing dependency advisories, visual hand distortion and redistribution gates remain unchanged.
+
+## Phase 07 limits
+
+- Ulnar gap, 16 differential channel IDs and release-side polarity treatment are source-backed. Radius, gap angle, angular direction, contact spacing and auxiliary placement are illustrative, not participant calibration.
+- The 48-contact arrangement is a related sEMG-RD device-family schematic. emg2pose describes three sizes; the later publication describes four. Exact acquisition hardware revision and per-contact auxiliary/terminal wiring are not established.
+- No +/− contact assignment, muscle mapping, individual contact voltage, shield activity, contact impedance or force is inferred. Both sensing contacts share their channel's RMS color.
+- Color ceilings are user-selected raw-unit scales with saturation, not calibrated activation percentages. RMS remains the Phase 06 trailing sample-weighted quantity.
+- Same-row source indices and signs are preserved for both hands. Left display is a geometry mirror; release documentation reports sign correction already performed.
+- Real verification still covers two mini recordings, not the full benchmark. No new performance/clinical/anatomical validation or redistribution clearance is implied. Existing dependency advisories remain.

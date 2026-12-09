@@ -99,3 +99,15 @@ Detailed interface, provenance, tolerances, mirroring/normal behavior and limits
 | D06-05 | Optional 256-sample Hann PSD with 1% spacing gate | Exploratory spectrum for nearly uniform data; reject unsupported windows instead of silent resampling |
 | D06-06 | Reset RMS after >2 ms gaps; show partial start windows | Transparent engineering threshold, not physiological signal-quality validation |
 | D06-07 | Measure bounded buffers, request latency and live cursor agreement | Distinguish observed machine-specific evidence from peak memory/FPS guarantees |
+
+## Phase 07 decisions — 2026-12-08
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D07-01 | Distinct Meta band only on recorded scene path | Do not replace/relabel the four-channel MyoWare/IMU system |
+| D07-02 | Source index maps identically to trace, selector and visual pair | Mirror geometry only; released left-hand data is already sign-corrected |
+| D07-03 | Distinguish 16 differential channels from sensing and auxiliary contacts | No invented independent voltages or shield/ground activity |
+| D07-04 | Explicit schematic dimensions, angular direction and auxiliary layout | Paper topology does not supply participant geometry or terminal wiring |
+| D07-05 | Always expose true trailing cursor RMS regardless of trace mode | One atomic row and RMS definition for band and plots; fixed visible color ceiling |
+| D07-06 | Reuse exact legacy cylinder geometry and existing materials/scene | Preserve original appearance; verify vertex identity and four-channel regression |
+| D07-07 | Keep real EMG visible in selector when IK is absent | Hide the 3D hand/band without substituting a neutral pose |
