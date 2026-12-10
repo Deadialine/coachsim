@@ -1,3 +1,4 @@
+import SensorExperiments from "./SensorExperiments.jsx";
 import PostureResearch from "./PostureResearch.jsx";
 import PredictionCache from "./PredictionCache.jsx";
 import OpticalMarkerPanel from "./OpticalMarkerPanel";
@@ -436,6 +437,15 @@ export default function RecordingPlayback({ client, manifest, active }) {
           onCache={setPredictionCache}
           compare={compare}
           onCompare={setCompare}
+          onPause={() => {
+            clock.pause(performance.now());
+            publish();
+          }}
+        />
+        <SensorExperiments
+          client={client}
+          manifest={manifest}
+          sample={sample}
           onPause={() => {
             clock.pause(performance.now());
             publish();

@@ -183,3 +183,13 @@ See COMPARISON_METRICS.md for exact definitions, usage and evidence.
 | D12-10 | Compare JS windows/features against independent NumPy HDF5 analysis | Scientific checks do not merely mirror UI output |
 
 See STATIC_POSTURE_RESEARCH.md for formulas, thresholds and sample-size limits.
+
+## Phase 13 decisions
+
+- D13-01: Frozen-checkpoint perturbations and retraining are separate experiments; retraining stays not-run without training data. No outcome-based subset optimization.
+- D13-02: Pair every condition with the same model/source baseline, seed and initialization. Keep official masks and unequal model-family intervals explicit.
+- D13-03: Channel index shifts are proxies; raw additive noise is artificial. Neither implies physical displacement, calibrated noise or physiological synthesis.
+- D13-04: Use external offline inference and local summary import; preserve restricted arrays/weights outside the repo. Browser provenance validation is not execution authentication.
+- D13-05: Synthetic protocol targets drive a source-time arm/push replay gate, not Rapier or a second renderer. Retain existing adapters for future hardware integration.
+- D13-06: Invalid/out-of-tolerance/nonconsecutive/gapped source resets continuous hold; planned rest/load are metadata/timing, not measured physiology. Edits disarm and clear stale results.
+- D13-07: Verify metrics and protocol boundaries independently from HDF5; preserve honest incomplete trials. See SENSOR_ABLATION_VIRTUAL_EXPERIMENTS.md.

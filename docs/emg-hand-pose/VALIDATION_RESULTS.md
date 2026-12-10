@@ -384,3 +384,37 @@ No scientific threshold was tuned invisibly to force a positive finding. The dia
 No dependency/lockfile, renderer, physics, raw source, model weight or tracked dist change. Build warnings and historical dependency advisories remain. Regression harness evidence output was made optional to avoid overwriting Phase 11 evidence. No new compatibility or correctness failure remains.
 
 Phase 12 acceptance complete. Ready for separately requested Phase 13, not begun. No push, merge or deployment.
+
+## Phase 13 - 2026-12-10
+
+Prerequisites 00-12 accepted at clean starting commit `764bf7e`; branch `docs/emg-hand-pose-lab`. Reviewed all six governing documents. No Phase 14 implementation included.
+
+| Command/check | Exit | Actual result |
+| --- | --- | --- |
+| Isolated Python scripts/emg_ablation.py with default plan | 0 | 36 forwards, 6 predeclared conditions, 3 official models, 2 immutable recordings; official baseline parity zero; [log](evidence/phase13/ablation-run.txt), [results](evidence/phase13/ablation-results.json) |
+| Isolated Python scripts/verify_emg_ablation.py | 0 | All 36 MAE/RMSE/per-joint vectors match HDF5 recomputation exactly; 6 baseline cache byte matches; 30 independent shift/mask input hashes; 4 protocol exports independently reproduce boundaries/status; [report](evidence/phase13/independent-verification.json) |
+| node scripts/verify-emg-experiments-browser.mjs | 0 | Both hands: 18 report rows, custom subset/noise/shift plan export, protocol import/export, edits disarm, completion/incompletion, cancellation, malformed report rejection/recovery and no 390px document overflow; zero page errors; [report](evidence/phase13/browser.json) |
+| npm test --prefix coach_sim | 0 | 110 passed, 0 failed; [log](evidence/phase13/javascript-tests.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | Built in 3.53 s; [log](evidence/phase13/build.txt) |
+| Isolated Python -m unittest discover -s scripts -p 'test_emg*.py' | 0 | 27 tests (15 dataset, 3 convert, 5 inference, 4 ablation); [log](evidence/phase13/python-tests.txt) |
+| Isolated Python reference tests via runpy with scripts on sys.path | 0 | 4 tests; total Python 31 passed; [log](evidence/phase13/reference-tests.txt) |
+| Existing comparison browser regression | 0 | All six official prediction caches, existing shared renderer/geometry, masks, camera, exports, disconnect, mobile; [report](evidence/phase13/comparison-regression/comparison-browser.json) |
+| Existing playback browser regression | 0 | Ten HDF5 sample probes, both hands, source masks, transport, geometry rejection/recovery, tabs/acquisition, legacy session/export readiness; [report](evidence/phase13/playback-regression/browser.json) |
+
+The reference-test direct invocation initially failed because the isolated interpreter does not implicitly add scripts to sys.path. The established runpy command below corrected the invocation; all four tests then passed. No application defect or skipped test is hidden. An early new-component JSX parse error was repaired before the successful production build.
+
+```powershell
+$p = "$env:LOCALAPPDATA/CoachSimResearch/python312/python.exe"
+& $p -m unittest discover -s scripts -p 'test_emg*.py'
+& $p -c "import sys,runpy; sys.path.insert(0,'scripts'); runpy.run_path('scripts/test_reference_backend.py',run_name='__main__')"
+```
+
+New unit fixtures are explicitly synthetic and check baseline immutability, channel index mapping/order, seeded noise and masked zeros, plan rejection, gate arming, continuous validity, index/time gaps, rest/repeats, timestamp rejection, incomplete scans and cancellation. They are not physiological observations.
+
+Real protocol browser checks use an explicitly permissive 20-degree tolerance, source row 1000 as target, 0.1 s hold/rest and two repeats; both hands accept [121,323) and [523,725). An impossible 180-degree all-joint target accepts zero intervals across 142674/142652 rows. Independent HDF5 replay reproduces both outcomes. Initial target selection at row 100 near tracking onset remained incomplete (including a 20-degree check); this negative finding was not treated as a software failure or used to change defaults. These are workflow checks, not controlled-hold research evidence.
+
+Full ablation predictions and protocol exports stay external. The committed summary contains metrics/provenance, not source EMG/angle arrays or weights. Gaussian seed behavior has unit coverage; the independent verifier does not independently reproduce NumPy's random generator. Forward timings exclude data loading and preprocessing and are not online latency estimates.
+
+The actual conditions show mixed changes, including improvements in selected windows. No best-sensor or model ranking is inferred. Evaluation is official held-out-user validation mini data from one user/session, not unseen test data. Retraining is explicitly not run because local official training data are absent; future retraining remains a separate experiment. No generated physiological EMG, hardware acquisition or physical electrode-shift claim.
+
+Existing build warnings/dependency advisories remain. No new dependency, lockfile, renderer, physics, tracked dist or deployment configuration change. Phase 13 acceptance complete with no remaining implementation blocker. Phase 14 is ready for separate authorization and has not begun. No push, merge or deployment.

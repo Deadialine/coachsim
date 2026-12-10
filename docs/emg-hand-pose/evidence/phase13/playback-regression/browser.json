@@ -1,0 +1,109 @@
+{
+  "browser": "158.0.4370.61",
+  "records": [
+    {
+      "id": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+      "side": "left",
+      "checks": [
+        {
+          "index": 0,
+          "time": 1670312562.000163,
+          "valid": 0
+        },
+        {
+          "index": 8191,
+          "time": 1670312566.0953662,
+          "valid": 1
+        },
+        {
+          "index": 8192,
+          "time": 1670312566.0958662,
+          "valid": 1
+        },
+        {
+          "index": 71337,
+          "time": 1670312597.6685007,
+          "valid": 0
+        },
+        {
+          "index": 142673,
+          "time": 1670312633.3354874,
+          "valid": 1
+        }
+      ],
+      "invalid": 0,
+      "valid": 100,
+      "samples": 142674,
+      "first": 1670312562.000163,
+      "last": 1670312633.3354874,
+      "repeatCaptureHashes": [
+        "e070bca90bfbe8f627cf71f6de44978de052f77b531b8a1b196359109cfbdf9c",
+        "2f9126fe929c784c4057c123772431b027184fceab11321f790754d67dd480f7"
+      ]
+    },
+    {
+      "id": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+      "side": "right",
+      "checks": [
+        {
+          "index": 0,
+          "time": 1670312562.0004961,
+          "valid": 0
+        },
+        {
+          "index": 8191,
+          "time": 1670312566.0956993,
+          "valid": 1
+        },
+        {
+          "index": 8192,
+          "time": 1670312566.0961993,
+          "valid": 1
+        },
+        {
+          "index": 71326,
+          "time": 1670312597.6658776,
+          "valid": 1
+        },
+        {
+          "index": 142651,
+          "time": 1670312633.327487,
+          "valid": 1
+        }
+      ],
+      "invalid": 0,
+      "valid": 100,
+      "samples": 142652,
+      "first": 1670312562.0004961,
+      "last": 1670312633.327487,
+      "repeatCaptureHashes": [
+        "44357563e04581cc2e276e21727f1961a0ee23ec417ae1942ffd70701682c22a",
+        "62d042fa5dc1f5df212970576327c9fc30302539b7439a6f4ec0569da030096f"
+      ]
+    }
+  ],
+  "screenshots": [
+    "left-playback.png",
+    "right-playback.png"
+  ],
+  "checks": [
+    "10 HDF5 probes",
+    "repeat sample source identity (pixel hashes recorded separately)",
+    "both sides",
+    "invalid reference hidden",
+    "previous/next stored sample",
+    "bad index recovery",
+    "geometry hash rejection and recovery",
+    "play/pause/2x",
+    "endpoint/restart/loop",
+    "rapid seek final result",
+    "cross-tab geometry and speed preservation",
+    "acquisition switch pauses and preserves atomic source row",
+    "URL tab navigation",
+    "disconnect cleanup",
+    "legacy session identity, duration and export readiness preserved"
+  ],
+  "pageErrors": [],
+  "nonGetRequests": 0,
+  "solverRequests": []
+}

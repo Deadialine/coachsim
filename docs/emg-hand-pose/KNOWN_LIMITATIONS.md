@@ -142,3 +142,14 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Validation covers two recordings in one movement stage and one user/session. Complete exports and original arrays remain external; only summary evidence/screenshots are committed.
 - The analysis bounds data buffers and yields for cancellation, but no whole-browser peak memory or universal timing guarantee is measured.
 - Existing dependency advisories/noncommercial restrictions remain. Phase 12 has no technical blocker; Phase 13 is not started.
+
+## Phase 13 limits
+
+- Thirty-six condition/model runs reuse two mini recordings from one held-out validation user/session. They do not constitute independent trials, a full benchmark or an unseen test result. No statistically supported model/subset ranking.
+- Masking an existing checkpoint differs from training with fewer sensors. Retraining is not run: official training split/data are absent locally. No retrained weights or results are fabricated.
+- Circular index shifts and raw-unit Gaussian noise are artificial proxies; no measured electrode displacement, noise calibration or physiological EMG generation.
+- NeuroPose and VM intervals differ; tracking additionally uses one valid initial reference. Numerical deltas are within the same model/window only.
+- Protocols are synthetic plans. Gate completion annotates released optical IK replay; planned loads/rest are unmeasured, and hardware acquisition/control is not implemented. A permissive functional browser check is not a controlled-hold study.
+- Gate defaults/2 ms gap policy are engineering settings, not validated scientific thresholds. Scan limit is two million rows, 12 targets/20 repeats per target, with explicit failure at 10000 events.
+- Local imported reports have integrity/provenance checks but no cryptographic execution attestation. Full arrays and rehearsal exports remain external under existing licensing restrictions.
+- Existing dependency advisories and build warnings remain; no dependency changes. No Phase 13 implementation blocker remains. Phase 14 has not started.

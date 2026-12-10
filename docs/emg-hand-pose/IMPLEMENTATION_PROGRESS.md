@@ -15,7 +15,8 @@
 | 10 Official model inference | **Acceptance complete, 2026-12-09** | [OFFICIAL_INFERENCE.md](OFFICIAL_INFERENCE.md), [validation](VALIDATION_RESULTS.md), [browser](evidence/phase10/prediction-browser.json) |
 | 11 Comparison and metrics | **Acceptance complete, 2026-12-09** | [COMPARISON_METRICS.md](COMPARISON_METRICS.md), [independent parity](evidence/phase11/metric-parity.json), [browser](evidence/phase11/comparison-browser.json) |
 | 12 Static posture and ambiguity research | **Acceptance complete, 2026-12-10** | [STATIC_POSTURE_RESEARCH.md](STATIC_POSTURE_RESEARCH.md), [independent parity](evidence/phase12/posture-parity.json), [browser](evidence/phase12/posture-browser.json) |
-| 13-14 | **Not started** | No dependent implementation or acceptance claimed |
+| 13 Sensor ablation and virtual experiments | **Acceptance complete, 2026-12-10** | [Implementation](SENSOR_ABLATION_VIRTUAL_EXPERIMENTS.md), [independent verification](evidence/phase13/independent-verification.json), [browser](evidence/phase13/browser.json) |
+| 14 Final integration and independent audit | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -139,3 +140,11 @@ Verified phases 00-11 at clean starting commit a78bdc6, branch docs/emg-hand-pos
 Independent HDF5/NumPy checks cover both full converted recordings and 0.5/1/2 s windows: 215 windows, 37776 numeric comparisons, max difference 9.265477274311706e-12, exact boundaries/counts/rankings. Default thresholds produce zero stationary windows; a separately labeled 30 deg/s sensitivity run yields two one-second windows per hand without changing defaults. Browser exports/controls/cancellation/seeking pass. 105 JS tests, 27 Python tests, build and existing comparison/playback regressions pass.
 
 Phase 12 complete with no unresolved technical blocker. Findings are descriptive within one user/session/movement stage, not controlled holds, causal ambiguity or benchmark generalization. Ready for separately requested Phase 13, not begun. No push, merge, deployment or raw recording/weight bundling.
+
+## Phase 13 - 2026-12-10
+
+Verified phases 00-12 and clean starting commit 764bf7e on docs/emg-hand-pose-lab; read all six governing documents. Added paired frozen-checkpoint channel subset/noise/index-shift experiments, explicit unrun retraining, local result inspection, virtual protocol editor/import/export and cancellable recorded-source acquisition gates. Existing rendering, physics, source adapters and legacy sessions remain intact.
+
+36 real forwards across three models/two recordings/six conditions; independent HDF5 metrics match exactly, six baseline predictions match previous cache bytes, 30 non-noise input hashes independently match. Both-hand browser protocol/export/cancel/rejection checks and prior comparison/playback regressions pass. 110 JavaScript tests, 31 Python tests and production build pass. Full evidence and reproduction are in SENSOR_ABLATION_VIRTUAL_EXPERIMENTS.md and VALIDATION_RESULTS.md.
+
+Phase 13 complete; no implementation blocker. Data are held-out-user validation windows from one user/session, not a new test set or full benchmark. Retraining remains not run (no official training split locally); protocol results annotate recorded replay and do not acquire hardware data or establish controlled holds. Ready for separately requested Phase 14, not begun. No push, merge or deployment.
