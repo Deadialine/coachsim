@@ -149,3 +149,20 @@ Detailed interface, provenance, tolerances, mirroring/normal behavior and limits
 | D10-08 | External noncommercial artifacts and attribution | No broader redistribution clearance |
 
 See OFFICIAL_INFERENCE.md for exact contracts, hashes and reproduction.
+
+## Phase 11 decisions
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D11-01 | Two scissored passes of one existing renderer, one camera, one mutable scene source restored after drawing | Preserve identical surfaces and camera without a second renderer or physics path |
+| D11-02 | Separate prediction provider entry point accepts zero vectors | Reference sentinel semantics do not apply to model estimates |
+| D11-03 | Preserve exact source row/time/mask; empty valid sets are unavailable | No interpolation, nearest-time substitution or falsely perfect missing data |
+| D11-04 | Independent JavaScript metric formulas and existing reference FK | Compare against actual official Python classes and NumPy, not self-generated expected values |
+| D11-05 | Official position stride before masking and official landmark exclusion set | Preserve definition parity, including static landmarks retained upstream |
+| D11-06 | Label official derivative scaling exactly and separately from physical derivatives | Upstream multiplies every difference order by 2000; do not silently change it |
+| D11-07 | Bounded cancellable full-cache computation; summary JSON and CSV | Reproducible provenance without exporting source arrays or adding services |
+| D11-08 | Report offline forward time; streaming latency unavailable | Full-window caches cannot establish sensor-to-display timing |
+| D11-09 | Hide sensor/optical overlays during side-by-side comparison, restore afterwards | Avoid treating model-derived views as measured signals/markers |
+| D11-10 | Window-specific descriptive scores only | Tracking initialization and NeuroPose interval differ; mini cannot rank models or reproduce the benchmark |
+
+See COMPARISON_METRICS.md for exact definitions, usage and evidence.

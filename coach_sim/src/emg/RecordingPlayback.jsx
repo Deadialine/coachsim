@@ -15,6 +15,8 @@ import RecordedHandViewport from "./RecordedHandViewport";
 import "./playback.css";
 
 export default function RecordingPlayback({ client, manifest, active }) {
+  const [predictionCache, setPredictionCache] = useState(null),
+    [compare, setCompare] = useState(false);
   const first = manifest.chunks[0].firstTime,
     last = manifest.chunks.at(-1).lastTime;
   const clock = useMemo(() => new RecordingClock(last - first), [manifest]);
@@ -61,6 +63,17 @@ export default function RecordingPlayback({ client, manifest, active }) {
         : null,
     [sample, provider, manifest],
   );
+  const comparison = useMemo(() => {
+    if (!compare || !predictionCache || !provider) return null;
+    const row = sample && predictionCache.at(sample.start);
+    return row
+      ? provider.prediction(row.angles, {
+          side: manifest.metadata.side,
+          sampleIndex: row.index,
+          sourceTimeSec: row.time,
+        })
+      : { valid: false, side: manifest.metadata.side };
+  }, [compare, predictionCache, provider, sample, manifest]);
   const [markerOptions, setMarkerOptions] = useState({
     visible: false,
     selected: "index-nail",
@@ -262,6 +275,7 @@ export default function RecordingPlayback({ client, manifest, active }) {
       <div className="emg-playback-view">
         <RecordedHandViewport
           frame={frame}
+          comparison={comparison}
           active={active}
           opticalMarkers={{
             visible: markerOptions.visible,
@@ -417,6 +431,10 @@ export default function RecordingPlayback({ client, manifest, active }) {
           client={client}
           manifest={manifest}
           sample={sample}
+          geometry={geometry}
+          onCache={setPredictionCache}
+          compare={compare}
+          onCompare={setCompare}
           onPause={() => {
             clock.pause(performance.now());
             publish();

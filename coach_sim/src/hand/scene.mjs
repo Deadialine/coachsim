@@ -356,13 +356,16 @@ export function createScene(host, model) {
   if (opticalMarkers) scene.add(opticalMarkers.group);
   const metaBand = recorded ? createMetaBand(materials) : null;
   if (metaBand) groups.get("rotation").add(metaBand.group);
-  let bandSelect, pointerStart;
+  let bandSelect,
+    pointerStart,
+    comparisonActive = false;
   const raycaster = new THREE.Raycaster();
   const down = (e) => {
     pointerStart = [e.clientX, e.clientY];
   };
   const up = (e) => {
     if (
+      comparisonActive ||
       !metaBand ||
       !model.valid ||
       !metaBand.group.visible ||
@@ -560,9 +563,51 @@ export function createScene(host, model) {
     camera.updateProjectionMatrix();
   });
   resize.observe(host);
-  return {
+  const api = {
     view,
     draw(options = {}, interpolate = true) {
+      if (recorded && options.comparison) {
+        comparisonActive = true;
+        const reference = model.frame,
+          prediction = options.comparison;
+        const width = host.clientWidth,
+          height = host.clientHeight;
+        if (!width || !height) return;
+        const half = Math.floor(width / 2),
+          aspect = camera.aspect;
+        orbit.update();
+        renderer.setScissorTest(true);
+        try {
+          for (const [x, w, frame] of [
+            [0, half, reference],
+            [half, width - half, prediction],
+          ]) {
+            camera.aspect = w / height;
+            camera.updateProjectionMatrix();
+            renderer.setViewport(x, 0, w, height);
+            renderer.setScissor(x, 0, w, height);
+            model.setFrame(frame);
+            api.draw(
+              {
+                ...options,
+                comparison: null,
+                comparisonPass: true,
+                metaBand: { visible: false },
+                opticalMarkers: { visible: false },
+              },
+              false,
+            );
+          }
+        } finally {
+          model.setFrame(reference);
+          camera.aspect = aspect;
+          camera.updateProjectionMatrix();
+          renderer.setScissorTest(false);
+          renderer.setViewport(0, 0, width, height);
+        }
+        return;
+      }
+      if (!options.comparisonPass) comparisonActive = false;
       if (recorded) {
         opticalMarkers.update(options.opticalMarkers, model.side);
         metaBand.update(options.metaBand ?? { visible: false });
@@ -770,9 +815,9 @@ export function createScene(host, model) {
           ];
           line.geometry.setFromPoints(pts.map(vec));
         }
-      orbit.update();
+      if (!options.comparisonPass) orbit.update();
       renderer.render(scene, camera);
-      labels.render(scene, camera);
+      if (!options.comparisonPass) labels.render(scene, camera);
     },
     dispose() {
       resize.disconnect();
@@ -795,4 +840,5 @@ export function createScene(host, model) {
       labels.domElement.remove();
     },
   };
+  return api;
 }

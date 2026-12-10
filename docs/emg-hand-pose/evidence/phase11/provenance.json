@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-09",
+  "startingCommit": "f8bd047",
+  "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "fixtureCount": 6,
+  "fixtureRows": 60000,
+  "rawFixturesExternal": true,
+  "implementationSha256": {
+    "coach_sim/src/emg/comparisonMetrics.mjs": "6d40542b1934a6a469240f966091258828ed554cc0cee6d090f9f04598cf47f9",
+    "coach_sim/src/emg/ComparisonMetrics.jsx": "722923096ac04201a1501a8ea4f556018253347a9d8a5c8fe90081b244738c15",
+    "coach_sim/src/hand/scene.mjs": "dc82e8f59ba9d648e6fe2b40e4b4250675fcb88fc20791274965400965ec982e",
+    "scripts/emg_metrics_reference.py": "979b1dbe6e499206dc50b3ec814b400897c734166bb89e3f054589840c3f4662",
+    "scripts/verify-emg-metrics.mjs": "7d15efb2342db4af7681d7631772741b6f8fd8c4ed23fd14d93e4639f3749f02",
+    "scripts/verify-emg-comparison-browser.mjs": "15711c2e70baffcf12483c3500aba0a58007bb60196ef1358a1a0b0ba93e7cf6"
+  }
+}

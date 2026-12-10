@@ -50,6 +50,12 @@ export function createRecordedPoseProvider(
         };
       return build(angles, side, sampleIndex, sourceTimeSec);
     },
+    prediction(angles, { side, sampleIndex, sourceTimeSec }) {
+      return {
+        ...build(angles, side, sampleIndex, sourceTimeSec),
+        kind: "prediction",
+      };
+    },
     calibration(angles, side) {
       return build(angles, side, null, null);
     },
@@ -147,6 +153,9 @@ export function recordedSceneSource(frame) {
       if (next.side !== frame.side)
         throw Error("Recreate scene when side changes");
       frame = next;
+    },
+    get frame() {
+      return frame;
     },
     get valid() {
       return frame.valid;

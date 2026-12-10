@@ -186,3 +186,11 @@ The existing `hand/scene.mjs` renderer factory accepts `mode: laboratory`, branc
 scripts/emg_inference.py verifies external upstream, weights and source before official CPU inference. Regression accepts EMG only; tracking adds one valid reference seed. Public-forward parity and perturbation are separate checks.
 
 emg/predictionCache.mjs verifies cache identities, hashes and every timestamp/mask through the existing worker. PredictionCache.jsx is mounted in RecordingPlayback, pauses transport during import and reads the existing published source index. Numeric predictions never enter the hand renderer, Rapier, coaching or legacy session schema. See OFFICIAL_INFERENCE.md.
+
+## Phase 11 comparison boundary
+
+RecordingPlayback retains the validated cache and derives a prediction frame from exactly the same completed source sample as reference/signals. recordedPose.prediction uses the existing FK/retargeting path but does not apply the reference missing-zero sentinel. RecordedHandViewport passes an optional comparison frame into the existing scene.
+
+hand/scene.mjs draws two scissored views using one WebGLRenderer, the same surface meshes and shared camera; the source frame, projection and viewport are restored in finally. Orbit damping advances once. Comparison suppresses band/marker overlays and picking; ordinary recorded and physics draws remain the existing path.
+
+ComparisonMetrics.jsx reads the full bounded cache interval via the existing worker, then calls comparisonMetrics.mjs with verified local geometry. It yields every 256 rows and supports cancellation. The independent FK skeleton supplies position metrics; skin geometry is never measured. Local JSON/CSV exports contain summary values and provenance, not source arrays. See COMPARISON_METRICS.md.

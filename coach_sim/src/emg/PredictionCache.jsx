@@ -1,9 +1,22 @@
+import ComparisonMetrics from "./ComparisonMetrics.jsx";
 import React, { useEffect, useRef, useState } from "react";
 import { readPredictionCache, JOINT_NAMES } from "./predictionCache.mjs";
-export default function PredictionCache({ client, manifest, sample, onPause }) {
+export default function PredictionCache({
+  client,
+  manifest,
+  sample,
+  onPause,
+  geometry,
+  onCache,
+  compare,
+  onCompare,
+}) {
   const [cache, setCache] = useState(null),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
+  useEffect(() => {
+    onCache(cache);
+  }, [cache, onCache]);
   const generation = useRef(0),
     request = useRef(null);
   useEffect(
@@ -44,8 +57,9 @@ export default function PredictionCache({ client, manifest, sample, onPause }) {
       <summary>Official model prediction cache</summary>
       <p>
         Offline inference only. Import local prediction.json and predictions.bin
-        together. Files remain on this computer. This inspector does not compare
-        model accuracy or change the reference hand.
+        together. Files remain on this computer. Compare model estimates with
+        the recorded optical IK reference, using identical geometry and one
+        clock.
       </p>
       <label>
         Local prediction cache files{" "}
@@ -65,6 +79,27 @@ export default function PredictionCache({ client, manifest, sample, onPause }) {
       {error && <p role="alert">{error}</p>}
       {m && (
         <>
+          <label>
+            <input
+              type="checkbox"
+              aria-label="Compare hands side by side"
+              checked={compare}
+              disabled={!geometry}
+              onChange={(e) => onCompare(e.target.checked)}
+            />{" "}
+            Compare hands side by side
+          </label>
+          <p>
+            One shared camera and geometry; source timestamp synchronized.
+            Sensor/marker overlays and contact picking are hidden during
+            comparison. Uncheck to restore them.
+          </p>
+          <ComparisonMetrics
+            cache={cache}
+            client={client}
+            geometry={geometry}
+            onPause={onPause}
+          />
           <p>
             <strong>{m.model}</strong> - {m.mode}
           </p>

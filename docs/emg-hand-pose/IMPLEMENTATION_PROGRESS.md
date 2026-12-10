@@ -13,7 +13,8 @@
 | 08 Experimental laboratory | **Acceptance complete, 2026-12-08** | [EXPERIMENTAL_LABORATORY.md](EXPERIMENTAL_LABORATORY.md), [browser evidence](evidence/phase08/laboratory-browser.json), [playback regression](evidence/phase08/playback-regression/browser.json) |
 | 09 Optical markers and acquisition pipeline | **Acceptance complete, 2026-12-09** | [OPTICAL_MARKERS.md](OPTICAL_MARKERS.md), [browser evidence](evidence/phase09/optical-browser.json), [validation](VALIDATION_RESULTS.md) |
 | 10 Official model inference | **Acceptance complete, 2026-12-09** | [OFFICIAL_INFERENCE.md](OFFICIAL_INFERENCE.md), [validation](VALIDATION_RESULTS.md), [browser](evidence/phase10/prediction-browser.json) |
-| 11-14 | **Not started** | No dependent implementation or acceptance claimed |
+| 11 Comparison and metrics | **Acceptance complete, 2026-12-09** | [COMPARISON_METRICS.md](COMPARISON_METRICS.md), [independent parity](evidence/phase11/metric-parity.json), [browser](evidence/phase11/comparison-browser.json) |
+| 12-14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -121,3 +122,11 @@ Verified phases 00-09 at clean starting commit a849128 and all six governing doc
 Six real windows across both hands produce 60000 output rows, exact official-forward parity and no subsequent-label dependence. 95 JS tests, 27 Python tests, production build and prediction/playback/signal browser checks pass. See OFFICIAL_INFERENCE.md and VALIDATION_RESULTS.md.
 
 Phase 10 acceptance complete with no remaining technical blocker. Ready for separately requested Phase 11, not begun. No accuracy metrics, prediction overlay, full benchmark claim, restricted artifact bundling, push, merge or deployment.
+
+## Phase 11 - 2026-12-09
+
+Verified phases 00-10 and clean starting commit f8bd047 on docs/emg-hand-pose-lab; read the six governing documents. Added side-by-side reference/prediction through one existing renderer, identical geometry and camera, with source-row synchronization and explicit missing views. Added official metric definitions plus supplemental joint/finger RMSE, coverage, offline timing and local JSON/CSV exports. Geometry, checkpoint, interval, source and mask provenance remain explicit.
+
+Independent actual official-metric and NumPy checks across six real cached windows pass (max absolute difference 1.0658141036401503e-14, tolerance 1e-8). All six browser comparisons and exports pass; both sides and missing-reference/outside-cache views inspected. 100 JS tests, 27 Python tests, production build and existing playback/signal regressions pass.
+
+Phase 11 complete with no unresolved implementation blocker. Results describe selected mini validation windows only, not model ranking or full benchmark; tracking seed and unequal model intervals are disclosed. Ready for separately requested Phase 12, not begun. No restricted array/weight bundling, push, merge or deployment.

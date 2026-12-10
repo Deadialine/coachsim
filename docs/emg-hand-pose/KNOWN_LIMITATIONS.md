@@ -1,19 +1,19 @@
 # Known limitations
 
-Updated after Phase 07, 2026-12-08. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 11, 2026-12-09. Historical phase sections below retain the limits at their original milestones. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
 | Mini schema verified, physical EMG scaling unresolved | 30 files inspected with actual official loader. Keep raw-as-released EMG units; no microvolt or physiological conversion claim |
-| Local import and reference FK implemented; no model execution | Reference numerical parity is verified, not anatomical or prediction accuracy |
-| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Persistent recorded viewport is now integrated in the emg workspace; synchronized signals are implemented; predictions remain a later phase |
+| Local import, FK, official inference and window comparisons implemented | Numerical parity and descriptive window errors are verified, not anatomical accuracy or full-benchmark performance |
+| Recorded scene uses explicit bind/pose values; physics is a separate adapter | Reference-mode browser check loaded no solver. Persistent recorded viewport is now integrated in the emg workspace; synchronized signals are implemented; local cached prediction comparison is now implemented |
 | Preserved display geometry is illustrative, not calibrated | Maximum reference-to-display tip displacement is 65.435 mm in tested cases. Do not compute scientific position metrics from the visual skin |
 | Missing wrist/global and cupping targets | Five extra axes and root placement are display-only; cannot recover world posture from the 20 angles |
 | Upstream hand mirroring functions disagree on mesh x reflection | No upstream mesh is used. Skeleton reflection, pose reflection and existing skin rendering are independently checked; generic display mirroring is not participant-specific calibration |
 | Reference geometry is external, not bundled | Pinned source establishes mm units; numerical comparison and basis/order tests pass. Callers must verify geometry bytes/provenance; a caller-supplied provenance string is not authentication |
 | Reference labels are filtered/interpolated IK estimates, with occlusion failures | 2 kHz label rows are not independent optical observations; unknown true anatomical error; mask near-zero sentinels without masking individual zero joints |
 | Original marker trajectories, camera extrinsics, exact equipment/contact dimensions and participant calibrated models not established as released | Acquisition scene must be representative unless later file evidence establishes recorded quantities |
-| No archive-specific weight license/checksum inspection | Availability verified; inference and public redistribution not cleared. No weights downloaded |
+| Official checkpoint archive inspected and hashes pinned in Phase 10 | Local noncommercial inference verified; broader redistribution remains uncleared |
 | Noncommercial/share-alike notices and mixed upstream licenses | Retain component notices and review distribution boundaries before copying assets/code or sharing derivatives |
 | Existing repository has no tracked root license | User-authorized development does not establish a general public redistribution grant |
 | JS dependency audit reports 17 advisories (5 moderate, 11 high, 1 critical) | Raw audit retained. Includes fflate/import and Vite/build ecosystem; not an exploitability assessment. Resolve in separate dependency work before exposing new untrusted import paths; no auto-upgrades in Phase 00 |
@@ -23,7 +23,7 @@ Updated after Phase 07, 2026-12-08. The source architecture and component notice
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording clock now drives real-data hand replay; legacy session import/trace clocks remain independent |
 
-**Phase 08 readiness:** Phase 07 acceptance is complete with explicit schematic geometry/wiring limits. No unresolved implementation blocker to the next phase; Phase 08 has not begun.
+**Current readiness:** Phase 11 acceptance is complete. No unresolved Phase 11 implementation blocker; Phase 12 has not begun.
 
 
 Additional Phase 01 limits:
@@ -116,3 +116,16 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Local noncommercial licensing does not clear commercial redistribution; UmeTrack terms remain separate. Arrays and weights remain external.
 - Existing dependency advisories, build warnings and approximate visual anatomy remain. Phase 11 overlays/metrics are not implemented.
 - No Phase 10 technical blocker remains. Phase 11 must independently validate metrics.
+
+## Phase 11 limits
+
+- Error is against interpolated optical IK estimates, not anatomical truth. Position metrics use verified generic upstream geometry, not participant calibration or the illustrative skin.
+- Six windows from two mini recordings in one user/session are descriptive only. Tracking receives a reference seed, and NeuroPose's output interval differs from vemg2pose. No model ranking, population generalization or full benchmark reproduction.
+- Official landmark metrics use stride 40 before masking; the 17-landmark set includes static wrist/palm points. Full-rate positional error is not computed.
+- Official prediction derivative fields reproduce the unusual fixed 2000 multiplier for all orders; acc/jerk are not physical rad/s^2 or rad/s^3. No new time-normalized derivative analysis.
+- Offline inference timing is inherited from cache provenance. Sensor-to-display/streaming latency remains unavailable; no causal inference or universal FPS/latency claim.
+- Independent metric checks use float64 reductions of actual float32 arrays. They verify definitions/FK, not training's float32 reduction or dataset-level aggregation.
+- Side-by-side comparison is implemented; overlay mode is not. Both halves share one camera. Sensor/marker overlays and picking are disabled during comparison and restored when it is turned off.
+- Browser evidence is one Windows/Edge environment. Node/Edge differed by up to 7.11e-15 in floating-point summaries; JSON is numerically reproducible within the declared tolerance, not byte-identical across runtimes.
+- JSON contains full reproducibility metadata; CSV is a compact metric table and should be retained with its JSON companion. Original arrays/caches remain external.
+- Existing dependency advisories and noncommercial restrictions remain. No Phase 11 blocker remains; Phase 12 is not started.

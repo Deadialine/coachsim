@@ -7,7 +7,7 @@
 }
 .emg-playback-view {
   position: sticky;
-  top: 12px;
+  top: 80px;
   min-width: 0;
 }
 .emg-hand-canvas {
@@ -113,4 +113,16 @@
   vertical-align: middle;
   max-width: 100%;
   margin: 10px;
+}
+
+.emg-comparison-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+.emg-comparison-legend span:last-child {
+  color: #92612c;
 }

@@ -319,3 +319,36 @@ Reproduce inference using OFFICIAL_INFERENCE.md. Start Vite on 127.0.0.1:5178 an
 Resolved: official Hydra _convert_=all fixes NeuroPose ListConfig pooling incompatibility without upstream edits. Final six runs pass. Existing advisories and build/PostCSS/Browserslist/chunk warnings remain; NeuroPose same-padding allocation warning is nonfatal. No dependency/lockfile change.
 
 Phase 10 acceptance complete; no remaining technical blocker. Phase 11 not started. No push, merge or deployment.
+
+## Phase 11 - 2026-12-09
+
+Started clean at f8bd047 on docs/emg-hand-pose-lab. Phases 00-10 verified through committed evidence and current importer/geometry/inference contracts. All six governing documents reviewed. Full definitions and window-specific results: [COMPARISON_METRICS.md](COMPARISON_METRICS.md).
+
+| Command/check | Exit | Actual result |
+| --- | --- | --- |
+| Isolated Python scripts/emg_metrics_reference.py | 0 | Six external fixtures, 60000 output rows; actual official metrics and independent NumPy error reductions |
+| node scripts/verify-emg-metrics.mjs | 0 | Max discrepancy 1.0658141036401503e-14, tolerance 1e-8; [report](evidence/phase11/metric-parity.json) |
+| npm test --prefix coach_sim | 0 | 100/100 tests passed, 21303.4742 ms; [log](evidence/phase11/npm-test.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | Build passed, 5.97 s; [log](evidence/phase11/build.txt) |
+| Python scripts/test_emg_dataset.py | 0 | 15 passed, 1.774 s; [log](evidence/phase11/test_emg_dataset.txt) |
+| Python scripts/test_emg_convert.py | 0 | 3 passed, 0.982 s; [log](evidence/phase11/test_emg_convert.txt) |
+| Python scripts/test_reference_backend.py | 0 | 4 passed, 0.840 s; [log](evidence/phase11/test_reference_backend.txt) |
+| Python scripts/test_emg_inference.py | 0 | 5 passed, 4.678 s; [log](evidence/phase11/test_emg_inference.txt) |
+| node scripts/verify-emg-comparison-browser.mjs | 0 | Six real caches, both hands, one canvas, exact provenance, numeric JSON parity within 7.105427357601002e-15, six CSV exports of 71 rows; [report](evidence/phase11/comparison-browser.json) |
+| Existing playback browser regression | 0 | Ten HDF5 probes, both sides, transport, invalids, geometry rejection, tab/acquisition preservation, legacy sessions/export readiness; [report](evidence/phase11/playback-regression/browser.json) |
+| Existing signal browser regression | 0 | 480 comparisons, zero live source cursor mismatches; [report](evidence/phase11/signal-regression/signals-browser.json) |
+| git diff --check | 0 | No whitespace errors |
+
+Five new synthetic unit tests verify analytic rotational landmark distance, invalid-row exclusion and stride anchoring, all-missing/short-window unavailability, official derivative scaling/grouping, malformed alignment/nonfinite/geometry rejection, cancellation and zero-prediction versus missing-reference semantics. They are software fixtures, not scientific data.
+
+Real comparison evidence covers 59800 valid rows out of 60000 cached rows; the two NeuroPose windows each exclude 100 invalid references. Each vemg2pose window uses 250 positional rows; each NeuroPose window uses 247. Independent official class execution uses float64 and the same pinned geometry, with the Phase 04 deferred-annotation compatibility workaround. JS FK/metric implementations are independent; supplemental joint/finger MAE/RMSE are checked against NumPy. Reports contain full cache configuration and source/geometry identities; raw target fixture binaries are external.
+
+Browser acceptance on Edge 158.0.4370.61 verifies displayed official metric values, both downloaded formats, source-row pairing, one reused canvas, missing reference with visible estimate, outside-cache absence, cache-change cleanup, shared orbit, 390px layout without document overflow and disconnect. Zero page errors/non-GET requests. Screenshots for both hands, invalid reference and shared-camera rotations were generated; reference/prediction and missing-reference screenshots visually inspected.
+
+Signal regression maximum RMS discrepancy 3.3857361358968774e-12; PSD 3.730349362740526e-14 and frequency 1.1368683772161603e-13. Zero live mismatch over 2017.6 ms, 48 distinct published samples. These preserve prior signal validation and do not establish prediction display FPS or sensor-to-display latency.
+
+Reproduction commands and external directories are in COMPARISON_METRICS.md. Python uses the isolated CPython 3.12.10 environment; legacy reference tests retain their existing separate dependency-path setup. Production build stays outside tracked dist. No package/lockfile change, recording, geometry, weight or prediction binary added to Git.
+
+Corrections during verification: moved the sticky viewport below the navigation so comparison labels stay visible; corrected the browser harness's disconnect label. An initial byte-exact JSON comparison found cross-runtime floating-point differences of a few e-15; the final harness preserves exact metadata comparison and applies the predeclared 1e-8 numerical tolerance. A browser run interrupted by source formatting/hot reload was rerun with stable files. Final runs above passed. Existing dependency advisories and Vite/PostCSS/Browserslist/chunk warnings remain.
+
+Acceptance complete for Phase 11. No remaining implementation blocker. Phase 12 is ready for a separate request but not started. No push, merge or deployment.
