@@ -134,3 +134,18 @@ Detailed interface, provenance, tolerances, mirroring/normal behavior and limits
 | D09-05 | Search actual source-invalid rows with cancellable chunk reads | Demonstrate real missing-reference behavior without fabricated examples |
 | D09-06 | Separate explanatory pipeline and idealized timing controls from data processing | Do not imply re-executed calibration, IK, synchronization or filtering |
 | D09-07 | Reuse scene factory and retain legacy physics/coaching behavior | No new renderer, solver coupling, inference dependency or restricted asset distribution |
+
+## Phase 10 decisions
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D10-01 | Offline official Python with exact upstream/config/checkpoint pins | No browser inference service or bundled weights |
+| D10-02 | Strict state loading and official Hydra conversion | Prevent architecture substitutions and NeuroPose config incompatibility |
+| D10-03 | Hash before trusted checkpoint deserialization | Official OmegaConf files require it; arbitrary checkpoints unsupported |
+| D10-04 | Target-free predictor; tracking gets one valid seed | Prevent subsequent-label leakage |
+| D10-05 | Independent window with source timestamps/masks and catalog val/test split | No full benchmark or streaming claim |
+| D10-06 | Binary cache and existing-clock numeric inspector | Leave overlays/metrics to Phase 11 |
+| D10-07 | Shared-backend official parity plus perturbation tests | Integration evidence, not independent accuracy |
+| D10-08 | External noncommercial artifacts and attribution | No broader redistribution clearance |
+
+See OFFICIAL_INFERENCE.md for exact contracts, hashes and reproduction.

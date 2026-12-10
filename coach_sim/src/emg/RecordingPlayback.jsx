@@ -1,3 +1,4 @@
+import PredictionCache from "./PredictionCache.jsx";
 import OpticalMarkerPanel from "./OpticalMarkerPanel";
 import {
   markerPositions,
@@ -412,6 +413,15 @@ export default function RecordingPlayback({ client, manifest, active }) {
           No interpolation. Sample steps follow stored row order, including
           invalid rows. Playback pauses when this tab is hidden.
         </p>
+        <PredictionCache
+          client={client}
+          manifest={manifest}
+          sample={sample}
+          onPause={() => {
+            clock.pause(performance.now());
+            publish();
+          }}
+        />
         <OpticalMarkerPanel
           frame={frame}
           options={markerOptions}

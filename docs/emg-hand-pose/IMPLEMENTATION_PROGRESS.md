@@ -12,7 +12,8 @@
 | 07 Wristband and electrodes | **Acceptance complete, 2026-12-08** | [WRISTBAND_MAPPING.md](WRISTBAND_MAPPING.md), [browser evidence](evidence/phase07/browser.json) |
 | 08 Experimental laboratory | **Acceptance complete, 2026-12-08** | [EXPERIMENTAL_LABORATORY.md](EXPERIMENTAL_LABORATORY.md), [browser evidence](evidence/phase08/laboratory-browser.json), [playback regression](evidence/phase08/playback-regression/browser.json) |
 | 09 Optical markers and acquisition pipeline | **Acceptance complete, 2026-12-09** | [OPTICAL_MARKERS.md](OPTICAL_MARKERS.md), [browser evidence](evidence/phase09/optical-browser.json), [validation](VALIDATION_RESULTS.md) |
-| 10-14 | **Not started** | No dependent implementation or acceptance claimed |
+| 10 Official model inference | **Acceptance complete, 2026-12-09** | [OFFICIAL_INFERENCE.md](OFFICIAL_INFERENCE.md), [validation](VALIDATION_RESULTS.md), [browser](evidence/phase10/prediction-browser.json) |
+| 11-14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -112,3 +113,11 @@ Verified Phase 00-08 prerequisites and clean starting commit `d566f36`. Added 19
 Validation: 91 JavaScript tests, 22 Python tests and production build passed. Both-side browser checks covered all marker selectors, 31-point trajectory previews, source invalid rows 28969/24901, missing-reference hiding, pipeline controls and mobile layout. Existing real-data playback, legacy-session and HDF5/NumPy signal regressions pass. See OPTICAL_MARKERS.md and VALIDATION_RESULTS.md for evidence and exact limits.
 
 Phase 09 complete. Ready for separately requested Phase 10, subject to its checkpoint licensing/configuration/official parity gates; no inference work begun. No merge, push, deployment, restricted artifact bundling or scientific accuracy claim.
+
+## Phase 10 - 2026-12-09
+
+Verified phases 00-09 at clean starting commit a849128 and all six governing documents. Added local hash-pinned acquisition for three official models, offline CPU inference, binary caches and an existing-clock numeric inspector. Existing graphics, physics and legacy sessions are preserved.
+
+Six real windows across both hands produce 60000 output rows, exact official-forward parity and no subsequent-label dependence. 95 JS tests, 27 Python tests, production build and prediction/playback/signal browser checks pass. See OFFICIAL_INFERENCE.md and VALIDATION_RESULTS.md.
+
+Phase 10 acceptance complete with no remaining technical blocker. Ready for separately requested Phase 11, not begun. No accuracy metrics, prediction overlay, full benchmark claim, restricted artifact bundling, push, merge or deployment.

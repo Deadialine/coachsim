@@ -1,0 +1,32 @@
+{
+  "model": "tracking_vemg2pose",
+  "mode": "tracking-initial-reference",
+  "checkpointSha256": "629783b2b1e8bc1316190fc2a57ba95396dd0d6b59cfbb38543fc6ad8bd61ae5",
+  "configSha256": "758e4d704e7f80249fed816dc0bbd980bebda5c164de05a9e87765955eaa04e8",
+  "sourceSha256": "4f873e440f957863a8a11e570410ef36f9583a70a2c38331dcadb48ad54fede3",
+  "count": 10000,
+  "inputStart": 0,
+  "inputCount": 11790,
+  "outputStart": 1790,
+  "initialReferenceIndex": 1790,
+  "firstTime": 1670312562.8950982,
+  "lastTime": 1670312567.8942358,
+  "software": {
+    "python": "3.12.10",
+    "torch": "2.3.1+cpu",
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 4,
+    "seed": 42
+  },
+  "inferenceSeconds": 0.7560865999985253,
+  "officialParityMaxAbsRad": 0.0,
+  "labelPerturbationMaxAbsRad": 0.0,
+  "initialPosePerturbationMaxAbsRad": 0.3083800673484802,
+  "runnerSha256": "8588ad8e182d81c1a2f1580b8008395cbd9d1ac1fed7417e870f55fda0a3f118",
+  "recording": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+  "officialSplit": "val",
+  "invalidReferenceRows": 0,
+  "sourceUnchanged": true,
+  "binarySha256": "622d8da8e0e85487ea451f6366561761ea3dca297d30268c60a367d5fc668649"
+}

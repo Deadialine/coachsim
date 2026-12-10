@@ -278,3 +278,44 @@ Reproduce from repository root with the existing external browser-tools node_mod
 Issues resolved during validation: Windows extension resolution initially selected the protocol `.mjs` instead of the similarly named JSX component; renamed it acquisitionProtocol.mjs and made the JSX import explicit. Browser inspection then exposed an ambiguous select accessible name, resolved with explicit labels. The final build and browser run pass. Corrected two old non-UTF-8 punctuation bytes in the Phase 08 progress paragraph; no historical result changed.
 
 Acceptance gate is complete with explicit uncertainty: marker transform tests pass; source topology, representative offsets and timing are documented; acquisition stages are visible/interactive; actual invalid IK examples are reproducible. No original optical trajectories, participant calibration or camera parameters are claimed. Existing dependency advisories and build warnings remain. Phase 10 requires separate authorization and official model/license/parity work; it has not begun. No push, merge or deployment.
+
+## Phase 10 - 2026-12-09
+
+Prerequisites 00-09 verified at a849128 on docs/emg-hand-pose-lab. MASTER_SPECIFICATION and PHASES unchanged. Final v3 cache reports bind runner SHA-256 8588ad8e182d81c1a2f1580b8008395cbd9d1ac1fed7417e870f55fda0a3f118.
+
+| Command/check | Exit | Actual result |
+| --- | --- | --- |
+| npm test --prefix coach_sim | 0 | 95 passed; [log](evidence/phase10/npm-test.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | Passed, 4.13 s; [log](evidence/phase10/build.txt) |
+| Python scripts/test_emg_dataset.py | 0 | 15 passed; [log](evidence/phase10/test_emg_dataset.txt) |
+| Python scripts/test_emg_convert.py | 0 | 3 passed; [log](evidence/phase10/test_emg_convert.txt) |
+| Python scripts/test_reference_backend.py | 0 | 4 passed; [log](evidence/phase10/test_reference_backend.txt) |
+| Python scripts/test_emg_inference.py | 0 | 5 passed; [log](evidence/phase10/test_emg_inference.txt) |
+| Three official models, both hands | 0 | Six 10000-row outputs; official parity and label independence pass |
+| Tracking left --start 27179 | 1 expected | Seed row 28969 missing; explicit rejection, no cache created; [log](evidence/phase10/invalid-initial.txt) |
+| Prediction browser harness | 0 | Six caches, 360 angle values, 18 exact timestamps; [report](evidence/phase10/prediction-browser.json) |
+| Playback browser regression | 0 | Both sides, 10 HDF5 probes, transport/invalid handling, legacy session/export; [report](evidence/phase10/playback-regression/browser.json) |
+| Signal browser regression | 0 | 480 comparisons, zero live cursor mismatch; [report](evidence/phase10/signal-regression/signals-browser.json) |
+
+Actual CPU forward times: Windows, Python 3.12.10, torch 2.3.1+cpu, 4 threads, seed 42; excludes setup/I/O/browser.
+
+| Model / side | Seconds | Invalid reference rows | Official max abs difference (rad) |
+| --- | --- | --- | --- |
+| regression_neuropose / left | 0.053935 | 100 | 0 |
+| regression_neuropose / right | 0.055135 | 100 | 0 |
+| regression_vemg2pose / left | 0.541309 | 0 | 0 |
+| regression_vemg2pose / right | 0.627457 | 0 | 0 |
+| tracking_vemg2pose / left | 0.756087 | 0 | 0 |
+| tracking_vemg2pose / right | 0.413282 | 0 | 0 |
+
+All six reports use official val split, record unchanged sources and zero subsequent-label perturbation discrepancy. Tracking seed perturbation changes predictions by max 0.3083800673 rad left / 0.2892699838 rad right. Parity shares official backend operations, so this is integration evidence, not independent scientific correctness or accuracy. No benchmark score is reported.
+
+Four added JS tests cover schema/identity/context, binary/config corruption, source timestamps/masks and file bounds. Five added Python tests cover missing seed, malformed input, pre-deserialization hash checks, corrupt archives and the target-free API. Synthetic unit fixtures are software inputs only.
+
+Edge 158.0.4370.61 checks outside-window absence, estimates with missing reference, tab preservation, corruption/wrong-source rejection, recovery and disconnect; zero page errors/non-GET requests. Screenshots are beside reports. Signal max RMS discrepancy 3.3857361358968774e-12, PSD 3.730349362740526e-14, frequency 1.1368683772161603e-13, below 1e-8 tolerance.
+
+Reproduce inference using OFFICIAL_INFERENCE.md. Start Vite on 127.0.0.1:5178 and run scripts/verify-emg-prediction-browser.mjs with external browser-tools/node_modules, phase02-converted and phase10-predictions arguments (v3-{model}-{side} folders). Existing playback/signal harnesses retain external geometry/probe arguments. Python checks use the established isolated CPython environment. No source arrays, weights, prediction binaries or public-dist files were added.
+
+Resolved: official Hydra _convert_=all fixes NeuroPose ListConfig pooling incompatibility without upstream edits. Final six runs pass. Existing advisories and build/PostCSS/Browserslist/chunk warnings remain; NeuroPose same-padding allocation warning is nonfatal. No dependency/lockfile change.
+
+Phase 10 acceptance complete; no remaining technical blocker. Phase 11 not started. No push, merge or deployment.

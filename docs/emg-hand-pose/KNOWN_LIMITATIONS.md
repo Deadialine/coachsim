@@ -106,3 +106,13 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Single-camera visibility uses authored placement, dorsal-facing normals and capsule blockers. It excludes actual skin/palm geometry, camera frusta, reflectance, calibration, triangulation and the original 26-camera system. Its colors never modify source validity.
 - The timing diagram is synthetic and idealized. Calibration, labeling, IK, filtering/interpolation and arrival-time alignment are explained, not recomputed. No per-session delay estimate is claimed.
 - Browser coverage remains two mini recordings on one Windows/Edge installation. No new anatomical, optical, physiological, inference or benchmark accuracy claim is made. Existing dependency advisories and license restrictions remain.
+
+## Phase 10 limits
+
+- Six windows from two validation mini recordings do not establish benchmark accuracy or generalization. Shared-backend parity establishes integration only.
+- Bounded raw intervals do not reproduce the benchmark valid-block sampler. Missing targets retain masks; tracking requires one valid initial reference.
+- Full-window alignment and NeuroPose symmetric convolutions preclude streaming/causality claims. CPU forward timing excludes setup, I/O and display.
+- Only three allowlisted checkpoints are supported. Hash checks precede trusted pickle loading. Cache hashes are not signed execution attestation.
+- Local noncommercial licensing does not clear commercial redistribution; UmeTrack terms remain separate. Arrays and weights remain external.
+- Existing dependency advisories, build warnings and approximate visual anatomy remain. Phase 11 overlays/metrics are not implemented.
+- No Phase 10 technical blocker remains. Phase 11 must independently validate metrics.

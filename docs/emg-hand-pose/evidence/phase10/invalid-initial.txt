@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\scripts\emg_inference.py", line 171, in <module>
+    if a.model:run(a.upstream,a.weights,a.root,a.recording,a.model,a.start,a.output,a.report)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\scripts\emg_inference.py", line 119, in run
+    mask=validate_window(rows,start,count,tracking,model.left_context)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\scripts\emg_inference.py", line 100, in validate_window
+    if tracking and (left>=len(mask) or not mask[left]):raise ValueError('Tracking initial reference is missing; choose a valid initialization window')
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Tracking initial reference is missing; choose a valid initialization window

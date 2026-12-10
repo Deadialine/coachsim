@@ -180,3 +180,9 @@ The existing `hand/scene.mjs` renderer factory accepts `mode: laboratory`, branc
 ## Phase 09 marker/acquisition boundary
 
 `emg/opticalMarkers.mjs` transforms representative local marker offsets using the deterministic recorded display poses and computes optional synthetic visibility and source-window trajectories. `hand/opticalMarkers.mjs` supplies marker meshes and line buffers to the existing scene only in recorded mode. `OpticalMarkerPanel.jsx` clearly separates those layers from source rows/masks. `invalidReference.mjs` searches the adapter mask via the worker; no validity is synthesized. `AcquisitionPipeline.jsx` and `acquisitionProtocol.mjs` provide explanatory stages and synthetic timing in the existing lab reconstruction. No Rapier, inference or hardware acquisition path is added. See OPTICAL_MARKERS.md for transform/retention/provenance contracts.
+
+## Phase 10 offline inference boundary
+
+scripts/emg_inference.py verifies external upstream, weights and source before official CPU inference. Regression accepts EMG only; tracking adds one valid reference seed. Public-forward parity and perturbation are separate checks.
+
+emg/predictionCache.mjs verifies cache identities, hashes and every timestamp/mask through the existing worker. PredictionCache.jsx is mounted in RecordingPlayback, pauses transport during import and reads the existing published source index. Numeric predictions never enter the hand renderer, Rapier, coaching or legacy session schema. See OFFICIAL_INFERENCE.md.
