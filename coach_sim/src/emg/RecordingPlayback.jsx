@@ -1,3 +1,4 @@
+import PostureResearch from "./PostureResearch.jsx";
 import PredictionCache from "./PredictionCache.jsx";
 import OpticalMarkerPanel from "./OpticalMarkerPanel";
 import {
@@ -438,6 +439,18 @@ export default function RecordingPlayback({ client, manifest, active }) {
           onPause={() => {
             clock.pause(performance.now());
             publish();
+          }}
+        />
+        <PostureResearch
+          client={client}
+          onPause={() => {
+            clock.pause(performance.now());
+            publish();
+          }}
+          onSeek={(start) => {
+            clock.pause(performance.now());
+            publish();
+            read("range", { start, end: start + 1 }, true);
           }}
         />
         <OpticalMarkerPanel

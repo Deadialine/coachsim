@@ -2,8 +2,11 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const [toolsRoot, folder, cacheRoot, geometry] = process.argv.slice(2),
-  out = "docs/emg-hand-pose/evidence/phase11";
+const [toolsRoot, folder, cacheRoot, geometry, evidenceRoot] =
+    process.argv.slice(2),
+  baseline = "docs/emg-hand-pose/evidence/phase11",
+  out = evidenceRoot ?? baseline;
+await fs.mkdir(out, { recursive: true });
 const { chromium } = await import(
   pathToFileURL(path.join(toolsRoot, "playwright/index.mjs"))
 );
@@ -102,7 +105,10 @@ try {
         .click();
       await playback.getByTestId("comparison-metrics").waitFor();
       const expected = JSON.parse(
-        await fs.readFile(path.join(out, model + "-" + side + ".json"), "utf8"),
+        await fs.readFile(
+          path.join(baseline, model + "-" + side + ".json"),
+          "utf8",
+        ),
       );
       for (const [key, value] of Object.entries(expected.official))
         assert.equal(
@@ -135,22 +141,18 @@ try {
       const csv = await fs.readFile(await csvDownload.path(), "utf8");
       assert.ok(csv.includes(m.binarySha256));
       assert.equal(csv.split("\r\n").filter(Boolean).length, 72);
-      await playback
-        .locator(".emg-playback-view")
-        .screenshot({
-          path: path.join(out, model + "-" + side + "-comparison.png"),
-        });
+      await playback.locator(".emg-playback-view").screenshot({
+        path: path.join(out, model + "-" + side + "-comparison.png"),
+      });
       await go(m.outputStart + m.count);
       assert.equal(await view.getAttribute("data-prediction"), "");
       if (model === "regression_neuropose") {
         await go(0);
         assert.equal(await view.getAttribute("data-reference"), "");
         assert.equal(await view.getAttribute("data-prediction"), "0");
-        await playback
-          .locator(".emg-playback-view")
-          .screenshot({
-            path: path.join(out, side + "-missing-reference.png"),
-          });
+        await playback.locator(".emg-playback-view").screenshot({
+          path: path.join(out, side + "-missing-reference.png"),
+        });
       }
       results.push({
         model,

@@ -14,7 +14,8 @@
 | 09 Optical markers and acquisition pipeline | **Acceptance complete, 2026-12-09** | [OPTICAL_MARKERS.md](OPTICAL_MARKERS.md), [browser evidence](evidence/phase09/optical-browser.json), [validation](VALIDATION_RESULTS.md) |
 | 10 Official model inference | **Acceptance complete, 2026-12-09** | [OFFICIAL_INFERENCE.md](OFFICIAL_INFERENCE.md), [validation](VALIDATION_RESULTS.md), [browser](evidence/phase10/prediction-browser.json) |
 | 11 Comparison and metrics | **Acceptance complete, 2026-12-09** | [COMPARISON_METRICS.md](COMPARISON_METRICS.md), [independent parity](evidence/phase11/metric-parity.json), [browser](evidence/phase11/comparison-browser.json) |
-| 12-14 | **Not started** | No dependent implementation or acceptance claimed |
+| 12 Static posture and ambiguity research | **Acceptance complete, 2026-12-10** | [STATIC_POSTURE_RESEARCH.md](STATIC_POSTURE_RESEARCH.md), [independent parity](evidence/phase12/posture-parity.json), [browser](evidence/phase12/posture-browser.json) |
+| 13-14 | **Not started** | No dependent implementation or acceptance claimed |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -130,3 +131,11 @@ Verified phases 00-10 and clean starting commit f8bd047 on docs/emg-hand-pose-la
 Independent actual official-metric and NumPy checks across six real cached windows pass (max absolute difference 1.0658141036401503e-14, tolerance 1e-8). All six browser comparisons and exports pass; both sides and missing-reference/outside-cache views inspected. 100 JS tests, 27 Python tests, production build and existing playback/signal regressions pass.
 
 Phase 11 complete with no unresolved implementation blocker. Results describe selected mini validation windows only, not model ranking or full benchmark; tracking seed and unequal model intervals are disclosed. Ready for separately requested Phase 12, not begun. No restricted array/weight bundling, push, merge or deployment.
+
+## Phase 12 - 2026-12-10
+
+Verified phases 00-11 at clean starting commit a78bdc6, branch docs/emg-hand-pose-lab, and reviewed the six governing documents. Added bounded worker-based contiguous-valid window analysis, timestamp-aware speed, population SD, duration/gap gates, 16-channel EMG features, configurable sensitivity, same-recording nearest-neighbor controls and local interval JSON/CSV exports. Original graphics, physics, source arrays, comparison and session paths are preserved.
+
+Independent HDF5/NumPy checks cover both full converted recordings and 0.5/1/2 s windows: 215 windows, 37776 numeric comparisons, max difference 9.265477274311706e-12, exact boundaries/counts/rankings. Default thresholds produce zero stationary windows; a separately labeled 30 deg/s sensitivity run yields two one-second windows per hand without changing defaults. Browser exports/controls/cancellation/seeking pass. 105 JS tests, 27 Python tests, build and existing comparison/playback regressions pass.
+
+Phase 12 complete with no unresolved technical blocker. Findings are descriptive within one user/session/movement stage, not controlled holds, causal ambiguity or benchmark generalization. Ready for separately requested Phase 13, not begun. No push, merge, deployment or raw recording/weight bundling.

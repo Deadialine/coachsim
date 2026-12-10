@@ -1,3 +1,4 @@
+import { scanPostures } from "./postureResearch.mjs";
 import { findInvalidSample } from "./invalidReference.mjs";
 import { readSignalWindow } from "./signals.mjs";
 import { openLibrary, filterRecords } from "./recording.mjs";
@@ -62,6 +63,10 @@ self.onmessage = async ({ data: { id, type, args } }) => {
       }
       adapter = next;
       result = adapter.manifest;
+    } else if (type === "postureResearch") {
+      if (!adapter) throw new Error("Select an available recording first");
+      result = await scanPostures(adapter, args, controller.signal);
+      if (token !== generation) throw new Error("Research scan replaced");
     } else if (type === "findInvalid") {
       if (!adapter) throw new Error("Select an available recording first");
       result = await findInvalidSample(adapter, args.start, controller.signal);

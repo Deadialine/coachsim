@@ -166,3 +166,20 @@ See OFFICIAL_INFERENCE.md for exact contracts, hashes and reproduction.
 | D11-10 | Window-specific descriptive scores only | Tracking initialization and NeuroPose interval differ; mini cannot rank models or reproduce the benchmark |
 
 See COMPARISON_METRICS.md for exact definitions, usage and evidence.
+
+## Phase 12 decisions
+
+| ID | Decision | Reason |
+| --- | --- | --- |
+| D12-01 | Greedy non-overlapping duration windows within contiguous valid runs | Explicit reproducible candidates; no fabricated continuity across missing IK or gaps |
+| D12-02 | Adjacent derivatives use actual timestamp deltas; every joint must meet speed and SD gates | Avoid nominal-clock derivative errors and single-finger masking |
+| D12-03 | Strict 100% validity; count discarded tails | Do not silently trade missingness for an apparent hold |
+| D12-04 | Proposed thresholds are configurable, defaults unchanged after empty real result | Preserve honest negative findings and label diagnostic relaxation explicitly |
+| D12-05 | Same-recording neighbor pool with temporal guard and class filters | Fix subject/session/side/split, exclude self/overlap, disclose residual autocorrelation |
+| D12-06 | Unfitted RMS/MAV/log-variance distances | No validation-data normalization; no standardized benchmark or cross-subject claim |
+| D12-07 | Bounded cancellable worker scan, reusable source adapter and existing playback seek | Preserve graphics/clock and avoid a second renderer or uploaded analysis |
+| D12-08 | Reuse Phase 06 short-window spectral definition and explicit unavailable states | Avoid relabeling tail spectra as whole-interval spectra or inventing missing values |
+| D12-09 | Full derived exports external; committed evidence contains aggregate checks and selected examples | Respect original-array restrictions while retaining reproducible interval exports |
+| D12-10 | Compare JS windows/features against independent NumPy HDF5 analysis | Scientific checks do not merely mirror UI output |
+
+See STATIC_POSTURE_RESEARCH.md for formulas, thresholds and sample-size limits.

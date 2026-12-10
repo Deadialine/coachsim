@@ -352,3 +352,35 @@ Reproduction commands and external directories are in COMPARISON_METRICS.md. Pyt
 Corrections during verification: moved the sticky viewport below the navigation so comparison labels stay visible; corrected the browser harness's disconnect label. An initial byte-exact JSON comparison found cross-runtime floating-point differences of a few e-15; the final harness preserves exact metadata comparison and applies the predeclared 1e-8 numerical tolerance. A browser run interrupted by source formatting/hot reload was rerun with stable files. Final runs above passed. Existing dependency advisories and Vite/PostCSS/Browserslist/chunk warnings remain.
 
 Acceptance complete for Phase 11. No remaining implementation blocker. Phase 12 is ready for a separate request but not started. No push, merge or deployment.
+
+## Phase 12 - 2026-12-10
+
+Verified prerequisite phases 00-11 and clean a78bdc6 on docs/emg-hand-pose-lab. Read the six governing documents and inspected adapter, worker, signal and playback contracts. Definitions, real findings and reproduction: [STATIC_POSTURE_RESEARCH.md](STATIC_POSTURE_RESEARCH.md).
+
+| Command/check | Exit | Actual result |
+| --- | --- | --- |
+| Isolated Python scripts/emg_posture_reference.py | 0 | Two immutable HDF5 recordings, six duration/side analyses, source hashes unchanged; [log](evidence/phase12/python-reference.txt) |
+| node scripts/verify-emg-posture.mjs | 0 | 215 windows, 37776 numeric comparisons; max difference 9.265477274311706e-12 at 1e-8 tolerance; exact intervals/counts and neighbor rankings; [report](evidence/phase12/posture-parity.json) |
+| node scripts/verify-emg-posture-browser.mjs | 0 | Both sides: default and diagnostic thresholds, JSON/CSV, class/feature/direction/guard controls, source seek, cancellation, invalid threshold, no mobile overflow; [report](evidence/phase12/posture-browser.json) |
+| npm test --prefix coach_sim | 0 | 105/105 passed, 15235.7154 ms; [log](evidence/phase12/npm-test.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.verification-build | 0 | Passed in 4.73 s; [log](evidence/phase12/build.txt) |
+| Python scripts/test_emg_dataset.py | 0 | 15 passed, 0.958 s; [log](evidence/phase12/test_emg_dataset.txt) |
+| Python scripts/test_emg_convert.py | 0 | 3 passed, 0.635 s; [log](evidence/phase12/test_emg_convert.txt) |
+| Python scripts/test_reference_backend.py | 0 | 4 passed, 0.461 s; [log](evidence/phase12/test_reference_backend.txt) |
+| Python scripts/test_emg_inference.py | 0 | 5 passed, 5.149 s; [log](evidence/phase12/test_emg_inference.txt) |
+| Existing six-cache comparison browser regression | 0 | One canvas, both sides, valid-mask handling, camera, exports, numeric/provenance parity, disconnect; [report](evidence/phase12/comparison-regression/comparison-browser.json) |
+| Existing real playback browser regression | 0 | Ten HDF5 probes, transport, masks, geometry rejection, tab/acquisition preservation and legacy session/export readiness; [report](evidence/phase12/playback-regression/browser.json) |
+| node scripts/summarize-posture-findings.mjs | 0 | Deterministic selected examples from 57 one-second queries and explicit diagnostic intervals; [report](evidence/phase12/illustrative-findings.json) |
+| git diff --check | 0 | No whitespace errors |
+
+Five added unit tests use deliberately synthetic fixtures to check constant-pose/features, real-duration gates, invalid/gap splitting and complete row accounting, analytic ramp derivatives, explicit threshold changes, temporal guards/class filters/ties, invalid settings, cancellation and timestamp rejection. These fixtures are not scientific observations.
+
+Independent Python validation reads the two complete immutable HDF5 recordings (285326 unique rows) and uses NumPy searchsorted run boundaries, timestamp derivatives, population moments and FFT spectra. JS uses the production chunk adapter, Welford moments and the independently validated Phase 06 DFT. The six analyses cover 0.5/1/2 s durations, not six independent recordings. Nearest rankings are separately reconstructed from reference-window features. Full derived feature reports and fixture files stay outside Git.
+
+Actual default one-second result: 28 eligible left windows and 29 right, zero stationary at 3 deg/s / 1 deg SD. Browser diagnostic 30 deg/s / 1 deg SD gives two qualifying windows per hand, with original defaults unchanged. UI JSON matches Node within 1.7053025658242404e-13; CSV exports contain 28/29 interval rows. Neighbor controls report empty stationary pools honestly before relaxation and seek selected original samples correctly. Edge 158.0.4370.61: zero page errors/non-GET requests; 390px layout has no document overflow. Research screenshot inspected.
+
+No scientific threshold was tuned invisibly to force a positive finding. The diagnostic relaxation and selected nearest-neighbor examples are exploratory and explicitly labeled. No controlled-hold, physiological, cross-subject or causal conclusion is claimed.
+
+No dependency/lockfile, renderer, physics, raw source, model weight or tracked dist change. Build warnings and historical dependency advisories remain. Regression harness evidence output was made optional to avoid overwriting Phase 11 evidence. No new compatibility or correctness failure remains.
+
+Phase 12 acceptance complete. Ready for separately requested Phase 13, not begun. No push, merge or deployment.

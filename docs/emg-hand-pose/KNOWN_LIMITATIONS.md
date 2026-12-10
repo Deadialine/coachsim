@@ -1,6 +1,6 @@
 # Known limitations
 
-Updated after Phase 11, 2026-12-09. Historical phase sections below retain the limits at their original milestones. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
+Updated after Phase 12, 2026-12-10. Historical phase sections below retain the limits at their original milestones. The source architecture and component notices are audited; [UPSTREAM_REVIEW.md](UPSTREAM_REVIEW.md) distinguishes verified facts from assumptions.
 
 | Risk / limitation | Impact and next owner/gate |
 | --- | --- |
@@ -23,7 +23,7 @@ Updated after Phase 11, 2026-12-09. Historical phase sections below retain the l
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording clock now drives real-data hand replay; legacy session import/trace clocks remain independent |
 
-**Current readiness:** Phase 11 acceptance is complete. No unresolved Phase 11 implementation blocker; Phase 12 has not begun.
+**Current readiness:** Phase 12 acceptance is complete. No unresolved Phase 12 implementation blocker; Phase 13 has not begun.
 
 
 Additional Phase 01 limits:
@@ -129,3 +129,16 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Browser evidence is one Windows/Edge environment. Node/Edge differed by up to 7.11e-15 in floating-point summaries; JSON is numerically reproducible within the declared tolerance, not byte-identical across runtimes.
 - JSON contains full reproducibility metadata; CSV is a compact metric table and should be retained with its JSON companion. Original arrays/caches remain external.
 - Existing dependency advisories and noncommercial restrictions remain. No Phase 11 blocker remains; Phase 12 is not started.
+
+## Phase 12 limits
+
+- Stationarity is inferred from interpolated optical IK labels; it is not a controlled hold, independent optical sample or physiological state. Max adjacent speed is sensitive to isolated label spikes.
+- Candidates are greedy fixed-duration non-overlapping windows, not maximal bouts. Valid tails are discarded; cross-window edges are not included in either window's derivative statistic. Population moments are sample-weighted rather than time-weighted.
+- No missing reference is allowed within a candidate. Gap threshold is proposed engineering policy, not validated sensor quality. No smoothing or missingness repair.
+- Default 3 deg/s, 1 deg SD gates find zero stationary windows in both tested movement recordings, including the half/double sensitivity variants and 0.5/1/2 s durations. The exploratory 30 deg/s diagnostic yields two per hand and is not adopted as the default.
+- Feature spectra cover only the final 256 samples and may be unavailable. EMG remains raw-as-released; log variance uses a 1e-12 floor. No muscle-force, fatigue or physiological scaling claim.
+- Neighbors are restricted to one recording/user/session/hand/split and use unfitted raw features. No train/test scaler is fitted or standardized benchmark implemented. Future learned transforms require training-only provenance.
+- Non-overlap/time guards do not establish independent observations. Mean pose can conceal motion; nearest does not mean identical. Selected illustrative examples are descriptive, not causal ambiguity evidence or statistical tests.
+- Validation covers two recordings in one movement stage and one user/session. Complete exports and original arrays remain external; only summary evidence/screenshots are committed.
+- The analysis bounds data buffers and yields for cancellation, but no whole-browser peak memory or universal timing guarantee is measured.
+- Existing dependency advisories/noncommercial restrictions remain. Phase 12 has no technical blocker; Phase 13 is not started.

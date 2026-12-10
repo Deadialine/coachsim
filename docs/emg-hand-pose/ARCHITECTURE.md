@@ -194,3 +194,9 @@ RecordingPlayback retains the validated cache and derives a prediction frame fro
 hand/scene.mjs draws two scissored views using one WebGLRenderer, the same surface meshes and shared camera; the source frame, projection and viewport are restored in finally. Orbit damping advances once. Comparison suppresses band/marker overlays and picking; ordinary recorded and physics draws remain the existing path.
 
 ComparisonMetrics.jsx reads the full bounded cache interval via the existing worker, then calls comparisonMetrics.mjs with verified local geometry. It yields every 256 rows and supports cancellation. The independent FK skeleton supplies position metrics; skin geometry is never measured. Local JSON/CSV exports contain summary values and provenance, not source arrays. See COMPARISON_METRICS.md.
+
+## Phase 12 posture research boundary
+
+PostureResearch.jsx mounts as a collapsed panel in RecordingPlayback, sharing its pause and source-row seek actions. import.worker.mjs accepts postureResearch and calls postureResearch.mjs using the current verified adapter and cancellation signal. Scan generation is checked before publication. No geometry, renderer, physics, coaching or session-schema change.
+
+The scanner reads 8192-row chunks, retains at most one candidate window, and returns only derived summaries. It splits on source invalidity/gaps, computes actual-time derivatives and window features, and enforces 2-million-row/2000-window/32768-pending-row limits. Nearest-neighbor ranking operates on the returned same-recording summaries with a temporal guard and no fitted normalization. Local JSON/CSV downloads preserve source/threshold provenance; raw arrays are not returned in the report. The Phase 11 browser verifier accepts an optional evidence directory so regression runs preserve historical evidence.
