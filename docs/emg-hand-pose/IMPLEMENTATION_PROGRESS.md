@@ -16,7 +16,7 @@
 | 11 Comparison and metrics | **Acceptance complete, 2026-12-09** | [COMPARISON_METRICS.md](COMPARISON_METRICS.md), [independent parity](evidence/phase11/metric-parity.json), [browser](evidence/phase11/comparison-browser.json) |
 | 12 Static posture and ambiguity research | **Acceptance complete, 2026-12-10** | [STATIC_POSTURE_RESEARCH.md](STATIC_POSTURE_RESEARCH.md), [independent parity](evidence/phase12/posture-parity.json), [browser](evidence/phase12/posture-browser.json) |
 | 13 Sensor ablation and virtual experiments | **Acceptance complete, 2026-12-10** | [Implementation](SENSOR_ABLATION_VIRTUAL_EXPERIMENTS.md), [independent verification](evidence/phase13/independent-verification.json), [browser](evidence/phase13/browser.json) |
-| 14 Final integration and independent audit | **Not started** | No dependent implementation or acceptance claimed |
+| 14 Final integration and independent audit | **Audit acceptance complete, 2026-12-10; release gates remain** | [Final audit](FINAL_AUDIT.md), [reproduction](REPRODUCTION_PHASE14.md), [evidence](evidence/phase14) |
 
 Phase 00 audited baseline `77f85bb55022f9d43c124941e01ece7e62c2dc26` on `docs/emg-hand-pose-lab`. Initial completion commit: `90bad206c494615f49450fe88049cdd77c47d3c9`, **`docs: complete Phase 00 EMG hand pose audit`**. The requested Phase 00 recheck is committed separately with subject **`docs: revalidate Phase 00 and resolve Python audit blocker`**.
 
@@ -148,3 +148,13 @@ Verified phases 00-12 and clean starting commit 764bf7e on docs/emg-hand-pose-la
 36 real forwards across three models/two recordings/six conditions; independent HDF5 metrics match exactly, six baseline predictions match previous cache bytes, 30 non-noise input hashes independently match. Both-hand browser protocol/export/cancel/rejection checks and prior comparison/playback regressions pass. 110 JavaScript tests, 31 Python tests and production build pass. Full evidence and reproduction are in SENSOR_ABLATION_VIRTUAL_EXPERIMENTS.md and VALIDATION_RESULTS.md.
 
 Phase 13 complete; no implementation blocker. Data are held-out-user validation windows from one user/session, not a new test set or full benchmark. Retraining remains not run (no official training split locally); protocol results annotate recorded replay and do not acquire hardware data or establish controlled holds. Ready for separately requested Phase 14, not begun. No push, merge or deployment.
+
+## Phase 14 - 2026-12-10
+
+Verified Phase 00-13 acceptance at clean 4ff7a95. Audited requirements against code and evidence, reproduced conversion/inference/posture checks from a fresh checkout with external verified inputs, measured production performance/cleanup, checked pinned licenses and bundle boundaries, and exercised the integrated browser workflows. See FINAL_AUDIT.md for the traceability matrix and REPRODUCTION_PHASE14.md for exact commands.
+
+110 JS tests and 32 Python tests pass; clean and working production builds pass. All six fresh predictions match old bytes; 285326 converted rows match HDF5; 188 FK fixtures pass; posture/ablation/protocol independent checks and playback/signal/band/lab/optical/comparison/research browser checks pass. Recorded poses remain outside Rapier; existing graphics/legacy application code is unchanged.
+
+Corrected the independent ablation mask oracle, empty-log false success and stale optical harness selector; isolated evidence destinations. Compatible dependency updates, including fflate 0.8.4, reduce npm audit findings from 17 to 5 (no critical, one high remains). This is not security sign-off. Three disconnect cycles return worker/RAF/canvas counts to zero; retained JS heap increases, so no zero-leak claim.
+
+Phase 14 audit acceptance complete. Local research use is ready within limits; broad release remains gated by remaining dependency findings, licensing/distribution review and broader/longer validation. No further phase is defined. No push, merge or deployment.

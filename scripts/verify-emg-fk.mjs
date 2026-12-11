@@ -87,7 +87,7 @@ const report = {
   deterministic: true,
 };
 await fs.writeFile(
-  "docs/emg-hand-pose/evidence/phase04/fk-parity.json",
+  process.argv[3] ?? "docs/emg-hand-pose/evidence/phase04/fk-parity.json",
   JSON.stringify(report, null, 2) + "\n",
 );
 console.log(report);

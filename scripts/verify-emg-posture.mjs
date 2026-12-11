@@ -8,8 +8,8 @@ import {
   neighbors,
   researchCSV,
 } from "../coach_sim/src/emg/postureResearch.mjs";
-const [folder, fixtures, output] = process.argv.slice(2),
-  evidence = "docs/emg-hand-pose/evidence/phase12";
+const [folder, fixtures, output, evidenceRoot] = process.argv.slice(2),
+  evidence = evidenceRoot ?? "docs/emg-hand-pose/evidence/phase12";
 await fs.mkdir(output, { recursive: true });
 await fs.mkdir(evidence, { recursive: true });
 const files = await Promise.all(

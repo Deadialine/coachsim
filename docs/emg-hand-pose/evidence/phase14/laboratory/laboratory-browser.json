@@ -1,0 +1,14 @@
+{
+  "browser": "158.0.4370.61",
+  "checks": [
+    "no-data reconstruction",
+    "six equipment controls",
+    "six steps and bounds",
+    "view/zoom buttons",
+    "orbit changes rendered image",
+    "source table",
+    "390px layout",
+    "three dispose/remount cycles"
+  ],
+  "errors": []
+}

@@ -4,6 +4,9 @@ from pathlib import Path
 import h5py
 import numpy as np
 
+def independent_valid(angles):
+    return np.any(np.abs(angles)>1e-8,axis=-1)
+
 def verify(data, output, caches, logs):
     report=json.loads((output/'ablation-results.json').read_text())
     maximum=0.; baselines=0; inputs=0; protocols=[]
@@ -13,7 +16,7 @@ def verify(data, output, caches, logs):
         with h5py.File(source) as f: rows=f['emg2pose/timeseries'][:r['inputCount']]
         lo=r['outputStart']; hi=lo+r['outputCount']
         targets=rows['joint_angles'][lo:hi].astype('float64')
-        valid=np.any(targets!=0,axis=1)
+        valid=independent_valid(targets)
         payload=(output/r['predictionFile']).read_bytes()
         assert hashlib.sha256(payload).hexdigest()==r['predictionSha256']
         prediction=np.frombuffer(payload,dtype='<f4').reshape(-1,20).astype('float64')
@@ -30,7 +33,9 @@ def verify(data, output, caches, logs):
         if c['id']=='baseline':
             old=(caches/f"v3-{r['model']}-{r['side']}"/'predictions.bin').read_bytes()
             assert payload==old[len(prediction)*8:len(prediction)*88];baselines+=1
-    for file in sorted(logs.glob('*-rehearsal.json')):
+    log_files=sorted(logs.glob('*-rehearsal.json'))
+    if not log_files: raise ValueError('No rehearsal logs to verify')
+    for file in log_files:
         log=json.loads(file.read_text());side=file.name.split('-')[0]
         with h5py.File(next((data/'recordings').glob('*recording-1_'+side+'.hdf5'))) as f: rows=f['emg2pose/timeseries'][:]
         trials=[t for t in log['protocol']['targets'] for _ in range(t['repeats'])]
@@ -42,7 +47,7 @@ def verify(data, output, caches, logs):
                 if time<until: continue
                 until=None
             if i and time-float(rows['time'][i-1])>.002:start=None
-            valid=bool(np.any(row['joint_angles']!=0))
+            valid=bool(independent_valid(row['joint_angles']))
             error=np.max(np.abs(row['joint_angles'].astype('float64')*180/np.pi-t['anglesDeg']))
             if not valid or error>t['toleranceDeg']: start=None;continue
             if start is None:start=i

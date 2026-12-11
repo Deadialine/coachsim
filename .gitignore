@@ -10,3 +10,6 @@ __pycache__/
 
 # Isolated EMG inspection environment (no recordings or weights)
 .emg-inspection-venv/
+
+# Local Phase 14 audit build (never a deployment artifact).
+.phase14-build/

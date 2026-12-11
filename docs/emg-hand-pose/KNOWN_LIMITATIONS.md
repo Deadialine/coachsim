@@ -23,7 +23,7 @@ Updated after Phase 12, 2026-12-10. Historical phase sections below retain the l
 | Import UI tested in Edge, no rendering/performance benchmark | Actual folder import and worker parity passed. Algorithmic buffer bounds are not whole-browser memory/FPS/latency measurements |
 | Static deployment and separate clocks | Bounded local conversion/chunk access now implemented independently. Single recording clock now drives real-data hand replay; legacy session import/trace clocks remain independent |
 
-**Current readiness:** Phase 12 acceptance is complete. No unresolved Phase 12 implementation blocker; Phase 13 has not begun.
+**Current readiness:** Phase 14 audit acceptance is complete. Local research workflows pass; remaining release/scientific gates are in FINAL_AUDIT.md. Earlier phase-specific statements below are historical. No next phase is defined.
 
 
 Additional Phase 01 limits:
@@ -153,3 +153,14 @@ Historical Phase 03 findings (reference extraction and mirror validation subsequ
 - Gate defaults/2 ms gap policy are engineering settings, not validated scientific thresholds. Scan limit is two million rows, 12 targets/20 repeats per target, with explicit failure at 10000 events.
 - Local imported reports have integrity/provenance checks but no cryptographic execution attestation. Full arrays and rehearsal exports remain external under existing licensing restrictions.
 - Existing dependency advisories and build warnings remain; no dependency changes. No Phase 13 implementation blocker remains. Phase 14 has not started.
+
+## Phase 14 current limits and release gates
+
+- Final scope is local noncommercial research. No third-party audit, publication validation, clinical accuracy or public redistribution approval.
+- npm audit now reports 5 findings (4 moderate, 1 high), reduced from historical 17; no critical finding remains. Vite/esbuild and sucrase/glob/minimatch paths remain. No forced major dependency upgrade was performed; security review/remediation remains a release gate.
+- Clean checkout/app install and new derived outputs were tested; original verified data/weights and the EMG interpreter were reused. Reference requirements were newly installed separately. This is not pristine-OS/full-dataset reproduction.
+- Production rendering averaged 58.775 WebGL-submission frames/s on one RTX 3090/Edge machine; not GPU presentation FPS or live sensor latency. Automation-inclusive seek median 76.032 ms, cold maximum 433.750 ms.
+- Three disconnect cycles restore workers/RAF/canvases to zero, but post-GC main-page heap rises from 7.65 to 8.52 MB across cycles. No steady-state/zero-leak or GPU/whole-browser memory bound; longer soak testing remains unperformed.
+- Optional Google Fonts requests still exist. Local production replay works with HTTPS blocked; the app is not inherently network-free. No participant upload observed.
+- Filename artifact inventory is not a forensic content scan. Existing noncommercial component terms, missing root redistribution license, generic skin distortion, one-user mini coverage, unrun retraining and absence of real hardware acquisition remain.
+- No remaining Phase 14 implementation/test blocker. Release readiness remains conditional on these findings; no phase beyond 14, push, merge or deployment is authorized by completion.

@@ -2,11 +2,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const [toolsRoot] = process.argv.slice(2),
-  out = "docs/emg-hand-pose/evidence/phase08";
+const [toolsRoot, evidenceRoot] = process.argv.slice(2),
+  out = evidenceRoot ?? "docs/emg-hand-pose/evidence/phase08";
 const { chromium } = await import(
   pathToFileURL(path.join(toolsRoot, "playwright/index.mjs"))
 );
+await fs.mkdir(out,{recursive:true});
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 try {
   const page = await browser.newPage({

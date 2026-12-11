@@ -418,3 +418,39 @@ Full ablation predictions and protocol exports stay external. The committed summ
 The actual conditions show mixed changes, including improvements in selected windows. No best-sensor or model ranking is inferred. Evaluation is official held-out-user validation mini data from one user/session, not unseen test data. Retraining is explicitly not run because local official training data are absent; future retraining remains a separate experiment. No generated physiological EMG, hardware acquisition or physical electrode-shift claim.
 
 Existing build warnings/dependency advisories remain. No new dependency, lockfile, renderer, physics, tracked dist or deployment configuration change. Phase 13 acceptance complete with no remaining implementation blocker. Phase 14 is ready for separate authorization and has not begun. No push, merge or deployment.
+
+## Phase 14 - 2026-12-10
+
+Start: clean `4ff7a95`, branch docs/emg-hand-pose-lab; prerequisites 00-13 reviewed. Requirement traceability, measured performance, license/security findings and acceptance scope: [FINAL_AUDIT.md](FINAL_AUDIT.md). Exact setup/commands: [REPRODUCTION_PHASE14.md](REPRODUCTION_PHASE14.md).
+
+| Check | Exit | Actual evidence |
+| --- | --- | --- |
+| Fresh clone and npm ci, final compatible lockfile | 0 | [Clean install](evidence/phase14/clean-npm-ci.txt); no ignored node_modules reused |
+| npm test --prefix coach_sim, final working checkout | 0 | 110 passed, 10176.277 ms; [log](evidence/phase14/javascript-tests-final.txt) |
+| Fresh-checkout final npm test | 0 | 110 passed; [log](evidence/phase14/clean-javascript-tests.txt) |
+| npm run build --prefix coach_sim -- --outDir ../.phase14-build | 0 | 3.15 s; [log](evidence/phase14/build-final.txt); separate [clean build](evidence/phase14/clean-build.txt) also passes |
+| EMG Python unittest discovery | 0 | 28 passed, 2.683 s; [log](evidence/phase14/python-tests-final.txt) |
+| Clean reference Python tests, separate newly installed target | 0 | 4 passed; [log](evidence/phase14/clean-reference-tests.txt); total Python 32 |
+| Initial combined clean Python discovery | 1 | Missing MuJoCo in inference environment; [original failure](evidence/phase14/python-tests.txt). Resolved by separate explicit reference installation, not skipped |
+| Fresh conversion and every-row HDF5 verification | 0 | 285326 exact rows, source unchanged; [report](evidence/phase14/conversion.json) |
+| Six fresh official inference windows | 0 | Official parity/label perturbation zero, all prior cache bytes identical; [report](evidence/phase14/inference-reproduction.json) |
+| Independent FK fixtures | 0 | 188 fixtures, max 8.5265e-14 mm landmark difference; [report](evidence/phase14/fk-parity.json) |
+| Fresh NumPy posture fixtures / JS comparison | 0 | 215 windows, 37776 numeric comparisons, max 9.2655e-12; [report](evidence/phase14/posture/posture-parity.json) |
+| Corrected independent ablation/protocol verification | 0 | 36 existing result vectors exact; six fresh baseline cache matches; 30 independently reconstructed input hashes; four replay logs exact; [report](evidence/phase14/ablation-parity.json) |
+| Playback / legacy sessions browser | 0 | Both sides, 10 HDF5 probes, controls/masks/tab restoration, legacy session/export readiness; [report](evidence/phase14/playback/browser.json) |
+| Signal browser | 0 | 480 comparisons; RMS max 3.3857e-12, PSD 3.7303e-14, frequency 1.1369e-13; zero live mismatches; [report](evidence/phase14/signals/signals-browser.json) |
+| Band browser | 0 | 1440 numeric comparisons, all 16 selections, 3D picking, legacy 4+1 sensors; [report](evidence/phase14/band/browser.json) |
+| Laboratory browser | 0 | Equipment/steps/camera/mobile/dispose-remount; [report](evidence/phase14/laboratory/laboratory-browser.json) |
+| Optical/pipeline browser | 0 | Both hands, 19 markers/selectors, 31 trajectory points, invalid rows 28969/24901, seven stages; [report](evidence/phase14/optical/optical-browser.json) |
+| Comparison browser | 0 | Six caches, masks/camera/geometry, JSON/CSV, max difference 7.11e-15; [report](evidence/phase14/comparison/comparison-browser.json) |
+| Posture browser | 0 | Both hands, default zero vs explicitly relaxed two stationary windows, export/cancel/seek, max difference 1.71e-13; [report](evidence/phase14/posture/posture-browser.json) |
+| Protocol/ablation browser | 0 | Both sides, 18 result rows, plans/logs, complete/incomplete, cancellation and bad-report recovery; [report](evidence/phase14/experiments/browser.json) |
+| Production runtime/offline/cleanup | 0 | 58.775 actual GL submission frames/s; 12 seeks median 76.032 ms; workers/RAF/canvas return to zero after 3 cycles; blocked remote font; [report](evidence/phase14/runtime/runtime.json) |
+| Artifact/import graph/license audit | 0 | 35 build files, no restricted filenames; 19 recorded-path modules, no Rapier; pinned license hashes; [report](evidence/phase14/artifacts.json) |
+| npm audit before/after | 1 / 1 | 17 -> 5 findings, critical 1 -> 0, high 11 -> 1; [before](evidence/phase14/npm-audit.json), [after](evidence/phase14/npm-audit-after.json). Remaining findings are not marked passed |
+
+Independent verifier correction: use official 1e-8 near-zero sentinel rather than exact equality, with a new synthetic boundary test. Current real results are unchanged. Empty log directories now fail. Historical optical selector was corrected to target its visible panel title after newer panels reused the CSS class. Source-import harnesses were rerun on dev after their initial preview-route failures; production runtime checks use a dedicated source-independent harness. Temporary UTF-8 selector corruption was repaired before final passing runs. No application graphics/physics source changed.
+
+Performance scope is deliberately narrow: headless Edge, one i9-10900F/RTX3090 workstation, WebGL draw submissions rather than painted FPS, automation-inclusive seeks rather than sensor latency. Post-GC main-page JS heap increased over three disconnect cycles (7.65 -> 8.13 -> 8.52 MB); no long-term zero-leak or whole-process/GPU memory bound is claimed. Screenshots of production playback were inspected. Existing optional fonts require network but replay works with HTTPS blocked.
+
+Raw arrays/weights/geometry remain external, licenses remain component-specific, mini results are descriptive one-user/session validation cases. Final audit acceptance complete; local research workflows ready with documented limits. Remaining dependency/security, distribution and long-duration/multi-browser gates prevent blanket release approval. No further phase is defined; no push, merge or deployment.

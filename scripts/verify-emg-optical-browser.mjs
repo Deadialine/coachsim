@@ -3,11 +3,12 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const [toolsRoot, folder, geometry] = process.argv.slice(2),
-  out = "docs/emg-hand-pose/evidence/phase09";
+const [toolsRoot, folder, geometry, evidenceRoot] = process.argv.slice(2),
+  out = evidenceRoot ?? "docs/emg-hand-pose/evidence/phase09";
 const { chromium } = await import(
   pathToFileURL(path.join(toolsRoot, "playwright/index.mjs"))
 );
+await fs.mkdir(out,{recursive:true});
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 try {
   const page = await browser.newPage({
@@ -113,7 +114,7 @@ try {
       .locator(".emg-playback-view")
       .screenshot({ path: path.join(out, `${side}-markers.png`) });
     await play
-      .locator(".emg-optical-panel")
+      .locator(".emg-optical-panel").filter({hasText: "Optical markers and source validity"})
       .screenshot({ path: path.join(out, `${side}-controls.png`) });
     await go(8193);
     assert.equal(
@@ -173,7 +174,7 @@ try {
       })
       .waitFor();
     await play
-      .locator(".emg-optical-panel")
+      .locator(".emg-optical-panel").filter({hasText: "Optical markers and source validity"})
       .screenshot({ path: path.join(out, `${side}-invalid.png`) });
     records.push({
       side,

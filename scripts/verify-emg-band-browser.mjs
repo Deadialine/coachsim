@@ -2,12 +2,13 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const [toolsRoot, folder, geometry, fixtureFile] = process.argv.slice(2);
-const out = "docs/emg-hand-pose/evidence/phase07";
+const [toolsRoot, folder, geometry, fixtureFile, evidenceRoot] = process.argv.slice(2);
+const out = evidenceRoot ?? "docs/emg-hand-pose/evidence/phase07";
 const fixtures = JSON.parse(await fs.readFile(fixtureFile, "utf8"));
 const { chromium } = await import(
   pathToFileURL(path.join(toolsRoot, "playwright/index.mjs"))
 );
+await fs.mkdir(out,{recursive:true});
 const browser = await chromium.launch({ channel: "msedge", headless: true });
 try {
   const page = await browser.newPage({

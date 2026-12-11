@@ -2,8 +2,8 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
-const [toolsRoot, folder, geometry, exportsRoot] = process.argv.slice(2),
-  out = "docs/emg-hand-pose/evidence/phase12";
+const [toolsRoot, folder, geometry, exportsRoot, evidenceRoot] = process.argv.slice(2),
+  out = evidenceRoot ?? "docs/emg-hand-pose/evidence/phase12";
 const { chromium } = await import(
   pathToFileURL(path.join(toolsRoot, "playwright/index.mjs"))
 );

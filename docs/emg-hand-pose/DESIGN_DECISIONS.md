@@ -193,3 +193,12 @@ See STATIC_POSTURE_RESEARCH.md for formulas, thresholds and sample-size limits.
 - D13-05: Synthetic protocol targets drive a source-time arm/push replay gate, not Rapier or a second renderer. Retain existing adapters for future hardware integration.
 - D13-06: Invalid/out-of-tolerance/nonconsecutive/gapped source resets continuous hold; planned rest/load are metadata/timing, not measured physiology. Edits disarm and clear stale results.
 - D13-07: Verify metrics and protocol boundaries independently from HDF5; preserve honest incomplete trials. See SENSOR_ABLATION_VIRTUAL_EXPERIMENTS.md.
+
+## Phase 14 decisions
+
+- D14-01: Audit a fresh local checkout and new derived outputs while reusing hash-verified external originals/weights; disclose that the OS and EMG Python installation were not recreated.
+- D14-02: Install legacy reference dependencies into a separate external target; do not combine incompatible NumPy environments or depend on ignored .model-tools.
+- D14-03: Apply compatible security updates and pinned fflate 0.8.4; retain explicit unresolved Vite/tooling upgrade findings rather than force a major migration.
+- D14-04: Keep production performance instrumentation outside application code. Distinguish actual WebGL submissions, source publication timing and main-page heap from GPU presentation, sensor latency and total memory.
+- D14-05: Preserve historical evidence through optional output destinations. Correct independent sentinel semantics and reject empty verification inputs; no real metric result changed.
+- D14-06: Treat final local audit acceptance separately from publication, anatomical, clinical, security and public redistribution approval. No next phase or deployment is inferred.

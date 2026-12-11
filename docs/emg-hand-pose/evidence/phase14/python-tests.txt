@@ -1,0 +1,20 @@
+{"recording": "synthetic", "samples": 8201, "chunks": 2, "sourceUnchanged": true}
+...........................E
+======================================================================
+ERROR: test_reference_backend (unittest.loader._FailedTest.test_reference_backend)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_reference_backend
+Traceback (most recent call last):
+  File "unittest\loader.py", line 396, in _find_test_path
+  File "unittest\loader.py", line 339, in _get_module_from_name
+  File "C:\Users\dnten\AppData\Local\CoachSimResearch\phase14-clean\scripts\test_reference_backend.py", line 2, in <module>
+    from reference_backend import AllegroReference, MANIFEST, mujoco, np
+  File "C:\Users\dnten\AppData\Local\CoachSimResearch\phase14-clean\scripts\reference_backend.py", line 9, in <module>
+    import mujoco
+ModuleNotFoundError: No module named 'mujoco'
+
+
+----------------------------------------------------------------------
+Ran 28 tests in 2.334s
+
+FAILED (errors=1)
