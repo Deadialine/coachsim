@@ -1,0 +1,112 @@
+{
+  "retrieved_date": "2026-12-07",
+  "paper": {
+    "url": "https://proceedings.nips.cc/paper_files/paper/2024/file/64f8884f6ba3d9ace5bb647c4f917896-Paper-Datasets_and_Benchmarks_Track.pdf",
+    "sha256": "df6215f529a5e792eda0f9346633bf1eda2c51678deccb14db8c45eefb5cb4a1",
+    "bytes": 4062830
+  },
+  "upstream_commit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "endpoints": [
+    {
+      "url": "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_metadata.csv",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "5674462",
+      "etag": "\"c3f48fd51576fa7752d455f2751c8b99\"",
+      "last_modified": "Wed, 12 Jun 2024 14:51:02 GMT"
+    },
+    {
+      "url": "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_dataset_mini.tar",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "647198208",
+      "etag": "\"4c29df0f0dc1c8c89b8cff4ffdb64ee3-78\"",
+      "last_modified": "Wed, 12 Jun 2024 15:04:52 GMT"
+    },
+    {
+      "url": "https://fb-ctrl-oss.s3.amazonaws.com/emg2pose/emg2pose_model_checkpoints.tar.gz",
+      "method": "HEAD",
+      "status": 200,
+      "content_length": "248072445",
+      "etag": "\"d6ce69f8f4dc0ddc235ae19337d72087-30\"",
+      "last_modified": "Wed, 12 Jun 2024 20:14:50 GMT"
+    }
+  ],
+  "files": {
+    "LICENSE": {
+      "sha256_lf": "229cce37370557577c8c9d16d636ce6f71ac41aa9aafd196ff8cfe253ed95a71"
+    },
+    "emg2pose/UmeTrack/LICENSE": {
+      "sha256_lf": "336255dc30193e8e15d689d9481bb05673d89055718f3a96923a7ffb99adbbaf"
+    },
+    "emg2pose/constants.py": {
+      "sha256_lf": "01f4ad9d6be5b587d46d28b01c2325d584a593a63bd14c79dd0f8e2a1e561099"
+    },
+    "emg2pose/data.py": {
+      "sha256_lf": "454f56b55c4abe522f5a104f6a47010a4733109f4f4daee1e3cd12edb303d7c8"
+    },
+    "emg2pose/utils.py": {
+      "sha256_lf": "9f47efa98e2552764df2769bdf676f622e11f378128aad993cb0d8df967dde52"
+    },
+    "emg2pose/kinematics.py": {
+      "sha256_lf": "c2b37e2c36be89cfdaa3528f02cceca986e1576e28285fff5605e7254e24fba9"
+    },
+    "emg2pose/pose_modules.py": {
+      "sha256_lf": "a0fc634926b558201ebb4bab327290f9328190918d5f0b25b7c08371dfd0ca69"
+    },
+    "emg2pose/metrics.py": {
+      "sha256_lf": "df008211de1feda892a9169c14a7d4965afb2994ae21b77d9490e3eca6d6212f"
+    },
+    "emg2pose/UmeTrack/dataset/generic_hand_model.json": {
+      "sha256_lf": "2eb8029a8e1cedc2cf5b40c14c0955e2004277024df3c6304ce0bb74106a7c31"
+    },
+    "README.md": {
+      "sha256_lf": "000782cafe5926895cafbec96a79ae622af47b56e426d308c3c57a66c8fcbab8"
+    },
+    "environment.yml": {
+      "sha256_lf": "5308d9200dd671cc315d3b4dbaa845b2214e427ea90c688f07ea1a34ef123f85"
+    },
+    "emg2pose/transforms.py": {
+      "sha256_lf": "36c4c866b0be92d375d7750d713c9cd379c11c599da36fecb4cc944c8cf70512"
+    },
+    "emg2pose/lightning.py": {
+      "sha256_lf": "1923a1540c1883848928b2d5cf550c3f6461aca67af904420dd42ecdb720004f"
+    },
+    "emg2pose/visualization.py": {
+      "sha256_lf": "a7b81b82e835c81c90fb0c29ed7ba1a34f4bdd4e3f052ed5a6593cd2cfec121a"
+    },
+    "emg2pose/UmeTrack/EMG2POSE_DEVELOPER_NOTE.md": {
+      "sha256_lf": "a3a31981023b0fabdc1f2fc4e49735b33dbc8148c9f480a82901b7d080f446e1"
+    },
+    "emg2pose/UmeTrack/lib/common/hand.py": {
+      "sha256_lf": "f225e339e8b73de258c2bf87072a7af3f857b4ffed68532159f60417b0a88136"
+    },
+    "emg2pose/UmeTrack/lib/common/hand_skinning.py": {
+      "sha256_lf": "307b322fbfc785346325737f831b61c581e45bd1a819444d71a5e13895c43d6e"
+    },
+    "emg2pose/UmeTrack/lib/common/pytorch3d_transforms_so3.py": {
+      "sha256_lf": "8392acd6c420e24f576c34c8deafbac8b52a41dc8343dccc42084af2b959e9a1"
+    },
+    "config/datamodule/default.yaml": {
+      "sha256_lf": "bfa404f83082d83cc843b94ff45f562a7df61f6d052c72f3ecc19f96a3abfff5"
+    },
+    "config/transforms/basic.yaml": {
+      "sha256_lf": "a8d7933fe75f8bb9e5303ae4c0a607661a2432a09b7d7bb1ce7c8ce063a09098"
+    },
+    "config/data_split/full_split.yaml": {
+      "sha256_lf": "b82ccc1aee80d6b5bc7a91d8b62426305472a3a4ecdb6300ba67908ff738846f"
+    },
+    "config/data_split/mini_split.yaml": {
+      "sha256_lf": "b9b80b73ef1f1e3de4615404fff5fa100b597e3877464226b539d49d338df822"
+    },
+    "config/experiment/tracking_vemg2pose.yaml": {
+      "sha256_lf": "89163fc272b0ab36de8c54328caa6b9bfaa3153284a28b294a4dda70bdc231ee"
+    },
+    "config/experiment/regression_vemg2pose.yaml": {
+      "sha256_lf": "dfa7895d404083d882c18545eff54bfa77ee88b42cf4d4058f365d005ea197e1"
+    },
+    "config/experiment/regression_neuropose.yaml": {
+      "sha256_lf": "da2eae0fe227c3a406a0f3cf25320cb38ba8f372cb08ecf34906ccb7d61cc345"
+    }
+  }
+}

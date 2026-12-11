@@ -1,0 +1,92 @@
+.emg-acquisition .emg-acquisition-heading {
+  max-width: 900px;
+  margin: 18px 0;
+}
+.emg-acquisition-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 20px;
+}
+.emg-acquisition-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #416477;
+  border-radius: 14px;
+  background: #101f2c;
+}
+.emg-acquisition-canvas {
+  height: 540px;
+  position: relative;
+}
+.emg-acquisition-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #102533;
+  color: #b8eee6;
+  font-size: 12px;
+  pointer-events: none;
+}
+.emg-acquisition button {
+  margin: 4px 4px 4px 0;
+}
+.emg-equipment-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.emg-equipment-list button[aria-pressed="true"] {
+  outline: 2px solid #58b8ac;
+}
+.emg-equipment-detail {
+  border-left: 3px solid #58b8ac;
+  padding: 1px 12px;
+  margin: 12px 0;
+  background: rgba(88, 184, 172, 0.07);
+}
+.emg-acquisition select {
+  max-width: 100%;
+}
+.emg-acquisition details {
+  margin-top: 18px;
+  overflow-x: auto;
+}
+.emg-acquisition aside p {
+  line-height: 1.55;
+}
+.emg-acquisition h4 {
+  margin-bottom: 8px;
+}
+@media (max-width: 850px) {
+  .emg-acquisition-grid {
+    grid-template-columns: 1fr;
+  }
+  .emg-acquisition-canvas {
+    height: 380px;
+  }
+}
+.emg-acquisition .emg-acquisition-heading {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.emg-acquisition .emg-acquisition-heading h2 {
+  font-size: 1.4rem;
+  margin-bottom: 8px;
+}
+.emg-acquisition-grid > * {
+  min-width: 0;
+}
+.emg-acquisition-canvas canvas {
+  display: block;
+}
+.emg-acquisition-badge {
+  max-width: calc(100% - 24px);
+}
+@media (max-width: 850px) {
+  .emg-acquisition-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

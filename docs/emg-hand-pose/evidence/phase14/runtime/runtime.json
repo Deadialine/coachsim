@@ -1,0 +1,78 @@
+{
+  "browser": "158.0.4370.61",
+  "platform": "win32",
+  "cpu": "Intel(R) Core(TM) i9-10900F CPU @ 2.80GHz",
+  "logicalCpus": 20,
+  "totalSystemMemoryBytes": 137229897728,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3090 (0x00002204) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "headless": true,
+  "viewport": [
+    1500,
+    1100
+  ],
+  "rendering": {
+    "observedMs": 4015.315,
+    "uniqueRafDrawFrames": 236,
+    "drawSubmissionFramesPerSecond": 58.774965351410785,
+    "medianIntervalMs": 16.699999999999818,
+    "p95IntervalMs": 16.800000000000182,
+    "scope": "Unique requestAnimationFrame timestamps with actual WebGL draw calls; not compositor/GPU presentation FPS or sensor latency"
+  },
+  "seek": {
+    "observationsMs": [
+      433.7501,
+      155.94299999999998,
+      73.94509999999991,
+      74.32269999999971,
+      135.54579999999987,
+      74.96349999999984,
+      74.46280000000024,
+      76.03189999999995,
+      139.1181999999999,
+      76.61400000000049,
+      75.19000000000051,
+      73.61009999999987
+    ],
+    "medianMs": 76.03189999999995,
+    "maxMs": 433.7501,
+    "scope": "Playwright click through published matching source index; includes automation overhead, not sensor-to-display latency"
+  },
+  "cleanup": {
+    "baseline": {
+      "workers": 0,
+      "pendingRaf": 0,
+      "canvases": 0
+    },
+    "baselineMainPageJsHeapAfterGc": 3659280,
+    "cycles": [
+      {
+        "workers": 0,
+        "pendingRaf": 0,
+        "canvases": 0,
+        "mainPageJsHeapAfterGc": 7649856
+      },
+      {
+        "workers": 0,
+        "pendingRaf": 0,
+        "canvases": 0,
+        "mainPageJsHeapAfterGc": 8132812
+      },
+      {
+        "workers": 0,
+        "pendingRaf": 0,
+        "canvases": 0,
+        "mainPageJsHeapAfterGc": 8519404
+      }
+    ],
+    "scope": "Explicit worker termination, pending RAF and DOM canvases return to baseline; JS heap excludes workers/GPU/native allocations, not proof of zero memory leak"
+  },
+  "pageErrors": [],
+  "nonGetRequests": 0,
+  "blockedExternalRequests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+      "method": "GET"
+    }
+  ],
+  "offlineScope": "HTTPS requests intercepted and aborted; optional existing Google Fonts blocked, local playback remains functional"
+}

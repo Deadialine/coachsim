@@ -1,0 +1,32 @@
+{
+  "model": "regression_vemg2pose",
+  "mode": "regression-emg-only",
+  "checkpointSha256": "748b1d1ef0ce1985f6fc07225d97eebfb370243429af803b4997d28ecce2424e",
+  "configSha256": "2716bb86dbeeb0e5005ace193faf4623313d1db341784b1ed44534b525855758",
+  "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+  "count": 10000,
+  "inputStart": 0,
+  "inputCount": 11790,
+  "outputStart": 1790,
+  "initialReferenceIndex": null,
+  "firstTime": 1670312562.8954313,
+  "lastTime": 1670312567.894569,
+  "software": {
+    "python": "3.12.10",
+    "torch": "2.3.1+cpu",
+    "numpy": "1.26.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "threads": 4,
+    "seed": 42
+  },
+  "inferenceSeconds": 0.6274572000002081,
+  "officialParityMaxAbsRad": 0.0,
+  "labelPerturbationMaxAbsRad": 0.0,
+  "initialPosePerturbationMaxAbsRad": null,
+  "runnerSha256": "8588ad8e182d81c1a2f1580b8008395cbd9d1ac1fed7417e870f55fda0a3f118",
+  "recording": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+  "officialSplit": "val",
+  "invalidReferenceRows": 0,
+  "sourceUnchanged": true,
+  "binarySha256": "757e1e9b6f70201efe92928a1ce7a77e9019cc1da1aa98004dc672238b505bc7"
+}

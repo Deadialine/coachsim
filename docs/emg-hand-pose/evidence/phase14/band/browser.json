@@ -1,0 +1,29 @@
+{
+  "browser": "158.0.4370.61",
+  "numeric": {
+    "maxError": 1.5329959524024162e-12,
+    "comparisons": 1440,
+    "tolerance": 1e-8,
+    "sourceSignsUnchanged": true
+  },
+  "records": [
+    {
+      "side": "left",
+      "all16Selections": true,
+      "threeDimensionalPick": 10,
+      "invalidIkRetainsEmg": true
+    },
+    {
+      "side": "right",
+      "all16Selections": true,
+      "threeDimensionalPick": 10,
+      "invalidIkRetainsEmg": true
+    }
+  ],
+  "legacy": {
+    "myoware": 4,
+    "imu": 1,
+    "existing3DRendered": true
+  },
+  "pageErrors": []
+}

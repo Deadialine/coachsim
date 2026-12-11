@@ -1,0 +1,12 @@
+✔ cache preserves indexed timestamps, 20 predictions and explicit context absence (27.1145ms)
+✔ cache rejects wrong source, mode, units, joint order and checkpoints (40.9342ms)
+✔ cache rejects corrupt binary/config and source time or validity mismatch (21.9711ms)
+✔ cache rejects omitted or oversized files before allocation (3.2818ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 182.9624

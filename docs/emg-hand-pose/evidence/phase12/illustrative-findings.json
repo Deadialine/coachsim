@@ -1,0 +1,139 @@
+{
+  "scope": "two movement recordings; one subject/session; same recording/side and 1 s temporal guard; raw RMS, no fitting or cross-subject comparison",
+  "results": [
+    {
+      "side": "left",
+      "sourceSha256": "4f873e440f957863a8a11e570410ef36f9583a70a2c38331dcadb48ad54fede3",
+      "defaultCounts": {
+        "rows": 142674,
+        "invalidRows": 62233,
+        "gaps": 0,
+        "incompleteValidRows": 24389,
+        "windows": 28,
+        "stationaryWindows": 0,
+        "dynamicWindows": 28
+      },
+      "relaxedThresholds": {
+        "speedDeg": 30,
+        "sdDeg": 1,
+        "durationSec": 1,
+        "gapSec": 0.002
+      },
+      "relaxedStationaryIntervals": [
+        {
+          "start": 4104,
+          "endExclusive": 6106,
+          "startTime": 1670312564.0520144,
+          "endTime": 1670312565.0524418,
+          "maxSpeedDeg": 22.384152296658414,
+          "maxSdDeg": 0.4114286355497804
+        },
+        {
+          "start": 6106,
+          "endExclusive": 8108,
+          "startTime": 1670312565.0529418,
+          "endTime": 1670312566.0533693,
+          "maxSpeedDeg": 25.343546249214796,
+          "maxSdDeg": 0.40188833852247485
+        }
+      ],
+      "searches": [
+        {
+          "direction": "pose",
+          "queryWindows": 28,
+          "queriesWithEligibleNeighbor": 28,
+          "selection": "largest secondary distance among per-query nearest neighbors; descriptive selected example, not an independent sample or identical pose/EMG",
+          "example": {
+            "queryStart": 31036,
+            "candidateStart": 91136,
+            "queryStationary": false,
+            "candidateStationary": false,
+            "poseDistanceDeg": 12.060608176998908,
+            "emgDistance": 34.925623339205025
+          }
+        },
+        {
+          "direction": "emg",
+          "queryWindows": 28,
+          "queriesWithEligibleNeighbor": 28,
+          "selection": "largest secondary distance among per-query nearest neighbors; descriptive selected example, not an independent sample or identical pose/EMG",
+          "example": {
+            "queryStart": 124870,
+            "candidateStart": 26126,
+            "queryStationary": false,
+            "candidateStationary": false,
+            "poseDistanceDeg": 36.011397625843394,
+            "emgDistance": 3.4991168050559756
+          }
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+      "defaultCounts": {
+        "rows": 142652,
+        "invalidRows": 66960,
+        "gaps": 0,
+        "incompleteValidRows": 17636,
+        "windows": 29,
+        "stationaryWindows": 0,
+        "dynamicWindows": 29
+      },
+      "relaxedThresholds": {
+        "speedDeg": 30,
+        "sdDeg": 1,
+        "durationSec": 1,
+        "gapSec": 0.002
+      },
+      "relaxedStationaryIntervals": [
+        {
+          "start": 2102,
+          "endExclusive": 4104,
+          "startTime": 1670312563.05142,
+          "endTime": 1670312564.0518475,
+          "maxSpeedDeg": 25.13350270843901,
+          "maxSdDeg": 0.42089833297085283
+        },
+        {
+          "start": 6106,
+          "endExclusive": 8108,
+          "startTime": 1670312565.0532749,
+          "endTime": 1670312566.0537024,
+          "maxSpeedDeg": 29.638338973207464,
+          "maxSdDeg": 0.45177206758143057
+        }
+      ],
+      "searches": [
+        {
+          "direction": "pose",
+          "queryWindows": 29,
+          "queriesWithEligibleNeighbor": 29,
+          "selection": "largest secondary distance among per-query nearest neighbors; descriptive selected example, not an independent sample or identical pose/EMG",
+          "example": {
+            "queryStart": 29735,
+            "candidateStart": 33739,
+            "queryStationary": false,
+            "candidateStationary": false,
+            "poseDistanceDeg": 6.674757495038188,
+            "emgDistance": 21.465936146673695
+          }
+        },
+        {
+          "direction": "emg",
+          "queryWindows": 29,
+          "queriesWithEligibleNeighbor": 29,
+          "selection": "largest secondary distance among per-query nearest neighbors; descriptive selected example, not an independent sample or identical pose/EMG",
+          "example": {
+            "queryStart": 20120,
+            "candidateStart": 118663,
+            "queryStationary": false,
+            "candidateStationary": false,
+            "poseDistanceDeg": 39.308750385241616,
+            "emgDistance": 7.438109383763077
+          }
+        }
+      ]
+    }
+  ]
+}

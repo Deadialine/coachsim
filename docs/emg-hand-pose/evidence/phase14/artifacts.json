@@ -1,0 +1,225 @@
+{
+  "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "licenses": [
+    {
+      "file": "LICENSE",
+      "sha256": "2afe33b89384d58a069e99c571c7b274ee2f82592abe6b0420aa6ca0c175c8fa",
+      "title": "Attribution-NonCommercial-ShareAlike 4.0 International"
+    },
+    {
+      "file": "emg2pose/UmeTrack/LICENSE",
+      "sha256": "864df6b58bf3660c2944072253e854a0f51f47e26e251e1cab6e911e1e8b057e",
+      "title": "Attribution-NonCommercial 4.0 International"
+    }
+  ],
+  "trackedFiles": 651,
+  "trackedRestricted": [],
+  "builtRestricted": [],
+  "buildFiles": [
+    {
+      "name": "assets/App-3FuLcOJO.css",
+      "bytes": 11841,
+      "sha256": "a173fa1604c23135e678f874147ff8f3d9a1e140c026daa66fe9cbfc084b2c6e"
+    },
+    {
+      "name": "assets/App-C9xBF5vK.js",
+      "bytes": 50258,
+      "sha256": "4bfc110b590a548d66be4dac1a6400b09e4586a824d981316119458463186c69"
+    },
+    {
+      "name": "assets/ExperimentHand-BRNTVbIJ.js",
+      "bytes": 1293,
+      "sha256": "9e8431d9dd51d1032f8eddda53222fe443eac73d2bddd9c8b824e408d188fa0c"
+    },
+    {
+      "name": "assets/hand-C0-4iU5D.css",
+      "bytes": 12561,
+      "sha256": "1398f7f9da794df8f34bc553107094812c0462b8a2ae48aaa071f110e0b28b0b"
+    },
+    {
+      "name": "assets/hand-C34sASBB.js",
+      "bytes": 2250031,
+      "sha256": "d97498269ae92bc5a142ffe53e6a26b6d22d726246e8201c9cc016f88d5a506f"
+    },
+    {
+      "name": "assets/import.worker-Bk_AzsQH.js",
+      "bytes": 21479,
+      "sha256": "225a58e8f4bee316c39bf62104820b099c755879064c3ebdf72426a5d261f656"
+    },
+    {
+      "name": "assets/index-D350_ka0.js",
+      "bytes": 869296,
+      "sha256": "c6f889bcead7e1074a3cc5f3bed421c571a585d39c525501e7932fcddcbf026b"
+    },
+    {
+      "name": "assets/index-pKhJozT_.css",
+      "bytes": 23343,
+      "sha256": "10a738f8a47049211b49dc7c18a58e124463f5e9cc6a9567603ddecbd4add75f"
+    },
+    {
+      "name": "assets/ManipulationLab-B43R7_cr.js",
+      "bytes": 11436,
+      "sha256": "4d6fa9bc74ea426bc5b093f3038d3df74478f5662c175d787691e6c450122f48"
+    },
+    {
+      "name": "assets/RobotLab-ULz5O93s.js",
+      "bytes": 11164,
+      "sha256": "a53c3bd9de51979eec6a0f3eac253f1f13d19da4dd7a4acc3a8118a211f237d6"
+    },
+    {
+      "name": "assets/scene-BebFouaP.js",
+      "bytes": 13925,
+      "sha256": "8928ceeb80d382bb995c524876f96258fb1c0524579bc7b3eac4e17bf38c424a"
+    },
+    {
+      "name": "favicon.ico",
+      "bytes": 3870,
+      "sha256": "3d10f7da6c603178340081668c4ac5b3ae9743ca9a262ab0fcd312fbb9f48bdd"
+    },
+    {
+      "name": "index.html",
+      "bytes": 593,
+      "sha256": "102136f9ae634d45832efdb247e590e645dc05039778b69fe77a7091cdf27a45"
+    },
+    {
+      "name": "logo192.png",
+      "bytes": 5347,
+      "sha256": "c386396ec70db3608075b5fbfaac4ab1ccaa86ba05a68ab393ec551eb66c3e00"
+    },
+    {
+      "name": "logo512.png",
+      "bytes": 9664,
+      "sha256": "9ea4f4da7050c0cc408926f6a39c253624e9babb1d43c7977cd821445a60b461"
+    },
+    {
+      "name": "manifest - Copy.json",
+      "bytes": 517,
+      "sha256": "33fdb99cc2cd3ad8e1815b18b7005eb3f58048990d80ee7c73aed28ab69a4e19"
+    },
+    {
+      "name": "manifest.json",
+      "bytes": 517,
+      "sha256": "33fdb99cc2cd3ad8e1815b18b7005eb3f58048990d80ee7c73aed28ab69a4e19"
+    },
+    {
+      "name": "models/allegro/assets/base_link.stl",
+      "bytes": 163884,
+      "sha256": "4060e1ae52bca21367e15a1dfab16bc7c2e81849566631b7f55e2cf376b7bc85"
+    },
+    {
+      "name": "models/allegro/assets/link_0.0.stl",
+      "bytes": 57584,
+      "sha256": "32b90a6744d472a6ffaee02cbf32eb8a5600b1da0944e86aeb9f53503a9f8ac9"
+    },
+    {
+      "name": "models/allegro/assets/link_1.0.stl",
+      "bytes": 70084,
+      "sha256": "e3dfb35b6682f62f18ca6ed0b39cb94ff627b68e0e3373cf7212390574604680"
+    },
+    {
+      "name": "models/allegro/assets/link_12.0_right.stl",
+      "bytes": 204284,
+      "sha256": "c5418fc127311eefee1d8ee69dfcfde2157d038286900bee91608d2701b00f13"
+    },
+    {
+      "name": "models/allegro/assets/link_13.0.stl",
+      "bytes": 22484,
+      "sha256": "e906896afc078a12c9c377e3a2b07f375583d3b869581f9962030cabc888be29"
+    },
+    {
+      "name": "models/allegro/assets/link_14.0.stl",
+      "bytes": 46884,
+      "sha256": "a9e4983e4bff7fc7d868b4965c9865edb2669b946434095703766202b5de01ff"
+    },
+    {
+      "name": "models/allegro/assets/link_15.0.stl",
+      "bytes": 43284,
+      "sha256": "bf963adb775b79b27649f4f5dff4ced58ef676ce86cc677de49d3810382d11e0"
+    },
+    {
+      "name": "models/allegro/assets/link_15.0_tip.stl",
+      "bytes": 71984,
+      "sha256": "a7147c765d4b6d2eb16fa14bba2e8eceec4a750bc346260893ca02aca1fd7a63"
+    },
+    {
+      "name": "models/allegro/assets/link_2.0.stl",
+      "bytes": 52884,
+      "sha256": "9c98477c65b45f5a3de1df0e1b54281da2385f4eafd057d103ab40893771c2d0"
+    },
+    {
+      "name": "models/allegro/assets/link_3.0.stl",
+      "bytes": 18084,
+      "sha256": "fe333088176395aa7d8a913aa953d3cd649c4c77753224239b78b2c99e3e314c"
+    },
+    {
+      "name": "models/allegro/assets/link_3.0_tip.stl",
+      "bytes": 71984,
+      "sha256": "9c3fa04fea0dfa1257c8a1b02d2b7d982b0d985c1ddda1edf148827944835f39"
+    },
+    {
+      "name": "models/allegro/LICENSE",
+      "bytes": 1289,
+      "sha256": "09c187439ecece8b00330e71eb988d3d30f29373c580dc31ab54200d0aa4deb4"
+    },
+    {
+      "name": "models/allegro/manifest.json",
+      "bytes": 108043,
+      "sha256": "469ae23bf44160f53dbd4c2e208dad73cde9403790bba88ed5a46ddc42e691ef"
+    },
+    {
+      "name": "models/allegro/README.md",
+      "bytes": 1543,
+      "sha256": "10d8795ad8682bdab403aab8fb7b5d4c051b68e025accfe58ebf0d440188665b"
+    },
+    {
+      "name": "models/allegro/right_hand.xml",
+      "bytes": 9983,
+      "sha256": "cec3efe34be49c8220c23afdae0cfacbce10164a5bc7c34075b6668ee0a862a6"
+    },
+    {
+      "name": "postcss.config",
+      "bytes": 87,
+      "sha256": "98e8d8a143f16216f4b50a2520024f6254987049b2e199026742a96e16ba411e"
+    },
+    {
+      "name": "robots.txt",
+      "bytes": 70,
+      "sha256": "e5ab0d231eeb01b4a982d1c79a6729cac9797ad15a69247e4f28ba6afc149b4c"
+    },
+    {
+      "name": "tailwind.config",
+      "bytes": 215,
+      "sha256": "ff280da3eef31381d042df8aa5646a1108acd7bdc358f478496baf65921caadc"
+    }
+  ],
+  "recordedStaticImportGraph": [
+    "coach_sim/src/emg/RecordedHandViewport.jsx",
+    "coach_sim/src/emg/band.mjs",
+    "coach_sim/src/emg/laboratory.mjs",
+    "coach_sim/src/emg/opticalMarkers.mjs",
+    "coach_sim/src/emg/recordedPose.mjs",
+    "coach_sim/src/emg/referenceFK.mjs",
+    "coach_sim/src/hand/controls.mjs",
+    "coach_sim/src/hand/digitSurface.mjs",
+    "coach_sim/src/hand/displayRig.json",
+    "coach_sim/src/hand/electrodeGeometry.mjs",
+    "coach_sim/src/hand/frames.mjs",
+    "coach_sim/src/hand/jointGizmo.mjs",
+    "coach_sim/src/hand/laboratoryScene.mjs",
+    "coach_sim/src/hand/metaBand.mjs",
+    "coach_sim/src/hand/opticalMarkers.mjs",
+    "coach_sim/src/hand/palmSurface.mjs",
+    "coach_sim/src/hand/poseMath.mjs",
+    "coach_sim/src/hand/scene.mjs",
+    "coach_sim/src/hand/skinning.mjs"
+  ],
+  "recordedPackages": [
+    "react",
+    "three",
+    "three/addons/controls/OrbitControls.js",
+    "three/addons/renderers/CSS2DRenderer.js"
+  ],
+  "rapierInRecordedGraph": false,
+  "scope": "Filename-based artifact inventory plus static literal import graph; not a complete content/DLP scan or legal redistribution clearance",
+  "netlify": "[build]\r\n  base = \"coach_sim\"\r\n  publish = \"dist\"\r\n  command = \"npm run build\"\r\n\r\n[build.environment]\r\n  NPM_FLAGS = \"--include=dev\"\r\n"
+}

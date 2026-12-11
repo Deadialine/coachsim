@@ -1,0 +1,128 @@
+.emg-playback {
+  display: grid;
+  grid-template-columns: minmax(300px, 1.2fr) minmax(280px, 1fr);
+  gap: 24px;
+  margin-top: 20px;
+  align-items: start;
+}
+.emg-playback-view {
+  position: sticky;
+  top: 80px;
+  min-width: 0;
+}
+.emg-hand-canvas {
+  height: clamp(320px, 55vh, 640px);
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #101f2c;
+}
+.emg-playback-controls {
+  min-width: 0;
+}
+.emg-playback-controls p,
+.emg-playback-controls details {
+  overflow-wrap: anywhere;
+}
+.emg-playback-controls input[type="range"] {
+  display: block;
+  width: 100%;
+}
+.emg-transport {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 12px 0;
+}
+@media (max-width: 800px) {
+  .emg-playback {
+    grid-template-columns: 1fr;
+  }
+  .emg-playback-view {
+    position: static;
+  }
+  .emg-hand-canvas {
+    height: 340px;
+  }
+}
+.emg-signals svg {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+}
+.emg-signals {
+  border-top: 1px solid #cad9e2;
+  margin-top: 18px;
+  padding-top: 12px;
+}
+.emg-band-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+.emg-band-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 2px;
+  color: #20313a;
+  border: 2px solid;
+}
+.emg-band-grid button[aria-pressed="true"] {
+  outline: 2px solid #166d87;
+  outline-offset: 1px;
+}
+.emg-band-grid small {
+  font-size: 11px;
+}
+.emg-wristband {
+  margin-top: 18px;
+  border-top: 1px solid #cad9e2;
+}
+@media (max-width: 600px) {
+  .emg-band-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.emg-optical-panel {
+  border: 1px solid #a9c6ce;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 16px 0;
+}
+.emg-optical-panel label {
+  display: block;
+  margin: 10px 0;
+}
+.emg-optical-panel select {
+  max-width: 100%;
+}
+.emg-optical-panel p {
+  line-height: 1.5;
+}
+.emg-pipeline {
+  border-top: 1px solid #a9c6ce;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+.emg-pipeline select {
+  max-width: 100%;
+}
+.emg-pipeline input[type="range"] {
+  vertical-align: middle;
+  max-width: 100%;
+  margin: 10px;
+}
+
+.emg-comparison-legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 8px 0;
+}
+.emg-comparison-legend span:last-child {
+  color: #92612c;
+}

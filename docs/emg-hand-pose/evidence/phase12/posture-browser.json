@@ -1,0 +1,31 @@
+{
+  "browser": "158.0.4370.61",
+  "results": [
+    {
+      "side": "left",
+      "windows": 28,
+      "defaultStationary": 0,
+      "explicit30DegStationary": 2,
+      "maxAbsoluteDifference": 1.7053025658242404e-13,
+      "csvRows": 28,
+      "controls": true,
+      "seek": true,
+      "cancel": true,
+      "invalidThreshold": true
+    },
+    {
+      "side": "right",
+      "windows": 29,
+      "defaultStationary": 0,
+      "explicit30DegStationary": 2,
+      "maxAbsoluteDifference": 1.7053025658242404e-13,
+      "csvRows": 29,
+      "controls": true,
+      "seek": true,
+      "cancel": true,
+      "invalidThreshold": true
+    }
+  ],
+  "pageErrors": [],
+  "nonGetRequests": 0
+}

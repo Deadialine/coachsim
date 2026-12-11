@@ -1,0 +1,36 @@
+
+> bi-directional-coach@1.0.0 build
+> vite build --outDir ../.phase14-build
+
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+vite v5.4.21 building for production...
+
+(!) outDir C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\.phase14-build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+(node:30848) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/dnten/.codex/.chatgpt-projects/g-p-67a92a6526ac8191829b50c5ddabb90d/coachsim/coach_sim/postcss.config.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to C:\Users\dnten\.codex\.chatgpt-projects\g-p-67a92a6526ac8191829b50c5ddabb90d\coachsim\coach_sim\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✓ 106 modules transformed.
+rendering chunks...
+computing gzip size...
+../.phase14-build/index.html                              0.59 kB │ gzip:   0.40 kB
+../.phase14-build/assets/import.worker-Bk_AzsQH.js       21.48 kB
+../.phase14-build/assets/App-3FuLcOJO.css                11.84 kB │ gzip:   3.10 kB
+../.phase14-build/assets/hand-C0-4iU5D.css               12.56 kB │ gzip:   3.42 kB
+../.phase14-build/assets/index-pKhJozT_.css              23.34 kB │ gzip:   6.03 kB
+../.phase14-build/assets/ExperimentHand-BRNTVbIJ.js       1.29 kB │ gzip:   0.70 kB
+../.phase14-build/assets/RobotLab-ULz5O93s.js            11.11 kB │ gzip:   4.29 kB
+../.phase14-build/assets/ManipulationLab-B43R7_cr.js     11.42 kB │ gzip:   4.78 kB
+../.phase14-build/assets/scene-BebFouaP.js               13.93 kB │ gzip:   6.17 kB
+../.phase14-build/assets/App-C9xBF5vK.js                 50.15 kB │ gzip:  16.74 kB
+../.phase14-build/assets/index-D350_ka0.js              869.17 kB │ gzip: 250.82 kB
+../.phase14-build/assets/hand-C34sASBB.js             2,250.03 kB │ gzip: 836.53 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.15s

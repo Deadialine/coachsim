@@ -1,0 +1,74 @@
+{
+  "browser": "158.0.4370.61",
+  "results": [
+    {
+      "model": "regression_vemg2pose",
+      "side": "left",
+      "validRows": 10000,
+      "positionRows": 250,
+      "jsonMaxAbsoluteDifference": 3.552713678800501e-15,
+      "csvRows": 71,
+      "oneCanvas": true
+    },
+    {
+      "model": "tracking_vemg2pose",
+      "side": "left",
+      "validRows": 10000,
+      "positionRows": 250,
+      "jsonMaxAbsoluteDifference": 1.7763568394002505e-15,
+      "csvRows": 71,
+      "oneCanvas": true
+    },
+    {
+      "model": "regression_neuropose",
+      "side": "left",
+      "validRows": 9900,
+      "positionRows": 247,
+      "jsonMaxAbsoluteDifference": 7.105427357601002e-15,
+      "csvRows": 71,
+      "oneCanvas": true
+    },
+    {
+      "model": "regression_vemg2pose",
+      "side": "right",
+      "validRows": 10000,
+      "positionRows": 250,
+      "jsonMaxAbsoluteDifference": 3.552713678800501e-15,
+      "csvRows": 71,
+      "oneCanvas": true
+    },
+    {
+      "model": "tracking_vemg2pose",
+      "side": "right",
+      "validRows": 10000,
+      "positionRows": 250,
+      "jsonMaxAbsoluteDifference": 1.7763568394002505e-15,
+      "csvRows": 71,
+      "oneCanvas": true
+    },
+    {
+      "model": "regression_neuropose",
+      "side": "right",
+      "validRows": 9900,
+      "positionRows": 247,
+      "jsonMaxAbsoluteDifference": 5.329070518200751e-15,
+      "csvRows": 71,
+      "oneCanvas": true
+    }
+  ],
+  "checks": [
+    "shared camera/geometry/source row",
+    "single canvas",
+    "valid-mask exclusion",
+    "missing reference preserves estimate",
+    "outside-cache prediction hidden",
+    "JSON provenance exact and numbers within 1e-8",
+    "CSV provenance",
+    "old metrics cleared",
+    "orbit",
+    "mobile no overflow",
+    "disconnect"
+  ],
+  "pageErrors": [],
+  "nonGetRequests": 0
+}

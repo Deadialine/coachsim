@@ -1,0 +1,47 @@
+{
+  "results": 36,
+  "maxMetricDifference": 0.0,
+  "baselineCachesByteIdentical": 6,
+  "independentShiftMaskHashes": 30,
+  "protocols": [
+    {
+      "file": "left-impossible-rehearsal.json",
+      "status": "incomplete",
+      "accepted": []
+    },
+    {
+      "file": "left-rehearsal.json",
+      "status": "complete",
+      "accepted": [
+        [
+          121,
+          323
+        ],
+        [
+          523,
+          725
+        ]
+      ]
+    },
+    {
+      "file": "right-impossible-rehearsal.json",
+      "status": "incomplete",
+      "accepted": []
+    },
+    {
+      "file": "right-rehearsal.json",
+      "status": "complete",
+      "accepted": [
+        [
+          121,
+          323
+        ],
+        [
+          523,
+          725
+        ]
+      ]
+    }
+  ],
+  "noiseNote": "Seeded Gaussian implementation covered by unit tests; no independent RNG implementation claimed"
+}

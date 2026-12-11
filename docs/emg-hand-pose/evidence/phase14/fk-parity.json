@@ -1,0 +1,12 @@
+{
+  "fixtures": 188,
+  "geometrySha256": "96649ddf7d036be3357dadd7c13db325a18638c6713583fbbbdd71446ce07564",
+  "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "landmarkMaxAbsoluteMm": 8.526512829121202e-14,
+  "matrixMaxAbsolute": 1.1368683772161603e-13,
+  "toleranceMm": 1e-8,
+  "toleranceMatrix": 1e-9,
+  "displayTipDistortionMaxMm": 65.43517007093435,
+  "displayRotationProjectionMaxAbs": 3.4488434330626205e-10,
+  "deterministic": true
+}

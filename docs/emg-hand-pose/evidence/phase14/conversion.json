@@ -1,0 +1,35 @@
+{
+  "records": [
+    {
+      "id": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+      "samples": 142674,
+      "chunks": 18,
+      "sourceSha256": "4f873e440f957863a8a11e570410ef36f9583a70a2c38331dcadb48ad54fede3",
+      "allRowsExact": true,
+      "sourceUnchanged": true,
+      "probeIndices": [
+        0,
+        8191,
+        8192,
+        71337,
+        142673
+      ]
+    },
+    {
+      "id": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+      "samples": 142652,
+      "chunks": 18,
+      "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+      "allRowsExact": true,
+      "sourceUnchanged": true,
+      "probeIndices": [
+        0,
+        8191,
+        8192,
+        71326,
+        142651
+      ]
+    }
+  ],
+  "totalRows": 285326
+}

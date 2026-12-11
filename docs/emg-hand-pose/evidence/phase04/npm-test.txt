@@ -1,0 +1,112 @@
+
+> bi-directional-coach@1.0.0 test
+> node --test tests/*.test.mjs
+
+using deprecated parameters for the initialization function; pass a single object instead
+Allegro proximal response {
+  id: 'ffj1',
+  positionRad: 0.5999961513233739,
+  velocityRadS: 0.0003639248233155396,
+  commandRad: 0.6,
+  torqueNm: 0.00000298701360550501,
+  saturated: false,
+  anchorErrorM: 1.0152701055925935e-9
+}
+✔ Allegro assets retain pinned hashes; model has valid masses, inertia and actuator order (52.0121ms)
+✔ independent FK agrees with compiled MuJoCo poses for all 21 bodies (2.3704ms)
+✔ solver starts at valid home pose, preserves anchors, rejects invalid commands before stepping (738.5636ms)
+✔ articulated mass matrix agrees with independent MuJoCo compilation at three poses (9.1811ms)
+✔ bounded drive tracks a proximal command and exports actual applied torque (2032.7199ms)
+✔ torque saturation and command slew are enforced; disabling drives removes their effort (270.5582ms)
+✔ response protocol produces deterministic complete traces and stops at its declared horizon (3500.9518ms)
+using deprecated parameters for the initialization function; pass a single object instead
+✔ reference rates advance exact declared time and scale slew without changing browser default (156.0971ms)
+using deprecated parameters for the initialization function; pass a single object instead
+✔ reference input validation and noncommuting rotation order (8.3201ms)
+✔ source reflection uses axial-vector signs and matches reflected landmarks (3.185ms)
+✔ provider is deterministic, missing is not neutral, no angle clamps and explicit extra axes (51.9358ms)
+✔ visual rig extraction preserves every legacy joint shape, center and limit (168.4631ms)
+✔ deterministic renderer dependency path contains no solver module or body protocol (11.211ms)
+✔ left display reflection preserves transformed points and explicitly reverses triangle orientation (4.3523ms)
+✔ lossless cross-chunk range, half-open times and duplicate lower bound (25.7236ms)
+✔ returned arrays cannot mutate source, manifest frozen, cancelled/disconnected reads fail (6.8642ms)
+✔ cancel during IO releases pending result and does not cache (3.4279ms)
+✔ missing, truncated, corrupt and malformed indexed files rejected (5.1424ms)
+✔ valid hash does not excuse nonfinite data, bad mask or false timestamp index (5.7836ms)
+✔ catalog import distinguishes available and metadata-only; checks identity and missing files (35.7292ms)
+✔ raw quality overrides a confident overlay (25.3104ms)
+✔ seeded cue order has exactly eight trials per class and 336 seconds (5.4773ms)
+✔ simulation is invariant to render chunk size, full-resolution rates and ZIP roundtrip (237.5398ms)
+✔ rejects invalid, missing, duplicate, reversed and future rows (25.4033ms)
+✔ gates quality, confidence, stale and future predictions and resets stability (0.5655ms)
+✔ loss includes leading/trailing missing rows and clipping is counted (1.3184ms)
+✔ legacy v1 keeps IMU timestamps and never invents raw EMG (0.9281ms)
+✔ CSV handles quotes and multiline content and rejects ragged rows (0.5111ms)
+using deprecated parameters for the initialization function; pass a single object instead
+neutral_rest: max anchor gap 0.0026 mm; limit overshoot 0.0034 deg
+wrist_flexion: max anchor gap 0.0026 mm; limit overshoot 0.0034 deg
+wrist_extension: max anchor gap 0.0026 mm; limit overshoot 0.0034 deg
+radial_deviation: max anchor gap 0.0028 mm; limit overshoot 0.0047 deg
+ulnar_deviation: max anchor gap 0.0028 mm; limit overshoot 0.0034 deg
+forearm_pronation: max anchor gap 0.0026 mm; limit overshoot 0.0038 deg
+forearm_supination: max anchor gap 0.0026 mm; limit overshoot 0.0034 deg
+full_curl: max anchor gap 0.0072 mm; limit overshoot 0.0034 deg
+combined_limits: max anchor gap 0.0043 mm; limit overshoot 0.0489 deg
+✔ all five digits connect to one supported tree with 25 bounded axes (27.2589ms)
+✔ study postures and extreme curls stay connected and within mechanical limits (10757.868ms)
+✔ motors apply dynamics, and gravity moves released joints (954.9195ms)
+✔ fixed timesteps give the same motion at 30 and 60 render frames per second (582.1322ms)
+✔ ball follows gravity, rests on the floor, and transfers a contact impulse to the hand (372.7077ms)
+✔ self-contact prevents unrestricted thumb penetration while adjacent joint volumes are excluded (715.0433ms)
+using deprecated parameters for the initialization function; pass a single object instead
+✔ retention requires release, two distinct fingers, no external support and bounded movement (2.1582ms)
+✔ seeded episodes reproduce, release once, report drops/timeouts honestly and freeze after completion (2837.7051ms)
+✔ configuration validation and Wilson intervals handle zero/all success (0.7761ms)
+✔ hand/object overlap generates real solver impulses instead of silently disabled contacts (513.379ms)
+✔ event schedule applies the perturbation once; an unsupported floating object still cannot succeed (1515.408ms)
+using deprecated parameters for the initialization function; pass a single object instead
+✔ command motion has bounded velocity and acceleration through reversal and settles (5.1679ms)
+✔ optional wrist coupling preserves independent controls at zero and stays bounded (5.0251ms)
+✔ coupled simulation responds to actual wrist angle while maintaining constraints (3144.7581ms)
+✔ render interpolation brackets solved poses without changing physics; teleport resets history (9.8687ms)
+using deprecated parameters for the initialization function; pass a single object instead
+{"directions":27,"maxAnchorMm":0.008640129420509969,"maxLimitDeg":0.004594424336735245}
+✔ placement frames preserve connected joints across 27 directions under gravity (11789.5055ms)
+✔ gravity-free movement is invariant to global placement rotation (398.2219ms)
+✔ observed orientation preserves articulation and palm position without simulation steps (145.3041ms)
+✔ six-axis filter calibrates, tracks synthetic rotations and rejects bad timing and motion (16.9867ms)
+✔ IMU parser handles serial chunks and validates CSV numeric fields (19.5796ms)
+✔ stationary initialization works in inverted and oblique frames and recovers constant bias (12.9994ms)
+using deprecated parameters for the initialization function; pass a single object instead
+✔ ulnar metacarpals carry their complete fingers and return after cupping (4157.0967ms)
+✔ palm envelope is closed and stays finite as its metacarpal anchors deform (8.4554ms)
+using deprecated parameters for the initialization function; pass a single object instead
+{"syntheticOrientation":{"rmse":0.9382835017474964,"mean":0.5511294419120709,"p95":2.2288507555117643,"max":2.5007039054563465},"syntheticTilt":{"rmse":0.10085818847068488,"mean":0.07100679055730379,"p95":0.1894653398467474,"max":0.2128572406236259}}
+✔ motion trials have fixed sampling and reproduce across rendering frame rates (7172.3899ms)
+✔ palm perturbation is recorded exactly once with a specified impulse and solver time (1181.5414ms)
+✔ observation uses a fixed reference pose without accumulating transform errors (146.8648ms)
+✔ orientation metrics handle signs, known yaw errors, tilt and quaternion interpolation (1.4816ms)
+✔ reference alignment excludes gaps and extrapolation and reports coverage honestly (1.9333ms)
+✔ noisy synthetic benchmark yields finite nonzero errors and complete time coverage (24.9163ms)
+using deprecated parameters for the initialization function; pass a single object instead
+{"restingWeightN":1.1772,"reportedNormalLoadN":1.2139874696731567,"relativeError":0.03124997423815555}
+✔ independent joint commands preserve limits and reject invalid commands before stepping (68.1279ms)
+✔ configured object reports static weight with floor contact separated from hand contact (1720.1382ms)
+✔ object impacts are attributed to hand links with finite world contact points (10.0249ms)
+✔ headless episodes reproduce seeds and actions, enforce lifecycle and expose explicit task outcomes (573.0891ms)
+using deprecated parameters for the initialization function; pass a single object instead
+✔ dual quaternion blending preserves rigid transforms and quaternion sign (2.9939ms)
+✔ continuous digit meshes reproduce rest poses and form closed oriented surfaces (315.3655ms)
+✔ surface deformation commutes with arbitrary world placement (626.3041ms)
+✔ all digit envelopes remain finite under full curl, spread, opposition and palm cupping (1085.2578ms)
+✔ coaching withholds feedback on failed gates and does not praise a mismatched posture (5.3065ms)
+✔ placement snapshots and timestamped notes survive session export/import without changing sensor rows (78.7119ms)
+✔ layout edits stay in the intended region and cannot add unsupported sensor channels (0.4709ms)
+ℹ tests 68
+ℹ suites 0
+ℹ pass 68
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14017.3825

@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { jointAngle, worldPoint } from "./physics.mjs";
+import { posePoint } from "./poseMath.mjs";
 export function createJointGizmo(scene) {
   const group = new THREE.Group();
   scene.add(group);
@@ -30,7 +30,7 @@ export function createJointGizmo(scene) {
     basis = null,
     direction = null;
   return {
-    update(link, pose) {
+    update(link, pose, angleDeg = 0) {
       group.visible = !!link;
       if (!link) return;
       if (selected !== link.id) {
@@ -63,20 +63,12 @@ export function createJointGizmo(scene) {
         );
       }
       const parent = pose(link.parent),
-        anchor = worldPoint(
-          {
-            translation: () => parent.position,
-            rotation: () => parent.rotation,
-          },
-          link.anchor,
-        );
+        anchor = posePoint(parent, link.anchor);
       group.position.copy(anchor);
       group.quaternion.copy(parent.rotation);
       pointer.geometry.setFromPoints([
         new THREE.Vector3(),
-        basis
-          .clone()
-          .applyAxisAngle(direction, (jointAngle(link) * Math.PI) / 180),
+        basis.clone().applyAxisAngle(direction, (angleDeg * Math.PI) / 180),
       ]);
     },
   };

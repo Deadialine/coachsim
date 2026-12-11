@@ -1,0 +1,15 @@
+✔ 19 unique segment attachments follow the documented topology (2.6994ms)
+✔ marker transforms are rigid and equivariant; mirrored hands reflect exactly once (9.3375ms)
+✔ synthetic visibility blocks intersecting segments but not obstacles beyond target (11.6153ms)
+✔ trajectory never bridges invalid source rows or timestamp gaps before decimation (6.6129ms)
+✔ rendered markers canonicalize left coordinates once and hide missing reference (11.8503ms)
+✔ real invalid-row search wraps and rejects unavailable examples (1.1423ms)
+✔ timing illustration uses explicit rates and bounded synthetic delay (0.7033ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 624.7774

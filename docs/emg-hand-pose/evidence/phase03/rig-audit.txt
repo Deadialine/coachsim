@@ -1,0 +1,2 @@
+using deprecated parameters for the initialization function; pass a single object instead
+25 unique joints and 5 finite bind-pose digit meshes inventoried; no simulation steps or recorded FK.

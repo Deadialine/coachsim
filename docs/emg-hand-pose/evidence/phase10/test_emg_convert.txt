@@ -1,0 +1,6 @@
+{"recording": "synthetic", "samples": 8201, "chunks": 2, "sourceUnchanged": true}
+...
+----------------------------------------------------------------------
+Ran 3 tests in 0.524s
+
+OK

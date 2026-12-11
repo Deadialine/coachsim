@@ -1,0 +1,17 @@
+{
+  "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "upstreamClean": true,
+  "sha256": {
+    "emg2pose/kinematics.py": "01d3d968db86e334f7b537d17eb939eb1105c6d5dcea33ba9e3691fb1dcac051",
+    "emg2pose/constants.py": "8ae5d6941be9fd4c2600f79d4a81f618af003ffe565c672f018626b1132a8d85",
+    "emg2pose/UmeTrack/lib/common/hand.py": "ce2067a6afd0339d6b1ab4b4e85efa20afc07a4233e8a2d445a2bf1d0ac2c7f4",
+    "emg2pose/UmeTrack/lib/common/hand_skinning.py": "73d74cb31ca05165ffa1ead9c8cf7ff6120a0798d1e4de8ed1cc497a28a9ea09",
+    "emg2pose/UmeTrack/lib/common/pytorch3d_transforms_so3.py": "e06fac0d29ba41e0c852d003d3aa2e63e1720954f827c10f9848ff31aedba5e5",
+    "emg2pose/UmeTrack/dataset/generic_hand_model.json": "96649ddf7d036be3357dadd7c13db325a18638c6713583fbbbdd71446ce07564",
+    "emg2pose/UmeTrack/lib/batched_dataset/data_transform.py": "4f8f8bd82bc109aa5d664b5c2b6da21156e72baa735a61914cb69ef8f8023ab9",
+    "emg2pose/UmeTrack/LICENSE": "864df6b58bf3660c2944072253e854a0f51f47e26e251e1cab6e911e1e8b057e"
+  },
+  "annotationCompatibility": "Compile unchanged kinematics.py with deferred annotations; numerical functions unmodified",
+  "units": "millimetres per pinned data_transform.py mm-to-metres conversion and native generic geometry",
+  "geometryDistribution": "external local only; no upstream geometry in Git or public bundle"
+}

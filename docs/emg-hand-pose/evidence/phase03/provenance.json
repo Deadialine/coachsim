@@ -1,0 +1,9 @@
+{
+  "baseline": "803cb4abdca1196e408517b4737f3edefa778bd9",
+  "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "upstreamClean": true,
+  "sources": {
+    "emg2pose/constants.py": "8ae5d6941be9fd4c2600f79d4a81f618af003ffe565c672f018626b1132a8d85",
+    "emg2pose/kinematics.py": "01d3d968db86e334f7b537d17eb939eb1105c6d5dcea33ba9e3691fb1dcac051"
+  }
+}

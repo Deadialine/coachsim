@@ -1,0 +1,1769 @@
+{
+  "tolerance": 1e-8,
+  "results": [
+    {
+      "side": "left",
+      "sourceSha256": "4f873e440f957863a8a11e570410ef36f9583a70a2c38331dcadb48ad54fede3",
+      "metadata": {
+        "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+        "user": "d387095792",
+        "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+        "start": "1670312562.0",
+        "end": "1670312633.3666666",
+        "side": "left",
+        "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+        "moving_hand": "both",
+        "held_out_user": "True",
+        "held_out_stage": "False",
+        "split": "val",
+        "generalization": "user"
+      },
+      "durationSec": 0.5,
+      "counts": {
+        "rows": 142674,
+        "invalidRows": 62233,
+        "gaps": 0,
+        "incompleteValidRows": 13318,
+        "windows": 67,
+        "stationaryWindows": 0,
+        "dynamicWindows": 67
+      },
+      "sensitivity": [
+        {
+          "speedDeg": 1.5,
+          "sdDeg": 0.5,
+          "durationSec": 0.5,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 3,
+          "sdDeg": 1,
+          "durationSec": 0.5,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 6,
+          "sdDeg": 2,
+          "durationSec": 0.5,
+          "stationaryWindows": 0
+        }
+      ],
+      "maxAbsoluteDifference": 1.5916157281026244e-12,
+      "numericComparisons": 11728,
+      "nearestSearches": [
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.49360240182417386,
+              "emgDistance": 0.18542604791580877
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.506062990761885,
+              "emgDistance": 0.1783313260591872
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5068683000801374,
+              "emgDistance": 0.15914002927077828
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5075933809911574,
+              "emgDistance": 0.08027336000812223
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 7114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5285995276682217,
+              "emgDistance": 2.599260219265019
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.49360240182417386,
+              "emgDistance": 0.18542604791580877
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.506062990761885,
+              "emgDistance": 0.1783313260591872
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5068683000801374,
+              "emgDistance": 0.15914002927077828
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5075933809911574,
+              "emgDistance": 0.08027336000812223
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 7114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5285995276682217,
+              "emgDistance": 2.599260219265019
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5075933809911574,
+              "emgDistance": 0.08027336000812223
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5068683000801374,
+              "emgDistance": 0.15914002927077828
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.506062990761885,
+              "emgDistance": 0.1783313260591872
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.49360240182417386,
+              "emgDistance": 0.18542604791580877
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 17134,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.507214404273324,
+              "emgDistance": 1.6464237432759536
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5075933809911574,
+              "emgDistance": 0.08027336000812223
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5068683000801374,
+              "emgDistance": 0.15914002927077828
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.506062990761885,
+              "emgDistance": 0.1783313260591872
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.49360240182417386,
+              "emgDistance": 0.18542604791580877
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 17134,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.507214404273324,
+              "emgDistance": 1.6464237432759536
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "left",
+      "sourceSha256": "4f873e440f957863a8a11e570410ef36f9583a70a2c38331dcadb48ad54fede3",
+      "metadata": {
+        "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+        "user": "d387095792",
+        "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+        "start": "1670312562.0",
+        "end": "1670312633.3666666",
+        "side": "left",
+        "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+        "moving_hand": "both",
+        "held_out_user": "True",
+        "held_out_stage": "False",
+        "split": "val",
+        "generalization": "user"
+      },
+      "durationSec": 1,
+      "counts": {
+        "rows": 142674,
+        "invalidRows": 62233,
+        "gaps": 0,
+        "incompleteValidRows": 24389,
+        "windows": 28,
+        "stationaryWindows": 0,
+        "dynamicWindows": 28
+      },
+      "sensitivity": [
+        {
+          "speedDeg": 1.5,
+          "sdDeg": 0.5,
+          "durationSec": 1,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 3,
+          "sdDeg": 1,
+          "durationSec": 1,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 6,
+          "sdDeg": 2,
+          "durationSec": 1,
+          "stationaryWindows": 0
+        }
+      ],
+      "maxAbsoluteDifference": 3.140598892059643e-12,
+      "numericComparisons": 4928,
+      "nearestSearches": [
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 26,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.26309219639384285,
+              "emgDistance": 0.1376408686932138
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.28258536919583205,
+              "emgDistance": 1.674348678992183
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 1.7300858260983567,
+              "emgDistance": 4.246888870280512
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.6346151192109253,
+              "emgDistance": 5.492286919965288
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 10110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.6393336815145068,
+              "emgDistance": 5.0101468026393325
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 26,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.26309219639384285,
+              "emgDistance": 0.1376408686932138
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.28258536919583205,
+              "emgDistance": 1.674348678992183
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 1.7300858260983567,
+              "emgDistance": 4.246888870280512
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.6346151192109253,
+              "emgDistance": 5.492286919965288
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 10110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.6393336815145068,
+              "emgDistance": 5.0101468026393325
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 26,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.26309219639384285,
+              "emgDistance": 0.1376408686932138
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.28258536919583205,
+              "emgDistance": 1.674348678992183
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 18118,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.8083004134703584,
+              "emgDistance": 2.002364287788444
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16116,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.0959470113749625,
+              "emgDistance": 2.308122193265387
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20120,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.9937019256150337,
+              "emgDistance": 2.4959230152530676
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 26,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.26309219639384285,
+              "emgDistance": 0.1376408686932138
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.28258536919583205,
+              "emgDistance": 1.674348678992183
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 18118,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.8083004134703584,
+              "emgDistance": 2.002364287788444
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16116,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.0959470113749625,
+              "emgDistance": 2.308122193265387
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20120,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.9937019256150337,
+              "emgDistance": 2.4959230152530676
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "left",
+      "sourceSha256": "4f873e440f957863a8a11e570410ef36f9583a70a2c38331dcadb48ad54fede3",
+      "metadata": {
+        "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+        "user": "d387095792",
+        "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+        "start": "1670312562.0",
+        "end": "1670312633.3666666",
+        "side": "left",
+        "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+        "moving_hand": "both",
+        "held_out_user": "True",
+        "held_out_stage": "False",
+        "split": "val",
+        "generalization": "user"
+      },
+      "durationSec": 2,
+      "counts": {
+        "rows": 142674,
+        "invalidRows": 62233,
+        "gaps": 0,
+        "incompleteValidRows": 32420,
+        "windows": 12,
+        "stationaryWindows": 0,
+        "dynamicWindows": 12
+      },
+      "sensitivity": [
+        {
+          "speedDeg": 1.5,
+          "sdDeg": 0.5,
+          "durationSec": 2,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 3,
+          "sdDeg": 1,
+          "durationSec": 2,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 6,
+          "sdDeg": 2,
+          "durationSec": 2,
+          "stationaryWindows": 0
+        }
+      ],
+      "maxAbsoluteDifference": 9.265477274311706e-12,
+      "numericComparisons": 2112,
+      "nearestSearches": [
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.234584248726869,
+              "emgDistance": 4.595394816694165
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.9281228580914345,
+              "emgDistance": 4.369294002805827
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.00103512590699,
+              "emgDistance": 2.1426608698651415
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.056030163667752,
+              "emgDistance": 2.632045493463489
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 24112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.579919055365877,
+              "emgDistance": 6.683390357140419
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.234584248726869,
+              "emgDistance": 4.595394816694165
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.9281228580914345,
+              "emgDistance": 4.369294002805827
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.00103512590699,
+              "emgDistance": 2.1426608698651415
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.056030163667752,
+              "emgDistance": 2.632045493463489
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 24112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.579919055365877,
+              "emgDistance": 6.683390357140419
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.00103512590699,
+              "emgDistance": 2.1426608698651415
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.056030163667752,
+              "emgDistance": 2.632045493463489
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.9281228580914345,
+              "emgDistance": 4.369294002805827
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.234584248726869,
+              "emgDistance": 4.595394816694165
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 24112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.579919055365877,
+              "emgDistance": 6.683390357140419
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.00103512590699,
+              "emgDistance": 2.1426608698651415
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.056030163667752,
+              "emgDistance": 2.632045493463489
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.9281228580914345,
+              "emgDistance": 4.369294002805827
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 2.234584248726869,
+              "emgDistance": 4.595394816694165
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 24112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 3.579919055365877,
+              "emgDistance": 6.683390357140419
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+      "metadata": {
+        "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+        "user": "d387095792",
+        "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+        "start": "1670312562.0",
+        "end": "1670312633.3666666",
+        "side": "right",
+        "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+        "moving_hand": "both",
+        "held_out_user": "True",
+        "held_out_stage": "False",
+        "split": "val",
+        "generalization": "user"
+      },
+      "durationSec": 0.5,
+      "counts": {
+        "rows": 142652,
+        "invalidRows": 66960,
+        "gaps": 0,
+        "incompleteValidRows": 8566,
+        "windows": 67,
+        "stationaryWindows": 0,
+        "dynamicWindows": 67
+      },
+      "sensitivity": [
+        {
+          "speedDeg": 1.5,
+          "sdDeg": 0.5,
+          "durationSec": 0.5,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 3,
+          "sdDeg": 1,
+          "durationSec": 0.5,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 6,
+          "sdDeg": 2,
+          "durationSec": 0.5,
+          "stationaryWindows": 0
+        }
+      ],
+      "maxAbsoluteDifference": 1.6910917111090384e-12,
+      "numericComparisons": 11792,
+      "nearestSearches": [
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.46884683884575873,
+              "emgDistance": 0.051224410420337624
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4902054671114671,
+              "emgDistance": 0.0854245997544428
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4913789857504,
+              "emgDistance": 0.06293631683919246
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 7114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5313879950035094,
+              "emgDistance": 1.3284898067277975
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5946467971345583,
+              "emgDistance": 0.07287516964096438
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.46884683884575873,
+              "emgDistance": 0.051224410420337624
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4902054671114671,
+              "emgDistance": 0.0854245997544428
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4913789857504,
+              "emgDistance": 0.06293631683919246
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 7114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5313879950035094,
+              "emgDistance": 1.3284898067277975
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5946467971345583,
+              "emgDistance": 0.07287516964096438
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.46884683884575873,
+              "emgDistance": 0.051224410420337624
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4913789857504,
+              "emgDistance": 0.06293631683919246
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5946467971345583,
+              "emgDistance": 0.07287516964096438
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4902054671114671,
+              "emgDistance": 0.0854245997544428
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 7114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5313879950035094,
+              "emgDistance": 1.3284898067277975
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 64,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.46884683884575873,
+              "emgDistance": 0.051224410420337624
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 3106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4913789857504,
+              "emgDistance": 0.06293631683919246
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5946467971345583,
+              "emgDistance": 0.07287516964096438
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 5110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4902054671114671,
+              "emgDistance": 0.0854245997544428
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 7114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.5313879950035094,
+              "emgDistance": 1.3284898067277975
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+      "metadata": {
+        "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+        "user": "d387095792",
+        "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+        "start": "1670312562.0",
+        "end": "1670312633.3666666",
+        "side": "right",
+        "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+        "moving_hand": "both",
+        "held_out_user": "True",
+        "held_out_stage": "False",
+        "split": "val",
+        "generalization": "user"
+      },
+      "durationSec": 1,
+      "counts": {
+        "rows": 142652,
+        "invalidRows": 66960,
+        "gaps": 0,
+        "incompleteValidRows": 17636,
+        "windows": 29,
+        "stationaryWindows": 0,
+        "dynamicWindows": 29
+      },
+      "sensitivity": [
+        {
+          "speedDeg": 1.5,
+          "sdDeg": 0.5,
+          "durationSec": 1,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 3,
+          "sdDeg": 1,
+          "durationSec": 1,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 6,
+          "sdDeg": 2,
+          "durationSec": 1,
+          "stationaryWindows": 0
+        }
+      ],
+      "maxAbsoluteDifference": 3.225864020350855e-12,
+      "numericComparisons": 5104,
+      "nearestSearches": [
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 27,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.2979473023299102,
+              "emgDistance": 0.04908983193583698
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4039057996849686,
+              "emgDistance": 0.7338307144628905
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 10.32835608486437,
+              "emgDistance": 3.9403798785685495
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 17.244430942548064,
+              "emgDistance": 9.481193493632398
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 14114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 18.08301406938259,
+              "emgDistance": 6.9311362186235925
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 27,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.2979473023299102,
+              "emgDistance": 0.04908983193583698
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4039057996849686,
+              "emgDistance": 0.7338307144628905
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 10.32835608486437,
+              "emgDistance": 3.9403798785685495
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12112,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 17.244430942548064,
+              "emgDistance": 9.481193493632398
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 14114,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 18.08301406938259,
+              "emgDistance": 6.9311362186235925
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 27,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.2979473023299102,
+              "emgDistance": 0.04908983193583698
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4039057996849686,
+              "emgDistance": 0.7338307144628905
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 25335,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 20.630418466259844,
+              "emgDistance": 2.9846900751441447
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 10.32835608486437,
+              "emgDistance": 3.9403798785685495
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 10110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 18.854306761006825,
+              "emgDistance": 5.447383773975917
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 27,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 4104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.2979473023299102,
+              "emgDistance": 0.04908983193583698
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 6106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 0.4039057996849686,
+              "emgDistance": 0.7338307144628905
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 25335,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 20.630418466259844,
+              "emgDistance": 2.9846900751441447
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 8108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 10.32835608486437,
+              "emgDistance": 3.9403798785685495
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 10110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 18.854306761006825,
+              "emgDistance": 5.447383773975917
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "side": "right",
+      "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+      "metadata": {
+        "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+        "user": "d387095792",
+        "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+        "start": "1670312562.0",
+        "end": "1670312633.3666666",
+        "side": "right",
+        "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+        "moving_hand": "both",
+        "held_out_user": "True",
+        "held_out_stage": "False",
+        "split": "val",
+        "generalization": "user"
+      },
+      "durationSec": 2,
+      "counts": {
+        "rows": 142652,
+        "invalidRows": 66960,
+        "gaps": 0,
+        "incompleteValidRows": 27667,
+        "windows": 12,
+        "stationaryWindows": 0,
+        "dynamicWindows": 12
+      },
+      "sensitivity": [
+        {
+          "speedDeg": 1.5,
+          "sdDeg": 0.5,
+          "durationSec": 2,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 3,
+          "sdDeg": 1,
+          "durationSec": 2,
+          "stationaryWindows": 0
+        },
+        {
+          "speedDeg": 6,
+          "sdDeg": 2,
+          "durationSec": 2,
+          "stationaryWindows": 0
+        }
+      ],
+      "maxAbsoluteDifference": 8.469669410260394e-12,
+      "numericComparisons": 2112,
+      "nearestSearches": [
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 14.290134482626868,
+              "emgDistance": 4.694246400090464
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 16.15871788196801,
+              "emgDistance": 10.334092148996529
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 17.528926537579327,
+              "emgDistance": 8.283124784705768
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 23.754857368992315,
+              "emgDistance": 13.624033994398518
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 29735,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 38.861728033421144,
+              "emgDistance": 38.90142546184073
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "pose",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 14.290134482626868,
+              "emgDistance": 4.694246400090464
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 16.15871788196801,
+              "emgDistance": 10.334092148996529
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 17.528926537579327,
+              "emgDistance": 8.283124784705768
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 23.754857368992315,
+              "emgDistance": 13.624033994398518
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 29735,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 38.861728033421144,
+              "emgDistance": 38.90142546184073
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "all",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 14.290134482626868,
+              "emgDistance": 4.694246400090464
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 17.528926537579327,
+              "emgDistance": 8.283124784705768
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 16.15871788196801,
+              "emgDistance": 10.334092148996529
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 23.754857368992315,
+              "emgDistance": 13.624033994398518
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 118663,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 39.45168292734049,
+              "emgDistance": 20.818115587633574
+            }
+          ]
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "stationary",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 0,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": []
+        },
+        {
+          "controls": {
+            "queryStart": 100,
+            "feature": "rms",
+            "guardSec": 1,
+            "pool": "dynamic",
+            "direction": "emg",
+            "limit": 5
+          },
+          "eligibleCandidates": 10,
+          "scope": "same source recording, subject, session, hand and split; no fitted normalization; proximity is not identity or causal ambiguity",
+          "pairs": [
+            {
+              "queryStart": 100,
+              "candidateStart": 8104,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 14.290134482626868,
+              "emgDistance": 4.694246400090464
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 12106,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 17.528926537579327,
+              "emgDistance": 8.283124784705768
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 16108,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 16.15871788196801,
+              "emgDistance": 10.334092148996529
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 20110,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 23.754857368992315,
+              "emgDistance": 13.624033994398518
+            },
+            {
+              "queryStart": 100,
+              "candidateStart": 118663,
+              "queryStationary": false,
+              "candidateStationary": false,
+              "poseDistanceDeg": 39.45168292734049,
+              "emgDistance": 20.818115587633574
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

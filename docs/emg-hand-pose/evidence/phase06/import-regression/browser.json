@@ -1,0 +1,44 @@
+{
+  "browser": "158.0.4370.61",
+  "loaded": {
+    "count": 25253,
+    "available": 2
+  },
+  "records": [
+    {
+      "id": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left",
+      "exactHdf5Probes": 5,
+      "cacheBytes": 1775112,
+      "rangeCapRejected": true,
+      "workerCancellation": true
+    },
+    {
+      "id": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+      "exactHdf5Probes": 5,
+      "cacheBytes": 1771744,
+      "rangeCapRejected": true,
+      "workerCancellation": true
+    }
+  ],
+  "ui": {
+    "folderImport": true,
+    "availabilityFilter": true,
+    "sideFilter": true,
+    "tabStatePreserved": true,
+    "sampleRead": true,
+    "invalidIndexError": true,
+    "disconnect": true
+  },
+  "pageErrors": [],
+  "nonlocalRequests": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap",
+      "method": "GET"
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+      "method": "GET"
+    }
+  ],
+  "nonGetRequests": 0
+}

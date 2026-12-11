@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-10",
+  "startingCommit": "a78bdc6",
+  "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+  "artifactsExternal": true,
+  "implementationSha256": {
+    "coach_sim/src/emg/postureResearch.mjs": "c2725e957cce7e53d572ac52f3bc4de8bd157ce57fd295d386bd0f3d86f6c303",
+    "coach_sim/src/emg/PostureResearch.jsx": "75963935bb2a182667249ca393665bd81dd9983ccfd63c78d8232ea77f4a4c66",
+    "coach_sim/src/emg/import.worker.mjs": "bb667a82ea2ee479e2e061ba048a1daf5d80696611b7681c1dc36371c59c7621",
+    "scripts/emg_posture_reference.py": "2160e02d5b507891ceff1f3931de681b55695b4d62eab8871f50e9a34fe02cd8",
+    "scripts/verify-emg-posture.mjs": "c430d4b1f5f269c56c159de93e581d6663cfd6cedc71a5c0e4fae6870f616192",
+    "scripts/verify-emg-posture-browser.mjs": "95331767e7ef11cd05339cc018a62a532bd484d46789e6dd7c47698bc149c44f",
+    "scripts/summarize-posture-findings.mjs": "13425f26017175d81a2c57121c609ee7171c575e22ee2a0f6e6b05f98878d0f1"
+  }
+}

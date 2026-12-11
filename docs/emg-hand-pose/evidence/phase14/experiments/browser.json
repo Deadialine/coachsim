@@ -1,0 +1,51 @@
+{
+  "results": [
+    {
+      "side": "left",
+      "ablationRows": 18,
+      "planExport": true,
+      "protocolRoundtrip": true,
+      "cancellation": true,
+      "badReportRecovery": true,
+      "editDisarms": true,
+      "completedTrials": 2,
+      "accepted": [
+        [
+          121,
+          323
+        ],
+        [
+          523,
+          725
+        ]
+      ],
+      "impossibleStatus": "incomplete",
+      "impossibleProcessed": 142674,
+      "mobileOverflow": false
+    },
+    {
+      "side": "right",
+      "ablationRows": 18,
+      "planExport": true,
+      "protocolRoundtrip": true,
+      "cancellation": true,
+      "badReportRecovery": true,
+      "editDisarms": true,
+      "completedTrials": 2,
+      "accepted": [
+        [
+          121,
+          323
+        ],
+        [
+          523,
+          725
+        ]
+      ],
+      "impossibleStatus": "incomplete",
+      "impossibleProcessed": 142652,
+      "mobileOverflow": false
+    }
+  ],
+  "pageErrors": []
+}

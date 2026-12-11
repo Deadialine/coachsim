@@ -1,0 +1,2 @@
+{"recording": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_left", "samples": 142674, "chunks": 18, "sourceUnchanged": true}
+{"recording": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right", "samples": 142652, "chunks": 18, "sourceUnchanged": true}

@@ -1,0 +1,270 @@
+{
+  "format": "coachsim-comparison-1",
+  "scope": "one cached validation/test window; not the full benchmark; reference is optical IK, not anatomical truth",
+  "prediction": {
+    "format": "coachsim-predictions-1",
+    "model": "regression_vemg2pose",
+    "mode": "regression-emg-only",
+    "upstreamCommit": "5f6f62b1a0a08426adffe55900842e75a8adb38c",
+    "checkpointSha256": "748b1d1ef0ce1985f6fc07225d97eebfb370243429af803b4997d28ecce2424e",
+    "archiveSha256": "164e0bcbb52c25b116e77b799d8eb81c59994090608c73de3946c87e34c3db66",
+    "configSha256": "2716bb86dbeeb0e5005ace193faf4623313d1db341784b1ed44534b525855758",
+    "configJson": "{\"batch_size\":64,\"callbacks\":[{\"_target_\":\"pytorch_lightning.callbacks.LearningRateMonitor\"},{\"_target_\":\"pytorch_lightning.callbacks.ModelCheckpoint\",\"mode\":\"min\",\"monitor\":\"val_loss\",\"save_last\":true,\"verbose\":true},{\"_target_\":\"pytorch_lightning.callbacks.EarlyStopping\",\"check_on_train_epoch_end\":false,\"mode\":\"min\",\"monitor\":\"val_loss\",\"patience\":50,\"verbose\":true}],\"checkpoint\":null,\"data_location\":\"~/emg2pose_data\",\"data_split\":{\"_target_\":\"emg2pose.utils.load_splits\",\"metadata_file\":\"~/emg2pose_data/metadata.csv\",\"subsample\":1},\"datamodule\":{\"_target_\":\"emg2pose.lightning.WindowedEmgDataModule\",\"padding\":[0,0],\"skip_ik_failures\":true,\"val_test_window_length\":11790,\"window_length\":11790},\"eval\":true,\"loss_weights\":{\"fingertip_distance\":0.01,\"mae\":1},\"lr_scheduler\":null,\"monitor_metric\":\"val_loss\",\"monitor_mode\":\"min\",\"network\":{\"_target_\":\"emg2pose.networks.TdsNetwork\",\"conv_blocks\":[{\"_target_\":\"emg2pose.networks.Conv1dBlock\",\"in_channels\":16,\"kernel_size\":11,\"out_channels\":256,\"stride\":5},{\"_target_\":\"emg2pose.networks.Conv1dBlock\",\"in_channels\":256,\"kernel_size\":5,\"out_channels\":256,\"stride\":2}],\"tds_stages\":[{\"_target_\":\"emg2pose.networks.TdsStage\",\"channels\":16,\"feature_width\":16,\"in_channels\":256,\"in_conv_kernel_width\":17,\"in_conv_stride\":4,\"kernel_width\":9,\"num_blocks\":2},{\"_target_\":\"emg2pose.networks.TdsStage\",\"channels\":16,\"feature_width\":16,\"in_channels\":256,\"in_conv_kernel_width\":9,\"in_conv_stride\":2,\"kernel_width\":5,\"num_blocks\":2,\"out_channels\":64}]},\"num_workers\":0,\"optimizer\":{\"_target_\":\"torch.optim.Adam\",\"lr\":0.001},\"pose_module\":{\"_target_\":\"emg2pose.pose_modules.VEMG2PoseWithInitialState\",\"decoder\":{\"_target_\":\"emg2pose.networks.SequentialLSTM\",\"hidden_size\":512,\"in_channels\":84,\"num_layers\":2,\"out_channels\":40,\"scale\":0.01},\"network\":{\"_target_\":\"emg2pose.networks.TdsNetwork\",\"conv_blocks\":[{\"_target_\":\"emg2pose.networks.Conv1dBlock\",\"in_channels\":16,\"kernel_size\":11,\"out_channels\":256,\"stride\":5},{\"_target_\":\"emg2pose.networks.Conv1dBlock\",\"in_channels\":256,\"kernel_size\":5,\"out_channels\":256,\"stride\":2}],\"tds_stages\":[{\"_target_\":\"emg2pose.networks.TdsStage\",\"channels\":16,\"feature_width\":16,\"in_channels\":256,\"in_conv_kernel_width\":17,\"in_conv_stride\":4,\"kernel_width\":9,\"num_blocks\":2},{\"_target_\":\"emg2pose.networks.TdsStage\",\"channels\":16,\"feature_width\":16,\"in_channels\":256,\"in_conv_kernel_width\":9,\"in_conv_stride\":2,\"kernel_width\":5,\"num_blocks\":2,\"out_channels\":64}]},\"num_position_steps\":500,\"state_condition\":true},\"provide_initial_pos\":false,\"seed\":42,\"to_tensor\":{\"_target_\":\"emg2pose.transforms.ExtractToTensor\",\"field\":\"emg\"},\"train\":true,\"trainer\":{\"gradient_clip_val\":0,\"max_epochs\":500},\"transforms\":{\"test\":[{\"_target_\":\"emg2pose.transforms.ExtractToTensor\",\"field\":\"emg\"}],\"train\":[{\"_target_\":\"emg2pose.transforms.ExtractToTensor\",\"field\":\"emg\"},{\"_target_\":\"emg2pose.transforms.RotationAugmentation\"}],\"val\":[{\"_target_\":\"emg2pose.transforms.ExtractToTensor\",\"field\":\"emg\"}]}}",
+    "sourceSha256": "a085e7ceb77212f6584432263dd9bad587c33c99422b6cd28cc7190311ce7279",
+    "metadataSha256": "0e7ad04a79a0f162385d22ec8d6f43af9b8360978ca11ef9d601bbf9594b09e6",
+    "metadata": {
+      "session": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2",
+      "user": "d387095792",
+      "stage": "ThumbsUpDownThumbRotationsCWCCWP",
+      "start": "1670312562.0",
+      "end": "1670312633.3666666",
+      "side": "right",
+      "filename": "2022-12-06-1670313600-e3096-cv-emg-pose-train@2-recording-1_right",
+      "moving_hand": "both",
+      "held_out_user": "True",
+      "held_out_stage": "False",
+      "split": "val",
+      "generalization": "user"
+    },
+    "jointNames": [
+      "THUMB_CMC_FE",
+      "THUMB_CMC_AA",
+      "THUMB_MCP_FE",
+      "THUMB_IP_FE",
+      "INDEX_MCP_AA",
+      "INDEX_MCP_FE",
+      "INDEX_PIP_FE",
+      "INDEX_DIP_FE",
+      "MIDDLE_MCP_AA",
+      "MIDDLE_MCP_FE",
+      "MIDDLE_PIP_FE",
+      "MIDDLE_DIP_FE",
+      "RING_MCP_AA",
+      "RING_MCP_FE",
+      "RING_PIP_FE",
+      "RING_DIP_FE",
+      "PINKY_MCP_AA",
+      "PINKY_MCP_FE",
+      "PINKY_PIP_FE",
+      "PINKY_DIP_FE"
+    ],
+    "units": {
+      "time": "unix-seconds",
+      "angles": "radians"
+    },
+    "layout": "f64-time,f32-prediction20,u8-reference-valid; little-endian",
+    "binary": "predictions.bin",
+    "binaryBytes": 890000,
+    "binarySha256": "757e1e9b6f70201efe92928a1ce7a77e9019cc1da1aa98004dc672238b505bc7",
+    "count": 10000,
+    "inputStart": 0,
+    "inputCount": 11790,
+    "outputStart": 1790,
+    "leftContext": 1790,
+    "rightContext": 0,
+    "firstTime": 1670312562.8954313,
+    "lastTime": 1670312567.894569,
+    "initialReferenceIndex": null,
+    "preprocessing": "Official ExtractToTensor; raw-as-released, no augmentation, additional scaling, filtering or left sign flip",
+    "windowPolicy": "one independent official-length validation window; recurrent state reset; not full benchmark sampling",
+    "alignment": "Official linear prediction upsampling to output row count; preserved source timestamps; not a streaming latency claim",
+    "license": "CC-BY-NC-SA-4.0",
+    "attribution": "Meta emg2pose / Salter et al. 2024; https://github.com/facebookresearch/emg2pose",
+    "software": {
+      "python": "3.12.10",
+      "torch": "2.3.1+cpu",
+      "numpy": "1.26.4",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "threads": 4,
+      "seed": 42
+    },
+    "runnerSha256": "8588ad8e182d81c1a2f1580b8008395cbd9d1ac1fed7417e870f55fda0a3f118",
+    "inferenceSeconds": 0.6274572000002081,
+    "officialParityMaxAbsRad": 0,
+    "labelPerturbationMaxAbsRad": 0,
+    "initialPosePerturbationMaxAbsRad": null
+  },
+  "geometry": {
+    "sha256": "96649ddf7d036be3357dadd7c13db325a18638c6713583fbbbdd71446ce07564",
+    "fkVersion": "coachsim-reference-fk-1",
+    "convention": "upstream generic canonical, independent of display side",
+    "participantCalibrated": false
+  },
+  "definitions": {
+    "angle": "Unwrapped absolute angular difference in radians; all valid rows equally weighted",
+    "position": "Mean Euclidean distance in mm; stride 40 from outputStart before masking; official 17-landmark set includes static wrist/palm",
+    "derivatives": "Official prediction-only finite differences, each order multiplied by 2000; acc/jerk are not physical rad/s^2 or rad/s^3",
+    "mask": "Source reference-valid bit, exact timestamp equality; no gap filling",
+    "latency": "Offline forward wall time only; excludes setup/I/O/rendering; no causal or sensor-to-display latency claim"
+  },
+  "coverage": {
+    "outputRows": 10000,
+    "validRows": 10000,
+    "invalidRows": 0,
+    "validFraction": 1,
+    "positionalRows": 250,
+    "positionStride": 40,
+    "derivativeRows": [
+      9999,
+      9998,
+      9997
+    ]
+  },
+  "official": {
+    "mae": 0.182398264381873,
+    "mae_thumb": 0.15214366249497888,
+    "mae_index": 0.15552287789728433,
+    "mae_middle": 0.20209815077938467,
+    "mae_ring": 0.19458253749070137,
+    "mae_pinky": 0.2076440932470159,
+    "mae_proximal": 0.12424515721663516,
+    "mae_mid": 0.28816784641295673,
+    "mae_distal": 0.1929348966812651,
+    "vel": 0.11791038982728885,
+    "acc": 0.002245779072582758,
+    "jerk": 0.002306521422922074,
+    "fingertip_distance": 21.703814138834055,
+    "landmark_distance": 12.15118495787201
+  },
+  "extra": {
+    "rmseRad": 0.2574486261467354,
+    "perJoint": [
+      {
+        "joint": "THUMB_CMC_FE",
+        "maeRad": 0.029848557823896407,
+        "rmseRad": 0.03485669145276141
+      },
+      {
+        "joint": "THUMB_CMC_AA",
+        "maeRad": 0.08798968797720082,
+        "rmseRad": 0.09484801423699107
+      },
+      {
+        "joint": "THUMB_MCP_FE",
+        "maeRad": 0.19539996025115253,
+        "rmseRad": 0.20245371176024668
+      },
+      {
+        "joint": "THUMB_IP_FE",
+        "maeRad": 0.29533644392766584,
+        "rmseRad": 0.3262696035403732
+      },
+      {
+        "joint": "INDEX_MCP_AA",
+        "maeRad": 0.12262377764269476,
+        "rmseRad": 0.13059183879410496
+      },
+      {
+        "joint": "INDEX_MCP_FE",
+        "maeRad": 0.12675534123033286,
+        "rmseRad": 0.1382636115577654
+      },
+      {
+        "joint": "INDEX_PIP_FE",
+        "maeRad": 0.28104892328381537,
+        "rmseRad": 0.28464526137924356
+      },
+      {
+        "joint": "INDEX_DIP_FE",
+        "maeRad": 0.09166346943229436,
+        "rmseRad": 0.11272026377219109
+      },
+      {
+        "joint": "MIDDLE_MCP_AA",
+        "maeRad": 0.11131829268708825,
+        "rmseRad": 0.11302172692564315
+      },
+      {
+        "joint": "MIDDLE_MCP_FE",
+        "maeRad": 0.19385518039719582,
+        "rmseRad": 0.20313515742475735
+      },
+      {
+        "joint": "MIDDLE_PIP_FE",
+        "maeRad": 0.2883414696514606,
+        "rmseRad": 0.4895273921739433
+      },
+      {
+        "joint": "MIDDLE_DIP_FE",
+        "maeRad": 0.21487766038179398,
+        "rmseRad": 0.37909118272248543
+      },
+      {
+        "joint": "RING_MCP_AA",
+        "maeRad": 0.12643032792552694,
+        "rmseRad": 0.13228544271138237
+      },
+      {
+        "joint": "RING_MCP_FE",
+        "maeRad": 0.08520949086880573,
+        "rmseRad": 0.13068210647746845
+      },
+      {
+        "joint": "RING_PIP_FE",
+        "maeRad": 0.3584283093214035,
+        "rmseRad": 0.5129608860001583
+      },
+      {
+        "joint": "RING_DIP_FE",
+        "maeRad": 0.20826202184706927,
+        "rmseRad": 0.27348995351691996
+      },
+      {
+        "joint": "PINKY_MCP_AA",
+        "maeRad": 0.1402683826714754,
+        "rmseRad": 0.14422613635300668
+      },
+      {
+        "joint": "PINKY_MCP_FE",
+        "maeRad": 0.2181525329421347,
+        "rmseRad": 0.22788888261141252
+      },
+      {
+        "joint": "PINKY_PIP_FE",
+        "maeRad": 0.3176205695569515,
+        "rmseRad": 0.33754749747797935
+      },
+      {
+        "joint": "PINKY_DIP_FE",
+        "maeRad": 0.15453488781750202,
+        "rmseRad": 0.20367833500382743
+      }
+    ],
+    "perFinger": [
+      {
+        "finger": "thumb",
+        "maeRad": 0.15214366249497888,
+        "rmseRad": 0.1985261282197049,
+        "fingertipMm": 21.932136290692878
+      },
+      {
+        "finger": "index",
+        "maeRad": 0.15552287789728433,
+        "rmseRad": 0.18020810007540755,
+        "fingertipMm": 20.99414183922214
+      },
+      {
+        "finger": "middle",
+        "maeRad": 0.20209815077938467,
+        "rmseRad": 0.330675443390415,
+        "fingertipMm": 30.418034414108064
+      },
+      {
+        "finger": "ring",
+        "maeRad": 0.19458253749070137,
+        "rmseRad": 0.3051650686708299,
+        "fingertipMm": 17.80376383567668
+      },
+      {
+        "finger": "pinky",
+        "maeRad": 0.2076440932470159,
+        "rmseRad": 0.23882927920837724,
+        "fingertipMm": 17.37099431447054
+      }
+    ]
+  },
+  "latency": {
+    "offlineForwardSeconds": 0.6274572000002081,
+    "streamingSeconds": null
+  }
+}
